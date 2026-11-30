@@ -22,6 +22,7 @@ export const PUBLIC_MEDIA_ASSETS = {
   certMedical: '/images/adham-medhat-medical-studies-horus-university.jpg',
   ventureRst: '/images/rst-central-fabrication-venture.jpg',
   ventureDesign: '/images/adham-medhat-visual-identity-studio.jpg',
+  press3030Magazine: '/images/adham-medhat-30-30-magazine-feature.jpg',
   curated: {
     keynoteSpeaker: '/images/adham-medhat-keynote-speaker.jpg',
     ventureOperationsWorkshop: '/images/adham-medhat-venture-operations-workshop.jpg',

@@ -18,11 +18,12 @@ export function Navbar({ lang, vcardSaved, onDownloadVCard }: NavbarProps) {
     { href: '#journey', id: 'journey', label: UI_COPY.nav.journey[lang] },
     { href: '#credentials', id: 'credentials', label: UI_COPY.nav.credentials[lang] },
     { href: '#ventures', id: 'ventures', label: UI_COPY.nav.ventures[lang] },
+    { href: '#press', id: 'press', label: UI_COPY.nav.press[lang] },
     { href: '#connect', id: 'connect', label: UI_COPY.nav.connect[lang] },
   ];
 
   useEffect(() => {
-    const sectionIds = ['journey', 'credentials', 'ventures', 'connect'];
+    const sectionIds = ['journey', 'credentials', 'ventures', 'press', 'connect'];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

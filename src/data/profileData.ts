@@ -59,6 +59,21 @@ export interface SocialLinkItem {
   url: string;
 }
 
+export interface PressFeatureItem {
+  id: string;
+  outlet: string;
+  author: LocalizedText;
+  dateLabel: LocalizedText;
+  dateIso: string;
+  headline: LocalizedText;
+  summary: LocalizedText;
+  highlights: { en: string[]; ar: string[] };
+  quote: LocalizedText;
+  image: string;
+  imageAlt: LocalizedText;
+  articleUrl: string;
+}
+
 export const ASSETS = {
   portrait: PUBLIC_MEDIA_ASSETS.portraitWebp,
   portraitJpg: PUBLIC_MEDIA_ASSETS.portrait,
@@ -1445,11 +1460,58 @@ export const ENTITY_FAQS: Array<{
   },
 ];
 
+export const PRESS_FEATURES: PressFeatureItem[] = [
+  {
+    id: '30-30-magazine-2026',
+    outlet: '30.30 Magazine',
+    author: {
+      en: 'Sara Nabil',
+      ar: 'سارة نبيل',
+    },
+    dateLabel: {
+      en: 'November 2026',
+      ar: 'نوفمبر 2026',
+    },
+    dateIso: '2026-11-30',
+    headline: {
+      en: 'Adham Medhat: From a Passion for Technology and Design to Founding RST Central',
+      ar: 'أدهم مدحت: من الشغف بالتقنية والتصميم إلى تأسيس RST Central',
+    },
+    summary: {
+      en: 'Editorial profile by 30.30 Magazine highlighting Adham Ahmed Medhat (Mansoura, Dakahlia) on balancing undergraduate medical studies and an accredited Micro MBA at Horus University with founding RST Central (uniting RST Designs and RST Prints), leading 100,000+ member tech communities, and preparing the unified RST Central platform for early 2027.',
+      ar: 'تغطية صحفية لمجلة 30.30 Magazine تستعرض مسيرة أدهم أحمد مدحت (المنصورة، الدقهلية) في الموازنة بين دراسة الطب البشري وشهادة Micro MBA المعتمدة بجامعة حورس، وتأسيس منظومة RST Central التي تضم RST Designs وRST Prints، وإدارة مجتمعات تقنية تضم أكثر من 100 ألف عضو، وصولاً للاستعداد لإطلاق المنصة المتكاملة مطلع 2027.',
+    },
+    highlights: {
+      en: [
+        'Academic Track: Medical Student & Micro MBA Graduate (Horus University)',
+        'Venture Timeline: RST Designs (2020) · RST Prints (Late 2024) · RST Central Platform (2027)',
+        'Community & Leadership: Gamers Space (100k+ members), Egyptian PC Community, Rally Society & Horus Medical Conferences',
+      ],
+      ar: [
+        'المسار الأكاديمي: طالب طب بشري وحاصل على Micro MBA (جامعة حورس)',
+        'تطور المشروع: RST Designs (2020) · RST Prints (أواخر 2024) · منصة RST Central المتكاملة (2027)',
+        'القيادة والمجتمعات: إدارة Gamers Space (+100 ألف عضو) وEgyptian PC Community وتنظيم مؤتمرات جامعة حورس الطبية',
+      ],
+    },
+    quote: {
+      en: 'Chase your dreams, regardless of where you are or the circumstances you face. Always remember that time is the most valuable thing you have, so invest it in building yourself and developing your skills.',
+      ar: 'اسعَ وراء حلمك أياً كان مكانك أو ظروفك، وتذكّر دائماً أن الوقت هو أغلى ما تملك؛ استثمره في بناء نفسك وتطوير مهاراتك.',
+    },
+    image: PUBLIC_MEDIA_ASSETS.press3030Magazine,
+    imageAlt: {
+      en: 'Adham Medhat featured in 30.30 Magazine — Founder of RST Central & Creative Director | Medical Student',
+      ar: 'الظهور الإعلامي لأدهم مدحت في مجلة 30.30 Magazine — مؤسس RST Central ومدير إبداعي | طالب طب بشري',
+    },
+    articleUrl: 'https://www.facebook.com/share/p/1G6KHvcYrG/',
+  },
+];
+
 export const UI_COPY = {
   nav: {
     journey: { en: 'Journey', ar: 'المسار' },
     credentials: { en: 'Credentials', ar: 'الشهادات' },
     ventures: { en: 'RST Central', ar: 'RST Central' },
+    press: { en: 'Press', ar: 'الإعلام' },
     connect: { en: 'Connect', ar: 'التواصل' },
     vcard: { en: 'Download vCard', ar: 'حفظ جهة الاتصال' },
     vcardSaved: { en: 'vCard Saved', ar: 'تم حفظ البطاقة' },
@@ -1644,6 +1706,22 @@ export const UI_COPY = {
     viewBrief: { en: 'Read Brief', ar: 'عرض التفاصيل' },
     closeBrief: { en: 'Close Brief', ar: 'إغلاق التفاصيل' },
     capabilitiesHeading: { en: 'Core Operations', ar: 'القدرات التشغيلية' },
+  },
+  press: {
+    kicker: { en: 'Press & Editorial Features', ar: 'الظهور الإعلامي والتغطيات الصحفية' },
+    heading: {
+      en: 'Featured stories & interviews.',
+      ar: 'حوارات ومقالات منشورة.',
+    },
+    lead: {
+      en: 'Published press profiles documenting the intersection of medical education, creative direction, and building RST Central.',
+      ar: 'تغطيات صحفية توثق المسيرة بين دراسة الطب البشري، الإدارة الإبداعية، وتأسيس منظومة RST Central.',
+    },
+    readFeature: { en: 'Read Full Feature', ar: 'قراءة المقال كاملاً' },
+    byLabel: { en: 'By', ar: 'بقلم' },
+    highlightsHeading: { en: 'Key Milestones Covered', ar: 'أبرز المحاور في التغطية' },
+    toggleBriefOpen: { en: 'View Article Brief', ar: 'عرض ملخص المقال' },
+    toggleBriefClose: { en: 'Hide Article Brief', ar: 'إخفاء الملخص' },
   },
   connect: {
     kicker: { en: 'Unified Handle @adhamrst · RST Central Bot', ar: 'الهاندل الموحد @adhamrst · وبوت RST Central' },

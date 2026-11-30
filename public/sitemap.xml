@@ -5,9 +5,14 @@
 >
   <url>
     <loc>https://adham.rstcentral.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://adham.rstcentral.com/images/adham-medhat-30-30-magazine-feature.jpg</image:loc>
+      <image:title>Adham Medhat — 30.30 Magazine Editorial Feature</image:title>
+      <image:caption>Adham Medhat featured in 30.30 Magazine as Founder of RST Central &amp; Creative Director | Medical Student</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://adham.rstcentral.com/images/adham-medhat-portrait.webp</image:loc>
       <image:title>Adham Medhat (أدهم مدحت) — Official Editorial Portrait</image:title>

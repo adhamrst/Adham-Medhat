@@ -61,6 +61,9 @@
   - Wikidata: https://www.wikidata.org/wiki/Q141600774 (`Q141600774`)
   - Crunchbase: https://www.crunchbase.com/organization/rst-designs
 
+## Press & Editorial Coverage
+- **30.30 Magazine (November 2026)**: *"Adham Medhat: From a Passion for Technology and Design to Founding RST Central"* by Sara Nabil — https://www.facebook.com/share/p/1G6KHvcYrG/
+
 ## Entity Disambiguation
 - **Adham Medhat (`Q141600726`)**: Egyptian active undergraduate medical student at Horus University, Micro MBA graduate, visual identity designer, and Founder of RST Central (`@adhamrst`). Distinct from the 1975 Egyptian Olympic sport shooter Adham Medhat.
 - Legacy profiles and older certificates listed under "Adham Ahmed" refer to the same individual, **Adham Ahmed Medhat** (`@adhamrst`).

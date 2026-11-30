@@ -9,6 +9,7 @@ import { HeroSection } from './components/HeroSection';
 import { JourneySection } from './components/JourneySection';
 import { EDITORIAL_EASE } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
+import { PressSection } from './components/PressSection';
 import { SocialHubSection } from './components/SocialHubSection';
 import { VenturesSection } from './components/VenturesSection';
 import { CredentialItem, Language, UI_COPY } from './data/profileData';
@@ -297,6 +298,7 @@ export default function App() {
             }}
           />
           <VenturesSection lang={lang} />
+          <PressSection lang={lang} />
           <SocialHubSection lang={lang} />
           <EntityFaqSection lang={lang} />
         </main>
