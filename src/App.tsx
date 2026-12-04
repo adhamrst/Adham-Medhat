@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Check, Volume2 } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig, useScroll, useSpring } from 'motion/react';
+import { AnalyticsPreferences } from './components/AnalyticsPreferences';
 import { CredentialsCarousel } from './components/CredentialsCarousel';
 import { EntityFaqSection } from './components/EntityFaqSection';
 import { FastScrollThumb } from './components/FastScrollThumb';
@@ -64,7 +65,8 @@ export default function App({ lang }: { lang: Language }) {
       window.removeEventListener('keydown', triggerOnFirstInteraction);
     };
 
-    const triggerOnFirstInteraction = async () => {
+    const triggerOnFirstInteraction = async (event: Event) => {
+      if (event.target instanceof Element && event.target.closest('[data-analytics-preferences]')) return;
       if (sessionStorage.getItem('adham_ambient_muted') === 'true') {
         cleanup();
         return;
@@ -140,6 +142,7 @@ export default function App({ lang }: { lang: Language }) {
         />
 
         <Navbar lang={lang} vcardSaved={vcardSaved} onDownloadVCard={handleDownloadVCard} />
+        <AnalyticsPreferences lang={lang} />
         <FastScrollThumb />
         <main>
           <HeroSection
