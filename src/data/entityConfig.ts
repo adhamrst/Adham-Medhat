@@ -59,6 +59,7 @@ export const PUBLIC_MEDIA_ASSETS = {
     imageGenGoogleCloud: '/images/certificates/adham-medhat-generative-ai-image-generation-google-cloud.webp',
     aiCareerAsean: '/images/certificates/adham-medhat-ai-career-readiness-asean-foundation.webp',
     medicalConference2ndHorus: '/images/certificates/adham-medhat-medical-conference-2nd-annual-horus-university.webp',
+    medicalConference2ndOrganizerHorus: '/images/certificates/adham-medhat-horus-university-2nd-student-medical-conference-organizer-2026.webp',
     elingeniumInternship: '/images/certificates/adham-medhat-creative-agency-internship-elingenium.webp',
   },
 } as const;

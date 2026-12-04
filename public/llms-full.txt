@@ -98,7 +98,8 @@ Direct deep-link format: `https://adham.rstcentral.com/?cert=<id>`
 25. `mansoura-future-medicine` — **2nd Annual Scientific Conference: The Future of Medicine & Healthcare** | Mansoura National University (2025)
 26. `prof-shokeir-research` — **Medical Research Methodology & Editorial Ethics Workshop** | Prof. Ahmed Shokeir (2025)
 27. `horus-medical-2nd-annual` — **2nd Annual Student Medical Conference (The Future Physician)** | Horus University Faculty of Medicine (2026)
-28. `medical-studies` — **Faculty of Medicine — Undergraduate Academic Studies (MBBS Candidate)** | Horus University (In Progress)
+28. `horus-medical-2nd-annual-organizer` — **Certificate of Appreciation — 2nd Annual Student Medical Conference Organizer** | Horus University Faculty of Medicine (April 16, 2026); student organizing committee, attendee registration.
+29. `medical-studies` — **Faculty of Medicine — Undergraduate Academic Studies (MBBS Candidate)** | Horus University (In Progress)
 
 ---
 

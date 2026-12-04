@@ -1160,6 +1160,32 @@ export const CREDENTIALS: CredentialItem[] = [
     linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
   },
   {
+    id: 'horus-medical-2nd-annual-organizer',
+    categoryId: 'medical',
+    title: {
+      en: '2nd Annual Student Medical Conference — Organizer',
+      ar: 'تنظيم المؤتمر السنوي الثاني لطلاب طب جامعة حورس',
+    },
+    category: { en: 'Academic Medical Leadership & Organizing', ar: 'تنظيم المؤتمرات الطبية الأكاديمية' },
+    issuer: { en: 'Horus University · Faculty of Medicine', ar: 'جامعة حورس · كلية الطب البشري' },
+    year: '2026',
+    issuedTo: 'Presented to: Adham Ahmed Medhat · أدهم أحمد مدحت',
+    image: ASSETS.certificates.medicalConference2ndOrganizerHorus,
+    imageAlt: {
+      en: 'Certificate of Appreciation for Adham Ahmed Medhat as an organizer of the 2nd Annual Student Medical Conference at Horus University',
+      ar: 'شهادة تقدير لأدهم أحمد مدحت بصفته منظّمًا للمؤتمر السنوي الثاني لطلاب طب جامعة حورس',
+    },
+    description: {
+      en: 'Certificate of Appreciation for organizing “The Future Physician: Mind, Innovation and Responsible Care,” held on April 16, 2026, at Horus University Faculty of Medicine. Adham handled attendee registration as part of the student organizing committee.',
+      ar: 'شهادة تقدير للمشاركة في تنظيم مؤتمر «طبيب المستقبل: الفكر والابتكار والرعاية المسؤولة»، المنعقد في ١٦ أبريل ٢٠٢٦ بكلية الطب البشري بجامعة حورس. تولّى أدهم تسجيل الحضور ضمن لجنة التنظيم الطلابية.',
+    },
+    highlights: {
+      en: ['Student organizing committee', 'Attendee registration', 'Horus University Faculty of Medicine · April 16, 2026'],
+      ar: ['لجنة التنظيم الطلابية', 'تسجيل الحضور', 'كلية الطب البشري بجامعة حورس · ١٦ أبريل ٢٠٢٦'],
+    },
+    linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
+  },
+  {
     id: 'medical-studies',
     categoryId: 'medical',
     title: {
