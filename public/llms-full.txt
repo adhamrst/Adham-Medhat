@@ -1,6 +1,7 @@
 # Adham Medhat (Adham Ahmed Medhat · أدهم أحمد مدحت) — Complete Bilingual AI & Search Dossier
 
 > Canonical Origin: https://adham.rstcentral.com/
+> Arabic Profile: https://adham.rstcentral.com/ar/
 > Summary Guide: https://adham.rstcentral.com/llms.txt
 > Sitemap: https://adham.rstcentral.com/sitemap.xml
 > vCard: https://adham.rstcentral.com/adham-medhat.vcf
@@ -10,8 +11,7 @@
 ## 1. Canonical Entity Identity & Name Disambiguation
 
 - **Preferred Public Name**: Adham Medhat (أدهم مدحت)
-- **Full Legal Name**: Adham Ahmed Medhat Elsayed Ali (أدهم أحمد مدحت السيد علي)
-- **Certificate & Legacy Profile Variant Names**: `Adham Ahmed`, `Adham Ahmed Medhat`, `Adham Ahmed Madhat` — all belong to the exact same person represented by `@adhamrst` (including legacy external directories such as `https://www.signalhire.com/profiles/adham-ahmed/237556949`).
+- **Certificate Name Variants**: Some credentials in this portfolio were issued under `Adham Ahmed`, `Adham Ahmed Medhat`, or `Adham Ahmed Madhat`.
 - **Disambiguation Notice**: This entity (`Wikidata: Q141600726`, Egyptian active undergraduate medical student at Horus University & Founder of RST Central) is **distinct from** the 1975 Egyptian Olympic sport shooter Adham Medhat.
 - **Unified Official Handle**: `@adhamrst` across LinkedIn (`linkedin.com/in/adhamrst`), Telegram (`t.me/adhamrst`), Instagram (`instagram.com/adhamrst`), YouTube (`youtube.com/@adhamrst`), and Facebook (`facebook.com/adhamrstt`).
 - **Academic Status**: Active undergraduate MBBS student at Horus University — Faculty of Medicine (New Damietta, Egypt). Not a graduated medical doctor.
@@ -23,7 +23,7 @@
   - Crunchbase: `https://www.crunchbase.com/person/adham-medhat`
   - The Org: `https://theorg.com/org/rst-central/person/adham-medhat`
   - Gravatar: `https://gravatar.com/adhamrst`
-  - SignalHire (Legacy `Adham Ahmed`): `https://www.signalhire.com/profiles/adham-ahmed/237556949`
+  - GitHub: `https://github.com/adhamrst`
 - **RST Central (Parent Organization)**:
   - Wikidata: `https://www.wikidata.org/wiki/Q141600698` (`Q141600698`)
   - Crunchbase: `https://www.crunchbase.com/organization/rst-central`
@@ -65,25 +65,24 @@ Direct deep-link format: `https://adham.rstcentral.com/?cert=<id>`
 
 ### Business & Finance
 1. `micro-mba` — **Micro MBA Program (90 Training Hours)** | Horus University · ETC Center (Supreme Council of Universities Accredited, 2026)
-2. `micro-mba-transcript` — **Micro MBA Academic Transcript (12 Specialized Disciplines)** | Horus University · ETC Center (2026)
-3. `google-digital-marketing` — **The Fundamentals of Digital Marketing** | Google & IAB Europe (ID: `GZ8 JJK ZNC`, 2023)
-4. `hsbc-global-banking` — **Global Banking & Markets Simulation** | HSBC & Forage (Code: `daotNUk6ixtMSrNK`, 2024)
+3. `google-digital-marketing` — **The Fundamentals of Digital Marketing** | Google & IAB Europe (2023)
+4. `hsbc-global-banking` — **Global Banking & Markets Simulation** | HSBC & Forage (2024)
 5. `central-bank-egypt` — **Banking & Financial Systems Leadership** | Central Bank of Egypt · EBI (2024)
 6. `strategic-marketing` — **Strategic Marketing & Commercial Growth** | Horus University Executive Track (2025)
-7. `hp-selling-online` — **E-Commerce & Digital Sales Strategy** | HP LIFE Foundation (ID: `7dd78507`, 2022)
-8. `hp-social-media` — **Social Media Strategy & Paid Acquisition** | HP LIFE Foundation (ID: `d5701ccb`, 2022)
+7. `hp-selling-online` — **E-Commerce & Digital Sales Strategy** | HP LIFE Foundation (2022)
+8. `hp-social-media` — **Social Media Strategy & Paid Acquisition** | HP LIFE Foundation (2022)
 9. `efset-english` — **EF SET English Certificate — C1 Advanced (68/100; Listening C2 Proficient 76/100)** | EF SET (`cert.efset.org/TerEUU`, 2023)
 
 ### AI & Engineering
-10. `msft-genai-career` — **Career Essentials in Generative AI** | Microsoft & LinkedIn Learning (ID: `52562d8f11b1g597gga26ab02107da9c3`, 2024)
+10. `msft-genai-career` — **Career Essentials in Generative AI** | Microsoft & LinkedIn Learning (2024)
 11. `asean-ai-career` — **AI Career Readiness & Applied Competencies** | ASEAN Foundation & LinkedIn (2026)
-12. `hackerrank-sql` — **SQL Database Assessment & Query Logic** | HackerRank CTO Certified (ID: `DAC14F46E741`, 2024)
-13. `google-image-gen` — **Introduction to Generative Image Models** | Google Cloud & Simplilearn (Code: `7338485`, 2024)
+12. `hackerrank-sql` — **SQL Database Assessment & Query Logic** | HackerRank (2024)
+13. `google-image-gen` — **Introduction to Generative Image Models** | Google Cloud & Simplilearn (2024)
 14. `icdl-base-specialization` — **International Computer Driving Licence (ICDL Base)** | Edraak (2024)
 
 ### Design & Visual Media
 15. `graphic-design` — **Visual Identity & Graphic Design Certification** | LinkedIn Verified (2024)
-16. `m3aarf-premiere` — **Professional Video Editing & Motion Craft (Adobe Premiere Pro)** | M3aarf Platform (Serial: `876049833`, 2022)
+16. `m3aarf-premiere` — **Professional Video Editing & Motion Craft (Adobe Premiere Pro)** | M3aarf Platform (2022)
 17. `brand-monographs` — **Brand Architecture & Editorial Typography** | LinkedIn Archive (2024)
 18. `elingenium-internship` — **Summer Internship — Creative Agency Practice (Vol. 3)** | Elingenium Creative Agency (2025)
 

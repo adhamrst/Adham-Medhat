@@ -59,11 +59,6 @@
       <image:caption>Executive Micro MBA certificate accredited by the Supreme Council of Universities awarded to Adham Ahmed Medhat</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://adham.rstcentral.com/images/certificates/adham-medhat-micro-mba-transcript-horus-university.webp</image:loc>
-      <image:title>Adham Medhat — Micro MBA Academic Transcript (12 Disciplines)</image:title>
-      <image:caption>Official 90-hour Micro MBA academic transcript across 12 management disciplines from Horus University ETC</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://adham.rstcentral.com/images/certificates/adham-medhat-digital-marketing-google-iab.webp</image:loc>
       <image:title>Adham Medhat — Google &amp; IAB Europe Digital Marketing Certification</image:title>
       <image:caption>Fundamentals of Digital Marketing certification awarded by Google and IAB Europe to Adham Ahmed Medhat</image:caption>
@@ -178,5 +173,8 @@
       <image:title>Adham Medhat — Faculty of Medicine at Horus University</image:title>
       <image:caption>Academic medical studies record at Horus University, New Damietta, Egypt</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://adham.rstcentral.com/ar/</loc>
   </url>
 </urlset>

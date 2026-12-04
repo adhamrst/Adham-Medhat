@@ -1,0 +1,104 @@
+const MEASUREMENT_ID = 'G-H8WKVX7S8P';
+const CONSENT_KEY = 'adham_analytics_consent_v1';
+const DISABLE_FLAG = `ga-disable-${MEASUREMENT_ID}` as const;
+const analyticsWindow = window as Window & {
+  dataLayer?: unknown[];
+  [DISABLE_FLAG]?: boolean;
+};
+
+export type AnalyticsConsent = 'granted' | 'denied';
+let consent: AnalyticsConsent | null = null;
+let tagStarted = false;
+
+export type AdhamContentType =
+  | 'adham_social'
+  | 'adham_venture'
+  | 'adham_credential'
+  | 'adham_contact';
+
+export function hasGlobalPrivacyControl(): boolean {
+  return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+}
+
+export function getAnalyticsConsent(): AnalyticsConsent | null {
+  if (hasGlobalPrivacyControl()) return 'denied';
+  try {
+    const stored = localStorage.getItem(CONSENT_KEY);
+    if (stored === 'granted' || stored === 'denied') return stored;
+  } catch {
+    // A choice still applies to the current page when browser storage is unavailable.
+  }
+  if (consent) return consent;
+  return /(?:^|;\s*)rst_consent=denied(?:;|$)/.test(document.cookie) ? 'denied' : null;
+}
+
+function gtag(..._args: unknown[]): void {
+  (analyticsWindow.dataLayer ??= []).push(arguments);
+}
+
+function applyAnalyticsConsent(choice: AnalyticsConsent | null): void {
+  const enabled = choice === 'granted' && location.origin === 'https://adham.rstcentral.com';
+  analyticsWindow[DISABLE_FLAG] = !enabled;
+  if (!enabled || tagStarted) return;
+
+  tagStarted = true;
+  gtag('consent', 'default', {
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  gtag('js', new Date());
+  gtag('config', MEASUREMENT_ID, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    cookie_domain: 'none',
+    page_location: new URL(document.documentElement.lang === 'ar' ? '/ar/' : '/', location.origin).href,
+    page_referrer: document.referrer ? new URL(document.referrer).origin : '',
+  });
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
+  document.head.appendChild(script);
+}
+
+export function setAnalyticsConsent(choice: AnalyticsConsent): void {
+  consent = hasGlobalPrivacyControl() ? 'denied' : choice;
+  try {
+    localStorage.setItem(CONSENT_KEY, consent);
+  } catch {
+    // Visitors can still change their choice for the current page.
+  }
+  applyAnalyticsConsent(consent);
+}
+
+export function watchAnalyticsConsent(onChange: (choice: AnalyticsConsent | null) => void): () => void {
+  const sync = () => {
+    const choice = getAnalyticsConsent();
+    applyAnalyticsConsent(choice);
+    onChange(choice);
+  };
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== CONSENT_KEY && event.key !== null) return;
+    consent = null;
+    sync();
+  };
+  sync();
+  window.addEventListener('storage', onStorage);
+  return () => window.removeEventListener('storage', onStorage);
+}
+
+export function trackSelectContent(
+  contentType: AdhamContentType,
+  contentId: string,
+  extra?: Record<string, unknown>
+): void {
+  if (!tagStarted || getAnalyticsConsent() !== 'granted') return;
+  gtag('event', 'select_content', {
+    content_type: contentType,
+    content_id: contentId,
+    transport_type: 'beacon',
+    ...extra,
+  });
+}

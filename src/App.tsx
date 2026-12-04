@@ -12,81 +12,19 @@ import { Navbar } from './components/Navbar';
 import { PressSection } from './components/PressSection';
 import { SocialHubSection } from './components/SocialHubSection';
 import { VenturesSection } from './components/VenturesSection';
-import { CredentialItem, Language, UI_COPY } from './data/profileData';
+import { Language, UI_COPY } from './data/profileData';
 import { ambientAudio } from './utils/ambientAudio';
-import { buildVCardString, sanitizeStoredCredentials } from './utils/portfolioLogic';
+import { buildVCardString } from './utils/portfolioLogic';
 
 const QrPassModal = lazy(() =>
   import('./components/QrPassModal').then((module) => ({ default: module.QrPassModal })),
 );
-const OwnerStudioModal = lazy(() =>
-  import('./components/OwnerStudioModal').then((module) => ({
-    default: module.OwnerStudioModal,
-  })),
-);
-
-const UPLOADED_CERTS_STORAGE_KEY = 'adham_uploaded_credentials_v1';
-const PREFERRED_LANG_STORAGE_KEY = 'adham_preferred_lang_v1';
-
-const SEO_PAGE_TITLES: Record<Language, string> = {
-  en: 'Adham Medhat (أدهم مدحت) — Medical Student, Founder & Creative Director',
-  ar: 'أدهم مدحت (Adham Medhat) — طالب طب بشري، مؤسس RST Central ومصمم هويات بصرية',
-};
-
-const SEO_PAGE_DESCRIPTIONS: Record<Language, string> = {
-  en: 'Official personal website of Adham Medhat (Adham Ahmed Medhat · أدهم مدحت) — Medical Student at Horus University, Founder of RST Central, Micro MBA holder, and Graphic Designer.',
-  ar: 'الموقع الرسمي لأدهم مدحت (أدهم أحمد مدحت) — طالب طب بشري بجامعة حورس، مؤسس منصة RST Central، حاصل على Micro MBA، ومصمم جرافيك وهويات بصرية.',
-};
-
-function loadStoredCredentials(): CredentialItem[] {
-  if (typeof window === 'undefined') return [];
-  try {
-    const raw = window.localStorage.getItem(UPLOADED_CERTS_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return sanitizeStoredCredentials(parsed);
-  } catch {
-    return [];
-  }
-}
-
-function detectInitialOwnerMode(): boolean {
-  if (typeof window === 'undefined') return false;
-  const params = new URLSearchParams(window.location.search);
-  return params.get('studio') === '1' || window.location.hash === '#studio';
-}
-
-function detectInitialLanguage(): Language {
-  if (typeof window === 'undefined') return 'en';
-  const params = new URLSearchParams(window.location.search);
-  const queryLang = params.get('lang');
-  if (queryLang === 'ar' || queryLang === 'en') return queryLang;
-  try {
-    const storedLang = window.localStorage.getItem(PREFERRED_LANG_STORAGE_KEY);
-    if (storedLang === 'ar' || storedLang === 'en') return storedLang;
-  } catch {
-    // Ignore storage access errors
-  }
-  return 'en';
-}
-
-export default function App() {
-  const [lang, setLang] = useState<Language>(() => detectInitialLanguage());
+export default function App({ lang }: { lang: Language }) {
   const [vcardSaved, setVcardSaved] = useState(false);
   const [isAmbientPlaying, setIsAmbientPlaying] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [isQrOpen, setIsQrOpen] = useState(false);
   const [hasLoadedQrModal, setHasLoadedQrModal] = useState(false);
-  const [isOwnerMode, setIsOwnerMode] = useState<boolean>(() => detectInitialOwnerMode());
-  const [isOwnerStudioOpen, setIsOwnerStudioOpen] = useState<boolean>(() =>
-    detectInitialOwnerMode(),
-  );
-  const [hasLoadedOwnerModal, setHasLoadedOwnerModal] = useState<boolean>(() =>
-    detectInitialOwnerMode(),
-  );
-  const [customCredentials, setCustomCredentials] = useState<CredentialItem[]>(() =>
-    loadStoredCredentials(),
-  );
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -94,60 +32,6 @@ export default function App() {
     damping: 32,
     restDelta: 0.001,
   });
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title = SEO_PAGE_TITLES[lang];
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', SEO_PAGE_DESCRIPTIONS[lang]);
-    }
-    try {
-      window.localStorage.setItem(PREFERRED_LANG_STORAGE_KEY, lang);
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [lang]);
-
-  const handleLanguageChange = useCallback((nextLang: Language) => {
-    setLang(nextLang);
-    if (typeof window !== 'undefined') {
-      try {
-        const url = new URL(window.location.href);
-        if (nextLang === 'ar') {
-          url.searchParams.set('lang', 'ar');
-        } else {
-          url.searchParams.delete('lang');
-        }
-        window.history.replaceState(null, '', url.toString());
-      } catch {
-        // Ignore History API errors
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(UPLOADED_CERTS_STORAGE_KEY, JSON.stringify(customCredentials));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [customCredentials]);
-
-  // Hidden owner keyboard shortcut (Ctrl+Shift+U or Cmd+Shift+U)
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'u') {
-        event.preventDefault();
-        setIsOwnerMode(true);
-        setHasLoadedOwnerModal(true);
-        setIsOwnerStudioOpen(true);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -240,28 +124,9 @@ export default function App() {
     window.setTimeout(() => setVcardSaved(false), 3500);
   }, []);
 
-  const handleUnlockOwnerStudio = useCallback(() => {
-    setIsOwnerMode(true);
-    setHasLoadedOwnerModal(true);
-    setIsOwnerStudioOpen(true);
-  }, []);
-
-  const handleLockOwnerMode = useCallback(() => {
-    setIsOwnerStudioOpen(false);
-    setIsOwnerMode(false);
-  }, []);
-
   const handleOpenQrPass = useCallback(() => {
     setHasLoadedQrModal(true);
     setIsQrOpen(true);
-  }, []);
-
-  const handlePublishPreview = useCallback((credential: CredentialItem) => {
-    setCustomCredentials((prev) => [credential, ...prev]);
-  }, []);
-
-  const handleRemoveCustomCredential = useCallback((id: string) => {
-    setCustomCredentials((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
   return (
@@ -279,7 +144,6 @@ export default function App() {
         <main>
           <HeroSection
             lang={lang}
-            onLanguageChange={handleLanguageChange}
             vcardSaved={vcardSaved}
             onDownloadVCard={handleDownloadVCard}
             isAmbientPlaying={isAmbientPlaying}
@@ -287,40 +151,18 @@ export default function App() {
             onOpenQrPass={handleOpenQrPass}
           />
           <JourneySection lang={lang} />
-          <CredentialsCarousel
-            lang={lang}
-            customCredentials={customCredentials}
-            onRemoveCustomCredential={handleRemoveCustomCredential}
-            isOwnerMode={isOwnerMode}
-            onOpenOwnerStudio={() => {
-              setHasLoadedOwnerModal(true);
-              setIsOwnerStudioOpen(true);
-            }}
-          />
+          <CredentialsCarousel lang={lang} />
           <VenturesSection lang={lang} />
           <PressSection lang={lang} />
           <SocialHubSection lang={lang} />
           <EntityFaqSection lang={lang} />
         </main>
-        <Footer lang={lang} onOwnerTrigger={handleUnlockOwnerStudio} />
+        <Footer lang={lang} />
 
         {/* Interactive Scannable QR Contact Pass Modal (Lazy-loaded) */}
         <Suspense fallback={null}>
           {hasLoadedQrModal && (
             <QrPassModal isOpen={isQrOpen} lang={lang} onClose={() => setIsQrOpen(false)} />
-          )}
-        </Suspense>
-
-        {/* Private Owner-Only Publisher Studio (Hidden from public visitors, Lazy-loaded) */}
-        <Suspense fallback={null}>
-          {hasLoadedOwnerModal && (
-            <OwnerStudioModal
-              isOpen={isOwnerStudioOpen}
-              lang={lang}
-              onClose={() => setIsOwnerStudioOpen(false)}
-              onPublishPreview={handlePublishPreview}
-              onLockOwnerMode={handleLockOwnerMode}
-            />
           )}
         </Suspense>
 

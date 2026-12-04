@@ -275,10 +275,10 @@ export const CREDENTIALS: CredentialItem[] = [
     category: { en: 'Accredited Executive Program', ar: 'برنامج تنفيذي معتمد من المجلس الأعلى للجامعات' },
     issuer: { en: 'Horus University · ETC Center', ar: 'جامعة حورس · مركز ريادة الأعمال والتدريب' },
     year: '2026',
-    issuedTo: 'Issued to: Adham Ahmed Medhat Elsayed Ali · أدهم أحمد مدحت',
+    issuedTo: 'Issued to: Adham Ahmed Medhat · أدهم أحمد مدحت',
     image: ASSETS.certificates.microMba,
     imageAlt: {
-      en: 'Horus University ETC Micro MBA Program official certificate awarded to Adham Ahmed Medhat Elsayed Ali',
+      en: 'Horus University ETC Micro MBA Program certificate awarded to Adham Medhat',
       ar: 'شهادة برنامج مايكرو MBA المعتمدة من مركز ريادة الأعمال والتدريب بجامعة حورس لأدهم أحمد مدحت',
     },
     description: {
@@ -295,40 +295,6 @@ export const CREDENTIALS: CredentialItem[] = [
         '90 ساعة تدريبية معتمدة من المجلس الأعلى للجامعات',
         'بتوقيع رئيس جامعة حورس أ.د. السعيد عبد الهادي',
         'مشروع التخرج التنافسي وتطبيقات الأعمال المتكاملة',
-      ],
-    },
-    linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
-  },
-  {
-    id: 'micro-mba-transcript',
-    categoryId: 'business',
-    title: {
-      en: 'Micro MBA Academic Transcript (12 Specialized Disciplines)',
-      ar: 'السجل الأكاديمي لمسارات مايكرو MBA (12 تخصصاً إدارياً)',
-    },
-    category: { en: 'Official Academic Transcript', ar: 'السجل الأكاديمي والبيان الرسمي المعتمد' },
-    issuer: { en: 'Horus University · ETC Center', ar: 'جامعة حورس · مركز ريادة الأعمال والتدريب' },
-    year: '2026',
-    issuedTo: 'Issued to: Adham Ahmed Medhat Elsayed Ali',
-    image: ASSETS.certificates.microMbaTranscript,
-    imageAlt: {
-      en: 'Horus University Micro MBA official Academic Transcript detailing 90 training hours across 12 business modules',
-      ar: 'السجل الأكاديمي الرسمي لمايكرو MBA موضحاً تفاصيل 90 ساعة تدريبية موزعة على 12 مساراً',
-    },
-    description: {
-      en: 'Official academic record certifying granular completion of 90 credit-equivalent training hours across 12 disciplines: Strategic Management, Financial Management, Marketing Management, Project Management, Operations & Supply Chain, Digital Transformation, Innovation & Change, Leadership, and Integrated Business Applications.',
-      ar: 'بيان الدرجات والسجل الأكاديمي الرسمي الموثق لـ 90 ساعة تدريبية تغطي: الإدارة الاستراتيجية، الإدارة المالية، إدارة التسويق، إدارة المشاريع، سلاسل الإمداد، التحول الرقمي والتقنيات الناشئة، قيادة التغيير والابتكار، وتطبيقات الأعمال المتكاملة.',
-    },
-    highlights: {
-      en: [
-        'Granular Breakdown Across 12 Executive Modules',
-        'Digital Transformation & Emerging Technologies Focus',
-        'Official ETC Registrar Seal & Hologram Stamp',
-      ],
-      ar: [
-        'تفصيل دقيق لـ 12 وحدة تدريبية تنفيذية',
-        'التركيز على التحول الرقمي والتقنيات الناشئة',
-        'الختم الرسمي وشعار مركز ريادة الأعمال والتدريب',
       ],
     },
     linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
@@ -357,12 +323,10 @@ export const CREDENTIALS: CredentialItem[] = [
       en: [
         'Search Engine Optimization & Paid Search Strategy',
         'Omnichannel Marketing & Web Analytics',
-        'Verified Credential Code: GZ8 JJK ZNC',
       ],
       ar: [
         'تحسين محركات البحث واستراتيجيات الحملات الممولة',
         'التسويق متعدد القنوات وتحليلات الويب',
-        'رقم تعريف الشهادة المعتمد: GZ8 JJK ZNC',
       ],
     },
     linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
@@ -391,12 +355,10 @@ export const CREDENTIALS: CredentialItem[] = [
       en: [
         'Debt Financing & Capital Markets Analysis',
         'Offshore Corporate Expansion Targeting',
-        'Verification Code: daotNUk6ixtMSrNK',
       ],
       ar: [
         'تحليل تمويل الديون وأسواق رأس المال',
         'دراسة التوسع الخارجي واستراتيجيات التمويل',
-        'رمز التحقق الرسمي: daotNUk6ixtMSrNK',
       ],
     },
     linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
@@ -493,12 +455,10 @@ export const CREDENTIALS: CredentialItem[] = [
       en: [
         'Online Sales Optimization & Product Placement',
         'Customer Service & Post-Purchase Retention',
-        'HP Foundation Global Verification: 7dd78507',
       ],
       ar: [
         'تحسين المبيعات وعرض المنتجات الرقمية',
         'خدمة العملاء وبناء ولاء المستهلك',
-        'كود توثيق مؤسسة HP: 7dd78507',
       ],
     },
     linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
@@ -527,12 +487,10 @@ export const CREDENTIALS: CredentialItem[] = [
       en: [
         'Targeted Multi-Channel Ad Campaigns',
         'Creative Copywriting & Audience Persona Modeling',
-        'HP Foundation Verification: d5701ccb',
       ],
       ar: [
         'إدارة الحملات الإعلانية الموجهة',
         'صياغة الرسائل التسويقية وبناء شخصية العميل',
-        'كود توثيق مؤسسة HP: d5701ccb',
       ],
     },
     linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
@@ -597,12 +555,10 @@ export const CREDENTIALS: CredentialItem[] = [
       en: [
         'Generative AI Foundations & Ethics Frameworks',
         'Enterprise Copilot Workflows & Search Evolution',
-        'Credential ID: 52562d8f11b1g597gga26ab02107da9c3',
       ],
       ar: [
         'أسس وبنيات الذكاء الاصطناعي وأخلاقيات الاستخدام',
         'أتمتة الأعمال باستخدام أنظمة Copilot الحديثة',
-        'كود الاعتماد الرسمي: 52562d8f11b1g597gga26ab02107da9c3',
       ],
     },
     linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
@@ -665,12 +621,10 @@ export const CREDENTIALS: CredentialItem[] = [
       en: [
         'Relational Data Modeling & Multi-Table Joins',
         'Complex Aggregations & Query Optimization',
-        'Official HackerRank Verification ID: DAC14F46E741',
       ],
       ar: [
         'نمذجة البيانات العلائقية والربط بين الجداول',
         'الاستعلامات التجميعية المعقدة وتحسين الأداء',
-        'معرف التوثيق الرسمي: DAC14F46E741',
       ],
     },
     linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
@@ -699,12 +653,10 @@ export const CREDENTIALS: CredentialItem[] = [
       en: [
         'Diffusion Architecture & Latent Space Logic',
         'Visual Prompt Engineering & Model Alignment',
-        'Verification Code: 7338485',
       ],
       ar: [
         'بنية نماذج الانتشار والتمثيل البصري الكامن',
         'هندسة الأوامر البصرية وتوجيه النماذج',
-        'رمز التحقق: 7338485',
       ],
     },
     linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
@@ -803,12 +755,10 @@ export const CREDENTIALS: CredentialItem[] = [
       en: [
         'Non-Linear Video Editing & Visual Pacing',
         'Color Grading & Audio Master Engineering',
-        'Verification Serial: 876049833',
       ],
       ar: [
         'المونتاج الرقمي المتقدم وإيقاع السرد',
         'تصحيح ومعايرة الألوان وهندسة الصوت',
-        'كود التحقق والاعتماد: 876049833',
       ],
     },
     linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
@@ -1410,8 +1360,8 @@ export const ENTITY_FAQS: Array<{
       ar: 'من هو أدهم مدحت (أدهم أحمد مدحت)؟',
     },
     answer: {
-      en: 'Adham Medhat (full legal name Adham Ahmed Medhat, Arabic: أدهم أحمد مدحت) is an Egyptian active undergraduate medical student at Horus University (Faculty of Medicine, New Damietta, Egypt), an executive Micro MBA graduate, a certified graphic and visual identity designer, and the founder of RST Central. He operates across official social platforms under the unified handle @adhamrst.',
-      ar: 'أدهم مدحت (اسمه الكامل أدهم أحمد مدحت) هو طالب طب بشري مقيد بكلية الطب في جامعة حورس بدمياط الجديدة، حاصل على شهادة Micro MBA التنفيذية في الإدارة الاستراتيجية، ومصمم جرافيك وهويات بصرية معتمد، ومؤسس منصة RST Central للتصنيع الرقمي والتصميم. يظهر رسمياً على جميع المنصات بالمعرّف الموحد @adhamrst.',
+      en: 'Adham Medhat is the founder of RST Central and a medical student at Horus University in New Damietta, Egypt. He holds a Micro MBA in Strategic Management and works in visual identity design. His official handle is @adhamrst.',
+      ar: 'أدهم مدحت هو مؤسس RST Central وطالب طب بشري بجامعة حورس في دمياط الجديدة. حاصل على شهادة Micro MBA في الإدارة الاستراتيجية، ويعمل في تصميم الهويات البصرية. معرّفه الرسمي هو @adhamrst.',
     },
   },
   {
@@ -1443,8 +1393,8 @@ export const ENTITY_FAQS: Array<{
       ar: 'هل أدهم مدحت هو نفسه أدهم أحمد المسجل في بعض الشهادات الرسمية؟',
     },
     answer: {
-      en: 'Yes. Adham Medhat’s full legal name is Adham Ahmed Medhat (أدهم أحمد مدحت). Several of his academic certificates, banking simulations, and Horus University credentials are issued under "Adham Ahmed" or "Adham Ahmed Medhat", while his public brand, founder identity, and official website (adham.rstcentral.com) use "Adham Medhat" and "@adhamrst".',
-      ar: 'نعم، هما نفس الشخص. الاسم القانوني الكامل هو أدهم أحمد مدحت (Adham Ahmed Medhat)، ولذلك تصدر بعض الشهادات الجامعية والمصرفية والتقنية باسم "Adham Ahmed" أو "Adham Ahmed Medhat"، بينما تُستخدم الهوية العامة "أدهم مدحت" والمعرّف الموحد "@adhamrst" عبر الموقع الرسمي والمنصات المهنية.',
+      en: 'Some certificates in this portfolio were issued under the shortened name “Adham Ahmed”. This profile identifies Adham Medhat, founder of RST Central and medical student at Horus University, whose official handle is @adhamrst.',
+      ar: 'بعض الشهادات المعروضة هنا صادرة بالاسم المختصر «أدهم أحمد». هذا الموقع يخص أدهم مدحت، مؤسس RST Central وطالب طب بجامعة حورس، صاحب الحسابات الرسمية باسم @adhamrst.',
     },
   },
   {
@@ -1532,12 +1482,12 @@ export const UI_COPY = {
       ar: 'أدهم مدحت',
     },
     tagline: {
-      en: 'Bridging Medicine, Strategic Business Management, and Creative Digital Design.',
-      ar: 'أجمع بين دقة الطب البشري، الإدارة الاستراتيجية للأعمال، والإبداع البصري الرقمي.',
+      en: 'Founder of RST Central and medical student at Horus University.',
+      ar: 'مؤسس RST Central وطالب طب بشري بجامعة حورس.',
     },
     description: {
-      en: 'Medical scholar at Horus University, Micro MBA holder, and Founder of RST Central — uniting analytical precision, executive leadership, and visual craft under one coherent personal entity.',
-      ar: 'طالب طب بشري بجامعة حورس، حاصل على شهادة Micro MBA، ومؤسس منصة RST Central — أدمج بين المنهجية العلمية الدقيقة، القيادة التنفيذية، والتصميم البصري الاحترافي في هوية واحدة متكاملة.',
+      en: 'Based in Egypt, I hold a Micro MBA in Strategic Management and work in visual identity and digital design. Find my work and official profiles as @adhamrst.',
+      ar: 'أعمل في تصميم الهويات البصرية والتصميم الرقمي، وحاصل على شهادة Micro MBA في الإدارة الاستراتيجية. تجد أعمالي وحساباتي الرسمية باسم @adhamrst.',
     },
     ctaPrimary: { en: 'Download vCard', ar: 'تحميل كارت التواصل' },
     ctaConnect: { en: 'Connect · @adhamrst', ar: 'تواصل عبر @adhamrst' },

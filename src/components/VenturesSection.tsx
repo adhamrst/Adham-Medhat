@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { PUBLIC_MEDIA_ASSETS } from '../data/entityConfig';
 import { Language, UI_COPY, VENTURES } from '../data/profileData';
 import { calculateTiltAngles, RST_BOT_WHATSAPP_DIGITS, TiltResult } from '../utils/portfolioLogic';
+import { trackSelectContent } from '../utils/analytics';
 import { EDITORIAL_EASE, EditorialReveal, LineMaskReveal } from './MotionPrimitives';
 import { ResilientImage } from './ResilientImage';
 
@@ -74,6 +75,7 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 dir="ltr"
+                onClick={() => trackSelectContent('adham_venture', 'rst_central_card')}
                 aria-label={
                   lang === 'ar'
                     ? 'بطاقة RST Central — اضغط لزيارة الموقع الرسمي rstcentral.com'
@@ -187,6 +189,7 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                     href={rstVenture.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackSelectContent('adham_venture', rstVenture.id)}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
                     transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
@@ -201,6 +204,7 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                   href={rstConciergeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackSelectContent('adham_contact', 'rst_whatsapp_line')}
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ duration: 0.2, ease: EDITORIAL_EASE }}

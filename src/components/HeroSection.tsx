@@ -6,10 +6,10 @@ import { calculateTiltAngles, TiltResult } from '../utils/portfolioLogic';
 import { EDITORIAL_EASE, LineMaskReveal, StaggerGroup, StaggerItem } from './MotionPrimitives';
 import { ResilientImage } from './ResilientImage';
 import { AnimatedSignature } from './AnimatedSignature';
+import { trackSelectContent } from '../utils/analytics';
 
 interface HeroSectionProps {
   lang: Language;
-  onLanguageChange: (lang: Language) => void;
   vcardSaved: boolean;
   onDownloadVCard: () => void;
   isAmbientPlaying: boolean;
@@ -21,7 +21,6 @@ const DEFAULT_TILT: TiltResult = { rotateX: 0, rotateY: 0, glareX: 50, glareY: 5
 
 export function HeroSection({
   lang,
-  onLanguageChange,
   vcardSaved,
   onDownloadVCard,
   isAmbientPlaying,
@@ -29,6 +28,8 @@ export function HeroSection({
   onOpenQrPass,
 }: HeroSectionProps) {
   const [portraitTilt, setPortraitTilt] = useState<TiltResult>(DEFAULT_TILT);
+  const certificateId = new URLSearchParams(window.location.search).get('cert');
+  const languageSwitchQuery = certificateId ? `?cert=${encodeURIComponent(certificateId)}` : '';
 
   const handlePortraitMove = (event: MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -117,10 +118,11 @@ export function HeroSection({
               aria-label={lang === 'ar' ? 'اختيار اللغة' : 'Language selector'}
               className="inline-flex items-center rounded-lg border border-[#242731] bg-[#101115] p-1"
             >
-              <button
-                type="button"
-                onClick={() => onLanguageChange('en')}
-                aria-pressed={lang === 'en'}
+              <a
+                href={`/${languageSwitchQuery}`}
+                hrefLang="en"
+                lang="en"
+                aria-current={lang === 'en' ? 'page' : undefined}
                 className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   lang === 'en'
                     ? 'bg-[#D4A853] text-[#070709]'
@@ -128,11 +130,12 @@ export function HeroSection({
                 }`}
               >
                 English
-              </button>
-              <button
-                type="button"
-                onClick={() => onLanguageChange('ar')}
-                aria-pressed={lang === 'ar'}
+              </a>
+              <a
+                href={`/ar/${languageSwitchQuery}`}
+                hrefLang="ar"
+                lang="ar"
+                aria-current={lang === 'ar' ? 'page' : undefined}
                 className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   lang === 'ar'
                     ? 'bg-[#D4A853] text-[#070709]'
@@ -140,7 +143,7 @@ export function HeroSection({
                 }`}
               >
                 العربية
-              </button>
+              </a>
             </div>
           </div>
         </motion.div>
@@ -157,11 +160,9 @@ export function HeroSection({
                 transition={{ duration: 0.55, delay: 0.08, ease: EDITORIAL_EASE }}
                 className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-[#D4A853]"
               >
-                <span className="font-[var(--font-arabic)] tracking-normal">أدهم أحمد مدحت</span>
-                <span aria-hidden="true" className="text-[#6F7280]">
-                  ·
+                <span lang={lang === 'ar' ? 'en' : 'ar'}>
+                  {lang === 'ar' ? 'Adham Medhat' : 'أدهم مدحت'}
                 </span>
-                <span className="tracking-wide">Adham Ahmed Medhat</span>
               </motion.p>
 
               <LineMaskReveal immediate delay={0.14} duration={0.82}>
@@ -205,7 +206,10 @@ export function HeroSection({
                 type="button"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={onDownloadVCard}
+                onClick={() => {
+                  trackSelectContent('adham_contact', 'hero_vcard');
+                  onDownloadVCard();
+                }}
                 className="inline-flex min-h-11 sm:min-h-12 flex-1 sm:flex-none items-center justify-center gap-2 rounded-lg bg-[#D4A853] px-5 sm:px-6 py-2.5 sm:py-3 text-sm font-semibold text-[#070709] transition-colors duration-200 hover:bg-[#E8C478] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8C478]"
               >
                 {vcardSaved ? (
@@ -239,7 +243,10 @@ export function HeroSection({
                 type="button"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={onOpenQrPass}
+                onClick={() => {
+                  trackSelectContent('adham_contact', 'hero_qr_pass');
+                  onOpenQrPass();
+                }}
                 className="inline-flex min-h-11 sm:min-h-12 items-center justify-center gap-2 rounded-lg border border-[#242731] bg-[#0D0E13] px-4 py-2.5 sm:py-3 text-sm font-medium text-[#D5D3CC] transition-colors duration-200 hover:border-[#D4A853] hover:text-[#D4A853] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A853]"
               >
                 <QrCode className="h-4 w-4 text-[#D4A853]" aria-hidden="true" />
@@ -298,6 +305,7 @@ export function HeroSection({
                     href="https://linkedin.com/in/adhamrst"
                     target="_blank"
                     rel="noopener noreferrer me"
+                    onClick={() => trackSelectContent('adham_social', 'portrait_fan:linkedin')}
                     title="LinkedIn · in/adhamrst"
                     aria-label="LinkedIn (in/adhamrst)"
                     className="portrait-arc-box portrait-arc-1 focus-visible:outline-none"
@@ -318,6 +326,7 @@ export function HeroSection({
                     href="https://t.me/adhamrst"
                     target="_blank"
                     rel="noopener noreferrer me"
+                    onClick={() => trackSelectContent('adham_social', 'portrait_fan:telegram')}
                     title="Telegram · @adhamrst"
                     aria-label="Telegram (@adhamrst)"
                     className="portrait-arc-box portrait-arc-2 focus-visible:outline-none"
@@ -338,6 +347,7 @@ export function HeroSection({
                     href="https://instagram.com/adhamrst"
                     target="_blank"
                     rel="noopener noreferrer me"
+                    onClick={() => trackSelectContent('adham_social', 'portrait_fan:instagram')}
                     title="Instagram · @adhamrst"
                     aria-label="Instagram (@adhamrst)"
                     className="portrait-arc-box portrait-arc-3 focus-visible:outline-none"
@@ -358,6 +368,7 @@ export function HeroSection({
                     href="https://wa.me/12029780356?text=Hello%20RST%20Central%20%2F%20Adham%20Medhat%2C%20I%20visited%20adham.rstcentral.com."
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackSelectContent('adham_social', 'portrait_fan:whatsapp')}
                     title="WhatsApp · RST Central Line (+1 202-978-0356)"
                     aria-label="WhatsApp (RST Central Direct Line)"
                     className="portrait-arc-box portrait-arc-4 focus-visible:outline-none"

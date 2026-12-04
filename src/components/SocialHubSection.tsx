@@ -9,6 +9,7 @@ import {
   UI_COPY,
 } from '../data/profileData';
 import { buildWhatsAppUrl, RST_BOT_WHATSAPP_DIGITS } from '../utils/portfolioLogic';
+import { trackSelectContent } from '../utils/analytics';
 import {
   EDITORIAL_EASE,
   EditorialReveal,
@@ -76,6 +77,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
     INQUIRY_TOPICS.find((t) => t.id === selectedTopicId) ?? INQUIRY_TOPICS[0];
 
   const handleCopyHandle = async () => {
+    trackSelectContent('adham_contact', 'copy_handle');
     try {
       await navigator.clipboard.writeText('@adhamrst');
       setCopiedHandle(true);
@@ -95,6 +97,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
       return;
     }
     setValidationError(false);
+    trackSelectContent('adham_contact', `whatsapp_composer_prepare:${selectedTopicId}`);
     setPreparedWhatsApp({ url: result.url, previewText: result.previewText });
   };
 
@@ -157,6 +160,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer me"
+                  onClick={() => trackSelectContent('adham_social', item.id)}
                   whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.985 }}
                   transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
@@ -291,11 +295,17 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                       <p className="mt-1.5 text-xs leading-5 text-[#C8C7C1]">
                         {preparedWhatsApp.previewText}
                       </p>
-                      <a
-                        href={preparedWhatsApp.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F4F3EF] underline decoration-[#D4A853] underline-offset-4 hover:text-[#D4A853]"
+                       <button
+                         type="button"
+                         onClick={() => {
+                           trackSelectContent(
+                             'adham_contact',
+                             `whatsapp_concierge_launch:${selectedTopicId}`
+                           );
+                           // Keep the message out of link URLs collected by analytics.
+                           window.open(preparedWhatsApp.url, '_blank', 'noopener,noreferrer');
+                         }}
+                         className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#F4F3EF] underline decoration-[#D4A853] underline-offset-4 hover:text-[#D4A853]"
                       >
                         <span>
                           {lang === 'ar'
@@ -303,7 +313,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                             : 'Launch RST Central WhatsApp Concierge'}
                         </span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
+                       </button>
                     </motion.div>
                   )}
                 </AnimatePresence>

@@ -40,7 +40,6 @@ export const PUBLIC_MEDIA_ASSETS = {
    */
   certificates: {
     microMba: '/images/certificates/adham-medhat-micro-mba-horus-university.webp',
-    microMbaTranscript: '/images/certificates/adham-medhat-micro-mba-transcript-horus-university.webp',
     generativeAiMicrosoft: '/images/certificates/adham-medhat-generative-ai-career-essentials-microsoft.webp',
     digitalMarketingGoogle: '/images/certificates/adham-medhat-digital-marketing-google-iab.webp',
     globalBankingHsbc: '/images/certificates/adham-medhat-global-banking-markets-hsbc.webp',
@@ -65,7 +64,7 @@ export const PUBLIC_MEDIA_ASSETS = {
 } as const;
 
 /**
- * Google Knowledge Panel Authority Hooks (Crunchbase + Wikidata + SignalHire)
+ * Public profiles for the person and RST Central organizations.
  *
  * Verified live Crunchbase, Wikidata Q-IDs, and legacy-name authority URLs
  * matching `index.html` Schema.org JSON-LD `sameAs` for Google Knowledge Graph & AI search engines.
@@ -79,7 +78,6 @@ export const ENTITY_AUTHORITY_PROFILES = {
   wikidataOrgUrl: 'https://www.wikidata.org/wiki/Q141600698' as string,
   wikidataRstPrintsUrl: 'https://www.wikidata.org/wiki/Q141600763' as string,
   wikidataRstDesignsUrl: 'https://www.wikidata.org/wiki/Q141600774' as string,
-  signalHirePersonUrl: 'https://www.signalhire.com/profiles/adham-ahmed/237556949' as string,
   gravatarPersonUrl: 'https://gravatar.com/adhamrst' as string,
   theOrgPersonUrl: 'https://theorg.com/org/rst-central/person/adham-medhat' as string,
   theOrgOrgUrl: 'https://theorg.com/org/rst-central' as string,

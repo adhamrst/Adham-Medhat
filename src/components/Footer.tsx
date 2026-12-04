@@ -1,28 +1,48 @@
-import { useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { Language, UI_COPY } from '../data/profileData';
 import { EditorialReveal } from './MotionPrimitives';
+import {
+  getAnalyticsConsent,
+  hasGlobalPrivacyControl,
+  setAnalyticsConsent,
+  trackSelectContent,
+  watchAnalyticsConsent,
+  type AnalyticsConsent,
+} from '../utils/analytics';
 
-interface FooterProps {
-  lang: Language;
-  onOwnerTrigger: () => void;
-}
+const consentCopy = {
+  en: {
+    title: 'Privacy & analytics',
+    description: 'Optional Google Analytics helps measure visits and interactions. You can change your choice here any time.',
+    allow: 'Allow analytics',
+    decline: 'Keep analytics off',
+    enabled: 'Analytics is on.',
+    disabled: 'Analytics is off.',
+    gpc: 'Analytics is off because your browser sends a Global Privacy Control signal.',
+  },
+  ar: {
+    title: 'الخصوصية والتحليلات',
+    description: 'تساعد تحليلات Google الاختيارية في قياس الزيارات والتفاعلات. يمكنك تغيير اختيارك هنا في أي وقت.',
+    allow: 'السماح بالتحليلات',
+    decline: 'إيقاف التحليلات',
+    enabled: 'التحليلات مفعّلة.',
+    disabled: 'التحليلات متوقفة.',
+    gpc: 'التحليلات متوقفة لأن متصفحك يرسل إشارة التحكم العام بالخصوصية.',
+  },
+};
 
-export function Footer({ lang, onOwnerTrigger }: FooterProps) {
+export function Footer({ lang }: { lang: Language }) {
   const year = new Date().getFullYear();
-  const tapCounterRef = useRef<{ count: number; lastTap: number }>({ count: 0, lastTap: 0 });
+  const [consent, setConsent] = useState(getAnalyticsConsent);
+  const copy = consentCopy[lang];
+  const gpc = hasGlobalPrivacyControl();
 
-  const handleCopyrightTap = () => {
-    const now = Date.now();
-    if (now - tapCounterRef.current.lastTap > 1600) {
-      tapCounterRef.current = { count: 1, lastTap: now };
-      return;
-    }
-    tapCounterRef.current = { count: tapCounterRef.current.count + 1, lastTap: now };
-    if (tapCounterRef.current.count >= 5) {
-      tapCounterRef.current = { count: 0, lastTap: 0 };
-      onOwnerTrigger();
-    }
+  useEffect(() => watchAnalyticsConsent(setConsent), []);
+
+  const chooseAnalytics = (choice: AnalyticsConsent) => {
+    setAnalyticsConsent(choice);
+    setConsent(getAnalyticsConsent());
   };
 
   return (
@@ -41,6 +61,7 @@ export function Footer({ lang, onOwnerTrigger }: FooterProps) {
               href="https://rstcentral.com"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackSelectContent('adham_venture', 'footer_rst_central')}
               className="transition-colors hover:text-[#F4F3EF]"
             >
               RST Central
@@ -49,6 +70,7 @@ export function Footer({ lang, onOwnerTrigger }: FooterProps) {
               href="https://www.horus.edu.eg"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackSelectContent('adham_credential', 'footer_horus_university')}
               className="transition-colors hover:text-[#F4F3EF]"
             >
               {lang === 'ar' ? 'جامعة حورس' : 'Horus University'}
@@ -56,6 +78,7 @@ export function Footer({ lang, onOwnerTrigger }: FooterProps) {
             <a
               href="/adham-medhat.vcf"
               download="adham-medhat.vcf"
+              onClick={() => trackSelectContent('adham_contact', 'footer_vcard')}
               className="transition-colors hover:text-[#D4A853]"
             >
               vCard
@@ -63,12 +86,31 @@ export function Footer({ lang, onOwnerTrigger }: FooterProps) {
           </div>
         </div>
 
+        <section aria-labelledby="analytics-heading" className="border-b border-[#242731] py-5 text-sm text-[#9D9FA8]">
+          <h2 id="analytics-heading" className="font-semibold text-[#F4F3EF]">{copy.title}</h2>
+          <p className="mt-1">{copy.description}</p>
+          <p className="mt-1" role="status">
+            {gpc ? copy.gpc : consent === 'granted' ? copy.enabled : copy.disabled}
+          </p>
+          {!gpc && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {(['granted', 'denied'] as const).map((choice) => (
+                <button
+                  key={choice}
+                  type="button"
+                  aria-pressed={consent === choice}
+                  onClick={() => chooseAnalytics(choice)}
+                  className="min-h-11 rounded-md border border-[#444753] px-3 text-xs font-semibold text-[#F4F3EF] transition-colors hover:border-[#D4A853] focus-visible:outline-2 focus-visible:outline-[#D4A853] aria-pressed:border-[#D4A853] aria-pressed:text-[#D4A853]"
+                >
+                  {choice === 'granted' ? copy.allow : copy.decline}
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
         <div className="mt-5 sm:mt-6 flex flex-col items-start justify-between gap-4 text-xs text-[#858894] sm:flex-row sm:items-center">
           <p>
-            <span onClick={handleCopyrightTap} className="select-none">
-              ©
-            </span>{' '}
-            <span className="tabular-nums">{year}</span> {UI_COPY.footer.rights[lang]}
+            © <span className="tabular-nums">{year}</span> {UI_COPY.footer.rights[lang]}
           </p>
 
           <a

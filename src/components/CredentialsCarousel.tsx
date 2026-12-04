@@ -20,7 +20,6 @@ import {
   Play,
   Search,
   ShieldCheck,
-  Trash2,
   X,
   ZoomIn,
   ZoomOut,
@@ -40,30 +39,17 @@ import {
   calculateTiltAngles,
   filterCredentialsByCategory,
   getCarouselCardTransform,
-  mergeCredentials,
   searchCredentials,
   TiltResult,
 } from '../utils/portfolioLogic';
 import { EDITORIAL_EASE, EditorialReveal, LineMaskReveal } from './MotionPrimitives';
 import { ResilientImage } from './ResilientImage';
-
-interface CredentialsCarouselProps {
-  lang: Language;
-  customCredentials: CredentialItem[];
-  onRemoveCustomCredential: (id: string) => void;
-  isOwnerMode: boolean;
-  onOpenOwnerStudio: () => void;
-}
+import { trackSelectContent } from '../utils/analytics';
 
 const DEFAULT_TILT: TiltResult = { rotateX: 0, rotateY: 0, glareX: 50, glareY: 50 };
+const allCredentials = CREDENTIALS;
 
-export function CredentialsCarousel({
-  lang,
-  customCredentials,
-  onRemoveCustomCredential,
-  isOwnerMode,
-  onOpenOwnerStudio,
-}: CredentialsCarouselProps) {
+export function CredentialsCarousel({ lang }: { lang: Language }) {
   const [selectedCategory, setSelectedCategory] = useState<CredentialCategoryId>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'grid' | 'carousel'>('carousel');
@@ -79,15 +65,10 @@ export function CredentialsCarousel({
   const touchStartX = useRef<number | null>(null);
   const hasAppliedDeepLink = useRef(false);
 
-  const allCredentials = useMemo(
-    () => mergeCredentials(CREDENTIALS, customCredentials),
-    [customCredentials],
-  );
-
   const visibleCredentials = useMemo(() => {
     const byCategory = filterCredentialsByCategory(allCredentials, selectedCategory);
     return searchCredentials(byCategory, searchQuery);
-  }, [allCredentials, selectedCategory, searchQuery]);
+  }, [selectedCategory, searchQuery]);
 
   const total = visibleCredentials.length;
   const safeActiveIndex = total > 0 ? activeIndex % total : 0;
@@ -97,7 +78,7 @@ export function CredentialsCarousel({
     if (!lightboxId) return null;
     const idx = allCredentials.findIndex((c) => c.id === lightboxId);
     return idx >= 0 ? idx : null;
-  }, [allCredentials, lightboxId]);
+  }, [lightboxId]);
 
   // Open lightbox automatically if ?cert=<id> deep-link is present on mount
   useEffect(() => {
@@ -110,7 +91,7 @@ export function CredentialsCarousel({
       setLightboxId(allCredentials[matchedIdx].id);
       setIsZoomed(false);
     }
-  }, [allCredentials]);
+  }, []);
 
   // Lock body scroll while Lightbox is open
   useEffect(() => {
@@ -121,14 +102,6 @@ export function CredentialsCarousel({
       document.body.style.overflow = previousOverflow;
     };
   }, [lightboxIndex]);
-
-  // Reset to first card when owner previews a newly added certificate
-  useEffect(() => {
-    if (customCredentials.length > 0) {
-      setSelectedCategory('all');
-      setActiveIndex(0);
-    }
-  }, [customCredentials.length]);
 
   const handleCategoryChange = (categoryId: CredentialCategoryId) => {
     setSelectedCategory(categoryId);
@@ -179,7 +152,7 @@ export function CredentialsCarousel({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [allCredentials, lightboxIndex]);
+  }, [lightboxIndex]);
 
   const handleStageKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'ArrowRight') {
@@ -233,7 +206,7 @@ export function CredentialsCarousel({
     lightboxIndex !== null ? allCredentials[lightboxIndex] : null;
 
   const handleCopyCertLink = async (certId: string) => {
-    const shareUrl = `${SITE_ORIGIN}/?cert=${encodeURIComponent(certId)}`;
+    const shareUrl = `${SITE_ORIGIN}${lang === 'ar' ? '/ar/' : '/'}?cert=${encodeURIComponent(certId)}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {
@@ -303,20 +276,6 @@ export function CredentialsCarousel({
                 <span>{lang === 'ar' ? 'سلايدر 3D' : 'Carousel'}</span>
               </button>
             </div>
-
-            {/* Only visible when private Owner Mode is explicitly unlocked */}
-            {isOwnerMode && (
-              <motion.button
-                type="button"
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={onOpenOwnerStudio}
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#D4A853] px-4 text-xs font-semibold text-[#070709] transition-colors hover:bg-[#E8C478] whitespace-nowrap cursor-pointer"
-              >
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                <span>{UI_COPY.credentials.addCertificate[lang]}</span>
-              </motion.button>
-            )}
 
             {viewMode === 'carousel' ? (
               <>
@@ -445,6 +404,7 @@ export function CredentialsCarousel({
                 href={LINKEDIN_CERTIFICATIONS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackSelectContent('adham_credential', 'linkedin_all_certifications')}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4A853] transition-colors hover:text-[#E8C478] whitespace-nowrap shrink-0"
               >
                 <span>{UI_COPY.credentials.viewAllLinkedin[lang]}</span>
@@ -491,6 +451,7 @@ export function CredentialsCarousel({
                     <button
                       type="button"
                       onClick={() => {
+                        trackSelectContent('adham_credential', credential.id);
                         setLightboxId(credential.id);
                         setIsZoomed(false);
                       }}
@@ -544,6 +505,7 @@ export function CredentialsCarousel({
                       href={credential.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackSelectContent('adham_credential', `linkedin:${credential.id}`)}
                       className="inline-flex items-center gap-1 font-semibold text-[#D4A853] hover:text-[#E8C478] transition-colors shrink-0"
                     >
                       <span>LinkedIn</span>
@@ -577,6 +539,7 @@ export function CredentialsCarousel({
                 <button
                   type="button"
                   onClick={() => {
+                    trackSelectContent('adham_credential', activeCredential.id);
                     setLightboxId(activeCredential.id);
                     setIsZoomed(false);
                   }}
@@ -698,6 +661,7 @@ export function CredentialsCarousel({
                       type="button"
                       onClick={() => {
                         if (isFront) {
+                          trackSelectContent('adham_credential', credential.id);
                           setLightboxId(credential.id);
                           setIsZoomed(false);
                         } else {
@@ -959,26 +923,15 @@ export function CredentialsCarousel({
                         href={lightboxCredential.linkedinUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          trackSelectContent('adham_credential', `linkedin_lightbox:${lightboxCredential.id}`)
+                        }
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4A853] hover:text-[#E8C478]"
                       >
                         <span>{UI_COPY.credentials.viewAllLinkedin[lang]}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
 
-                      {isOwnerMode && lightboxCredential.isUserUploaded && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onRemoveCustomCredential(lightboxCredential.id);
-                            setLightboxId(null);
-                            setIsZoomed(false);
-                          }}
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#E57373] hover:underline cursor-pointer"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{UI_COPY.credentials.removeUploaded[lang]}</span>
-                        </button>
-                      )}
                     </div>
                   </div>
 
