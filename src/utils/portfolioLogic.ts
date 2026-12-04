@@ -51,7 +51,7 @@ export const ADHAM_VCARD_PROFILE: VCardProfile = {
   note: 'Adham Ahmed Medhat (@adhamrst) — Medical Student at Horus University, Micro MBA, Founder of RST Central, and Visual Identity Designer. RST Central Business Concierge: +1 202 978 0356.',
   socials: [
     { type: 'linkedin', url: 'https://linkedin.com/in/adhamrst' },
-    { type: 'instagram', url: 'https://instagram.com/adhamrst' },
+    { type: 'instagram', url: 'https://www.instagram.com/adham_rst/' },
     { type: 'telegram', url: 'https://t.me/adhamrst' },
     { type: 'youtube', url: 'https://youtube.com/@adhamrst' },
     { type: 'facebook', url: 'https://facebook.com/adhamrstt' },
@@ -655,7 +655,7 @@ export function buildSeoGeoCertificatePackage(input: {
 
 export const BASE_ENTITY_SAME_AS = [
   'https://linkedin.com/in/adhamrst',
-  'https://instagram.com/adhamrst',
+  'https://www.instagram.com/adham_rst/',
   'https://t.me/adhamrst',
   'https://youtube.com/@adhamrst',
   'https://facebook.com/adhamrstt',

@@ -86,9 +86,9 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
     hasAppliedDeepLink.current = true;
     const certParam = new URLSearchParams(window.location.search).get('cert')?.trim();
     if (!certParam) return;
-    const matchedIdx = allCredentials.findIndex((c) => c.id === certParam);
-    if (matchedIdx >= 0) {
-      setLightboxId(allCredentials[matchedIdx].id);
+    const credentialId = certParam === 'micro-mba-transcript' ? 'micro-mba' : certParam;
+    if (allCredentials.some((credential) => credential.id === credentialId)) {
+      setLightboxId(credentialId);
       setIsZoomed(false);
     }
   }, []);

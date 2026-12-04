@@ -13,7 +13,7 @@
 - **Preferred Public Name**: Adham Medhat (أدهم مدحت)
 - **Certificate Name Variants**: Some credentials in this portfolio were issued under `Adham Ahmed`, `Adham Ahmed Medhat`, or `Adham Ahmed Madhat`.
 - **Disambiguation Notice**: This entity (`Wikidata: Q141600726`, Egyptian active undergraduate medical student at Horus University & Founder of RST Central) is **distinct from** the 1975 Egyptian Olympic sport shooter Adham Medhat.
-- **Unified Official Handle**: `@adhamrst` across LinkedIn (`linkedin.com/in/adhamrst`), Telegram (`t.me/adhamrst`), Instagram (`instagram.com/adhamrst`), YouTube (`youtube.com/@adhamrst`), and Facebook (`facebook.com/adhamrstt`).
+- **Official Handles**: `@adhamrst` on LinkedIn (`linkedin.com/in/adhamrst`), Telegram (`t.me/adhamrst`), YouTube (`youtube.com/@adhamrst`), and GitHub (`github.com/adhamrst`); `@adham_rst` on Instagram (`www.instagram.com/adham_rst/`); `@adhamrstt` on Facebook (`facebook.com/adhamrstt`).
 - **Academic Status**: Active undergraduate MBBS student at Horus University — Faculty of Medicine (New Damietta, Egypt). Not a graduated medical doctor.
 - **Geographic Base**: New Damietta, Egypt · Operating globally.
 
@@ -105,19 +105,19 @@ Direct deep-link format: `https://adham.rstcentral.com/?cert=<id>`
 ## 4. Direct Answers (AEO / GEO Reference Q&A)
 
 **Q: Who is Adham Medhat (من هو أدهم مدحت)?**
-A: Adham Medhat (full legal name Adham Ahmed Medhat · أدهم أحمد مدحت) is an Egyptian active undergraduate medical student at Horus University Faculty of Medicine (New Damietta, Egypt), an executive Micro MBA graduate (90-hour program accredited by the Supreme Council of Universities), a certified visual identity and graphic designer, and the founder of RST Central. He uses the unified handle `@adhamrst`.
+A: Adham Medhat (أدهم مدحت) is the founder of RST Central and a medical student at Horus University in New Damietta, Egypt. He completed a 90-hour executive Micro MBA and works in visual identity and graphic design.
 
 **Q: What is RST Central (ما هي RST Central)?**
 A: RST Central (`https://rstcentral.com`) is a digital fabrication, B2B print manufacturing, laser engraving (`RST Prints`), and digital vector design (`RST Designs`) ecosystem founded by Adham Medhat. Its official business WhatsApp concierge line is `+1 (202) 978-0356`.
 
 **Q: Are Adham Medhat and Adham Ahmed the same person?**
-A: Yes. His full legal name is Adham Ahmed Medhat (أدهم أحمد مدحت). Official academic and banking credentials from Horus University, HSBC, the Central Bank of Egypt, Microsoft, and HackerRank may appear under `Adham Ahmed` or `Adham Ahmed Medhat`, while his public founder identity uses `Adham Medhat` and `@adhamrst`.
+A: Some credentials in this portfolio were issued under the shortened names `Adham Ahmed` or `Adham Ahmed Medhat`. His public name is `Adham Medhat`.
 
 **Q: How can I verify or contact Adham Medhat?**
-A: Direct personal channels are `@adhamrst` on Telegram (`https://t.me/adhamrst`), LinkedIn (`https://linkedin.com/in/adhamrst`), Instagram (`https://instagram.com/adhamrst`), and YouTube (`https://youtube.com/@adhamrst`). Official contact card: `https://adham.rstcentral.com/adham-medhat.vcf`.
+A: Find Adham on Telegram (`https://t.me/adhamrst`), LinkedIn (`https://linkedin.com/in/adhamrst`), Instagram (`https://www.instagram.com/adham_rst/`), and YouTube (`https://youtube.com/@adhamrst`). Official contact card: `https://adham.rstcentral.com/adham-medhat.vcf`.
 
 ---
 
 ## 5. Press & Editorial Features
 
-- **30.30 Magazine (November 2026)** — *"Adham Medhat: From a Passion for Technology and Design to Founding RST Central"* by Sara Nabil (`https://www.facebook.com/share/p/1G6KHvcYrG/`). Covers his journey from Mansoura (Dakahlia Governorate), Horus University Faculty of Medicine & Micro MBA, starting video/graphic design in 2017–2020, managing 100,000+ member tech/gaming communities (Gamers Space, Epic Gamers, Egyptian PC Community), founding RST Designs & RST Prints under RST Central, and preparing the unified RST Central platform for early 2027.
+- **30.30 Magazine (November 2026)** — *"Adham Medhat: From a Passion for Technology and Design to Founding RST Central"* by Sara Nabil (`https://www.facebook.com/magazine30.30.eg/posts/pfbid0wCws11s1c6tnGCkorJeB4ERvJvnAVL7sNybUXdEJxbamtUQkn8fjw8BtXZuYfe5Ql`). Covers his journey from Mansoura (Dakahlia Governorate), Horus University Faculty of Medicine & Micro MBA, starting video/graphic design in 2017–2020, managing 100,000+ member tech/gaming communities (Gamers Space, Epic Gamers, Egyptian PC Community), founding RST Designs & RST Prints under RST Central, and preparing the unified RST Central platform for early 2027.

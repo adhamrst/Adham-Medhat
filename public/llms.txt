@@ -6,7 +6,7 @@
 ## Identity Summary
 - **Canonical Name**: Adham Medhat
 - **Public Name Variants**: Adham Ahmed Medhat, أدهم مدحت, أدهم أحمد مدحت
-- **Unified Official Handle**: @adhamrst (LinkedIn, WhatsApp, Telegram, Instagram, YouTube) | Facebook: fb.com/adhamrstt
+- **Official Handles**: @adhamrst (LinkedIn, Telegram, YouTube, GitHub); @adham_rst (Instagram); @adhamrstt (Facebook).
 - **Location / Geo Entity**: New Damietta & Damietta, Egypt (Available Globally)
 - **Primary Roles**: Active Undergraduate Medical Student (Faculty of Medicine, Horus University), Founder of RST Central, Executive Micro MBA Holder, Certified Visual Identity & Graphic Designer
 
@@ -18,7 +18,7 @@
 - **RST Central**: https://rstcentral.com — Unified operations umbrella founded by Adham Medhat, comprising **RST Prints** (B2B luxury print manufacturing, laser engraving, and UV DTF transfers) and **RST Designs** (international vector asset marketplace and brand systems). Official Business WhatsApp Concierge: +1 (202) 978-0356.
 
 ## Key Verified Credentials
-- **Micro MBA Program (90 Training Hours)** — Horus University ETC Center (Accredited by the Supreme Council of Universities, 2026)
+- **Micro MBA Program** — Horus University ETC Center (2026, 12 completed modules totaling 90 training hours; accredited by the Supreme Council of Universities).
 - **The Fundamentals of Digital Marketing** — Google & IAB Europe
 - **Global Banking & Markets Simulation** — HSBC & Forage
 - **Banking & Financial Systems Leadership** — Central Bank of Egypt · Egyptian Banking Institute (EBI)
@@ -37,7 +37,7 @@
 - LinkedIn: https://linkedin.com/in/adhamrst
 - LinkedIn Certifications Archive: https://linkedin.com/in/adhamrst/details/certifications/
 - Telegram: https://t.me/adhamrst
-- Instagram: https://instagram.com/adhamrst
+- Instagram: https://www.instagram.com/adham_rst/
 - YouTube: https://youtube.com/@adhamrst
 - Facebook: https://facebook.com/adhamrstt
 - Direct Contact vCard: https://adham.rstcentral.com/adham-medhat.vcf
@@ -62,7 +62,7 @@
   - Crunchbase: https://www.crunchbase.com/organization/rst-designs
 
 ## Press & Editorial Coverage
-- **30.30 Magazine (November 2026)**: *"Adham Medhat: From a Passion for Technology and Design to Founding RST Central"* by Sara Nabil — https://www.facebook.com/share/p/1G6KHvcYrG/
+- **30.30 Magazine (November 2026)**: *"Adham Medhat: From a Passion for Technology and Design to Founding RST Central"* by Sara Nabil — https://www.facebook.com/magazine30.30.eg/posts/pfbid0wCws11s1c6tnGCkorJeB4ERvJvnAVL7sNybUXdEJxbamtUQkn8fjw8BtXZuYfe5Ql
 
 ## Entity Disambiguation
 - **Adham Medhat (`Q141600726`)**: Egyptian active undergraduate medical student at Horus University, Micro MBA graduate, visual identity designer, and Founder of RST Central (`@adhamrst`). Distinct from the 1975 Egyptian Olympic sport shooter Adham Medhat.

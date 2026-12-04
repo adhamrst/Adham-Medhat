@@ -344,12 +344,12 @@ export function HeroSection({
 
                   {/* Layer 3: Instagram */}
                   <a
-                    href="https://instagram.com/adhamrst"
+                     href="https://www.instagram.com/adham_rst/"
                     target="_blank"
                     rel="noopener noreferrer me"
                     onClick={() => trackSelectContent('adham_social', 'portrait_fan:instagram')}
-                    title="Instagram · @adhamrst"
-                    aria-label="Instagram (@adhamrst)"
+                     title="Instagram · @adham_rst"
+                     aria-label="Instagram (@adham_rst)"
                     className="portrait-arc-box portrait-arc-3 focus-visible:outline-none"
                   >
                     <span className="portrait-arc-icon">

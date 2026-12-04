@@ -282,19 +282,37 @@ export const CREDENTIALS: CredentialItem[] = [
       ar: 'شهادة برنامج مايكرو MBA المعتمدة من مركز ريادة الأعمال والتدريب بجامعة حورس لأدهم أحمد مدحت',
     },
     description: {
-      en: 'Comprehensive 90-hour executive business curriculum accredited by the Supreme Council of Universities. Encompasses 12 operational disciplines including Strategic Management, Financial Management, Operations & Supply Chain, Digital Transformation, Integrated Business Applications (24h), and a Capstone Business Pitch Project.',
-      ar: 'برنامج تنفيذي متكامل بواقع 90 ساعة تدريبية معتمد من المجلس الأعلى للجامعات عبر مركز ETC بجامعة حورس. يشمل 12 مساراً تشغيلياً منها الإدارة الاستراتيجية، التحليل المالي، سلاسل الإمداد، التحول الرقمي، تطبيقات الأعمال المتكاملة (24 ساعة)، ومشروع التخرج التنافسي (Business Pitch).',
+      en: 'Completed all 12 modules of the executive Micro MBA at Horus University’s Entrepreneurship and Training Center, totaling 90 training hours. The program is accredited by the Supreme Council of Universities.',
+      ar: 'أتممت الوحدات الـ12 لبرنامج مايكرو MBA التنفيذي بمركز ريادة الأعمال والتدريب في جامعة حورس، بإجمالي 90 ساعة تدريبية. البرنامج معتمد من المجلس الأعلى للجامعات.',
     },
     highlights: {
       en: [
-        '90 Training Hours Accredited by Supreme Council of Universities',
-        'Signed by University President Prof. Dr. El-Said Abdel-Hady',
-        'Capstone Business Pitch & Integrated Business Applications',
+        'Business Environment & Organizational Context — 6 hours',
+        'Strategic Management — 6 hours',
+        'Financial Management — 6 hours',
+        'Marketing Management — 6 hours',
+        'Project Management — 6 hours',
+        'Entrepreneurship & New Venture Creation — 6 hours',
+        'Operations & Supply Chain Management — 6 hours',
+        'Digital Transformation & Emerging Technologies — 6 hours',
+        'Innovation & Change Management — 6 hours',
+        'Leadership & Organizational Behavior — 6 hours',
+        'Integrated Business Applications — 24 hours',
+        'Capstone Project: Business Pitch — 6 hours',
       ],
       ar: [
-        '90 ساعة تدريبية معتمدة من المجلس الأعلى للجامعات',
-        'بتوقيع رئيس جامعة حورس أ.د. السعيد عبد الهادي',
-        'مشروع التخرج التنافسي وتطبيقات الأعمال المتكاملة',
+        'بيئة الأعمال والسياق التنظيمي — 6 ساعات',
+        'الإدارة الاستراتيجية — 6 ساعات',
+        'الإدارة المالية — 6 ساعات',
+        'إدارة التسويق — 6 ساعات',
+        'إدارة المشاريع — 6 ساعات',
+        'ريادة الأعمال وتأسيس المشاريع الجديدة — 6 ساعات',
+        'إدارة العمليات وسلاسل الإمداد — 6 ساعات',
+        'التحول الرقمي والتقنيات الناشئة — 6 ساعات',
+        'الابتكار وإدارة التغيير — 6 ساعات',
+        'القيادة والسلوك التنظيمي — 6 ساعات',
+        'تطبيقات الأعمال المتكاملة — 24 ساعة',
+        'المشروع الختامي: عرض فكرة مشروع — 6 ساعات',
       ],
     },
     linkedinUrl: LINKEDIN_CERTIFICATIONS_URL,
@@ -1311,9 +1329,9 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: 'instagram',
     name: 'Instagram',
-    handle: '@adhamrst',
+    handle: '@adham_rst',
     role: { en: 'Visual Journal & Creative Direction', ar: 'اليوميات البصرية والأعمال الإبداعية' },
-    url: 'https://instagram.com/adhamrst',
+    url: 'https://www.instagram.com/adham_rst/',
   },
   {
     id: 'youtube',
@@ -1404,8 +1422,8 @@ export const ENTITY_FAQS: Array<{
       ar: 'كيف يمكن التواصل رسمياً مع أدهم مدحت أو حفظ بياناته؟',
     },
     answer: {
-      en: 'You can reach Adham Medhat personally via his unified handle @adhamrst on Telegram (t.me/adhamrst), LinkedIn (linkedin.com/in/adhamrst), Instagram (instagram.com/adhamrst), and YouTube (youtube.com/@adhamrst), or download his official vCard directly from https://adham.rstcentral.com/adham-medhat.vcf. For RST Central commercial orders, contact the official US WhatsApp Bot at +1 (202) 978-0356.',
-      ar: 'يمكن التواصل الشخصي المباشر عبر الهاندل الموحد @adhamrst على تيليجرام (t.me/adhamrst) ولينكد إن (linkedin.com/in/adhamrst) وإنستجرام ويوتيوب، أو تنزيل بطاقة الاتصال الرسمية مباشرة من https://adham.rstcentral.com/adham-medhat.vcf. وللطلبات التجارية الخاصة بـ RST Central يُرجى التواصل على رقم واتساب الأعمال ‎+1 (202) 978-0356.',
+      en: 'Find Adham Medhat as @adhamrst on Telegram, LinkedIn, and YouTube, and as @adham_rst on Instagram. His official contact card is available on this website. For RST Central orders, use the business WhatsApp number +1 (202) 978-0356.',
+      ar: 'تجد أدهم مدحت باسم @adhamrst على تيليجرام ولينكد إن ويوتيوب، وباسم @adham_rst على إنستغرام. بطاقة الاتصال الرسمية متاحة على الموقع. ولطلبات RST Central، استخدم رقم واتساب الأعمال ‎+1 (202) 978-0356.',
     },
   },
 ];
@@ -1452,7 +1470,7 @@ export const PRESS_FEATURES: PressFeatureItem[] = [
       en: 'Adham Medhat featured in 30.30 Magazine — Founder of RST Central & Creative Director | Medical Student',
       ar: 'الظهور الإعلامي لأدهم مدحت في مجلة 30.30 Magazine — مؤسس RST Central ومدير إبداعي | طالب طب بشري',
     },
-    articleUrl: 'https://www.facebook.com/share/p/1G6KHvcYrG/',
+    articleUrl: 'https://www.facebook.com/magazine30.30.eg/posts/pfbid0wCws11s1c6tnGCkorJeB4ERvJvnAVL7sNybUXdEJxbamtUQkn8fjw8BtXZuYfe5Ql',
   },
 ];
 
@@ -1674,7 +1692,7 @@ export const UI_COPY = {
     toggleBriefClose: { en: 'Hide Article Brief', ar: 'إخفاء الملخص' },
   },
   connect: {
-    kicker: { en: 'Unified Handle @adhamrst · RST Central Bot', ar: 'الهاندل الموحد @adhamrst · وبوت RST Central' },
+    kicker: { en: 'Official profiles · RST Central Bot', ar: 'الحسابات الرسمية · وبوت RST Central' },
     heading: {
       en: 'One handle across platforms, plus instant brand concierge.',
       ar: 'هاندل واحد موحّد للتواصل الشخصي، وبوت رسمي لطلبات الأعمال.',
