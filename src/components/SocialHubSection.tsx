@@ -9,7 +9,7 @@ import {
   UI_COPY,
 } from '../data/profileData';
 import { buildWhatsAppUrl, RST_BOT_WHATSAPP_DIGITS } from '../utils/portfolioLogic';
-import { trackSelectContent } from '../utils/analytics';
+import { trackSelectContent, trackWhatsAppClick } from '../utils/analytics';
 import {
   EDITORIAL_EASE,
   EditorialReveal,
@@ -160,7 +160,10 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer me"
-                  onClick={() => trackSelectContent('adham_social', item.id)}
+                  onClick={() => {
+                    if (item.id === 'whatsapp') trackWhatsAppClick('social_hub');
+                    else trackSelectContent('adham_social', item.id);
+                  }}
                   whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.985 }}
                   transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
@@ -298,10 +301,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                        <button
                          type="button"
                          onClick={() => {
-                           trackSelectContent(
-                             'adham_contact',
-                             `whatsapp_concierge_launch:${selectedTopicId}`
-                           );
+                           trackWhatsAppClick('composer');
                            // Keep the message out of link URLs collected by analytics.
                            window.open(preparedWhatsApp.url, '_blank', 'noopener,noreferrer');
                          }}

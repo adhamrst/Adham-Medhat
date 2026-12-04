@@ -3,7 +3,6 @@ import { ChevronDown } from 'lucide-react';
 import type { Language } from '../data/profileData';
 import {
   getAnalyticsConsent,
-  hasAggregateAnalytics,
   hasGlobalPrivacyControl,
   setAnalyticsConsent,
   watchAnalyticsConsent,
@@ -14,8 +13,6 @@ const copy = {
   en: {
     title: 'Privacy & analytics',
     description: 'Optional Google Analytics measures visits and interactions such as clicks on contact links.',
-    aggregate: 'Cloudflare measures overall traffic without cookies. You can turn off both services below.',
-    aggregateOff: 'Cloudflare aggregate analytics is off.',
     allow: 'Allow Google Analytics',
     decline: 'Turn off analytics',
     enabled: 'Google Analytics is on.',
@@ -25,8 +22,6 @@ const copy = {
   ar: {
     title: 'الخصوصية والتحليلات',
     description: 'تحليلات Google اختيارية وتساعد في قياس الزيارات والتفاعلات، زي الضغط على روابط التواصل.',
-    aggregate: 'تقيس Cloudflare الزيارات بشكل إجمالي من غير ملفات تعريف الارتباط. يمكنك إيقاف الخدمتين من هنا.',
-    aggregateOff: 'التحليلات الإجمالية عبر Cloudflare متوقفة.',
     allow: 'السماح بتحليلات Google',
     decline: 'إيقاف التحليلات',
     enabled: 'تحليلات Google مفعّلة.',
@@ -79,7 +74,6 @@ export function AnalyticsPreferences({ lang }: { lang: Language }) {
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 pb-4 text-sm sm:px-6 lg:px-10">
         <div className="max-w-xl space-y-1 text-[#9D9FA8]">
           <p>{text.description}</p>
-          {hasAggregateAnalytics && !gpc && <p>{consent === 'denied' ? text.aggregateOff : text.aggregate}</p>}
           <p role="status">{gpc ? text.gpc : consent === 'granted' ? text.enabled : text.disabled}</p>
         </div>
         {!gpc && (

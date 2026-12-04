@@ -2,8 +2,6 @@ const MEASUREMENT_ID = 'G-H8WKVX7S8P';
 const CONSENT_KEY = 'adham_analytics_consent_v1';
 const DISABLE_FLAG = `ga-disable-${MEASUREMENT_ID}` as const;
 const PRODUCTION_ORIGIN = 'https://adham.rstcentral.com';
-const aggregateToken = import.meta.env.VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim();
-export const hasAggregateAnalytics = /^[a-f\d]{32}$/i.test(aggregateToken ?? '');
 const analyticsWindow = window as Window & {
   dataLayer?: unknown[];
   [DISABLE_FLAG]?: boolean;
@@ -12,7 +10,6 @@ const analyticsWindow = window as Window & {
 export type AnalyticsConsent = 'granted' | 'denied';
 let consent: AnalyticsConsent | null = null;
 let tagStarted = false;
-let aggregateStarted = false;
 
 export type AdhamContentType =
   | 'adham_social'
@@ -40,32 +37,9 @@ function gtag(..._args: unknown[]): void {
   (analyticsWindow.dataLayer ??= []).push(arguments);
 }
 
-function startAggregateAnalytics(): void {
-  try {
-    const existing = localStorage.getItem(CONSENT_KEY);
-    // Ensure there is room to persist an opt-out before starting the beacon.
-    localStorage.setItem(CONSENT_KEY, existing ?? 'pending');
-  } catch {
-    return;
-  }
-
-  aggregateStarted = true;
-  const beacon = document.createElement('script');
-  beacon.type = 'module';
-  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-  beacon.dataset.cfBeacon = JSON.stringify({ token: aggregateToken, spa: false });
-  document.head.appendChild(beacon);
-}
-
 function applyAnalyticsConsent(choice: AnalyticsConsent | null): void {
-  const isProduction = location.origin === PRODUCTION_ORIGIN;
-  const enabled = choice === 'granted' && isProduction;
+  const enabled = choice === 'granted' && location.origin === PRODUCTION_ORIGIN;
   analyticsWindow[DISABLE_FLAG] = !enabled;
-
-  if (hasAggregateAnalytics && isProduction && choice !== 'denied' && !aggregateStarted) {
-    startAggregateAnalytics();
-  }
-
   if (!enabled || tagStarted) return;
 
   tagStarted = true;
@@ -92,15 +66,12 @@ function applyAnalyticsConsent(choice: AnalyticsConsent | null): void {
 
 export function setAnalyticsConsent(choice: AnalyticsConsent): void {
   consent = hasGlobalPrivacyControl() ? 'denied' : choice;
-  let saved = false;
   try {
     localStorage.setItem(CONSENT_KEY, consent);
-    saved = true;
   } catch {
     // Fall back to an in-memory choice.
   }
   applyAnalyticsConsent(consent);
-  if (saved && consent === 'denied' && aggregateStarted) location.reload();
 }
 
 export function watchAnalyticsConsent(onChange: (choice: AnalyticsConsent | null) => void): () => void {
@@ -113,7 +84,6 @@ export function watchAnalyticsConsent(onChange: (choice: AnalyticsConsent | null
     if (event.key !== CONSENT_KEY && event.key !== null) return;
     consent = null;
     sync();
-    if (getAnalyticsConsent() === 'denied' && aggregateStarted) location.reload();
   };
   sync();
   window.addEventListener('storage', onStorage);
@@ -131,5 +101,13 @@ export function trackSelectContent(
     content_id: contentId,
     transport_type: 'beacon',
     ...extra,
+  });
+}
+
+export function trackWhatsAppClick(source: 'hero' | 'ventures' | 'social_hub' | 'composer'): void {
+  if (!tagStarted || getAnalyticsConsent() !== 'granted') return;
+  gtag('event', 'whatsapp_click', {
+    contact_source: source,
+    transport_type: 'beacon',
   });
 }

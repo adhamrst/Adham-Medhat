@@ -6,7 +6,7 @@ import { calculateTiltAngles, TiltResult } from '../utils/portfolioLogic';
 import { EDITORIAL_EASE, LineMaskReveal, StaggerGroup, StaggerItem } from './MotionPrimitives';
 import { ResilientImage } from './ResilientImage';
 import { AnimatedSignature } from './AnimatedSignature';
-import { trackSelectContent } from '../utils/analytics';
+import { trackSelectContent, trackWhatsAppClick } from '../utils/analytics';
 
 interface HeroSectionProps {
   lang: Language;
@@ -368,7 +368,7 @@ export function HeroSection({
                     href="https://wa.me/12029780356?text=Hello%20RST%20Central%20%2F%20Adham%20Medhat%2C%20I%20visited%20adham.rstcentral.com."
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackSelectContent('adham_social', 'portrait_fan:whatsapp')}
+                     onClick={() => trackWhatsAppClick('hero')}
                     title="WhatsApp · RST Central Line (+1 202-978-0356)"
                     aria-label="WhatsApp (RST Central Direct Line)"
                     className="portrait-arc-box portrait-arc-4 focus-visible:outline-none"
