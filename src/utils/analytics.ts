@@ -1,15 +1,14 @@
 const MEASUREMENT_ID = 'G-H8WKVX7S8P';
 const CONSENT_KEY = 'adham_analytics_consent_v1';
 const DISABLE_FLAG = `ga-disable-${MEASUREMENT_ID}` as const;
-const PRODUCTION_ORIGIN = 'https://adham.rstcentral.com';
 const analyticsWindow = window as Window & {
   dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
   [DISABLE_FLAG]?: boolean;
 };
 
 export type AnalyticsConsent = 'granted' | 'denied';
 let consent: AnalyticsConsent | null = null;
-let tagStarted = false;
 
 export type AdhamContentType =
   | 'adham_social'
@@ -18,7 +17,32 @@ export type AdhamContentType =
   | 'adham_contact';
 
 export function hasGlobalPrivacyControl(): boolean {
+  if (typeof navigator === 'undefined') return false;
   return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+}
+
+export function readSharedConsentCookie(): AnalyticsConsent | null {
+  if (typeof document === 'undefined') return null;
+  try {
+    const match = document.cookie.match(/(?:^|;\s*)rst_consent=([^;]+)/);
+    if (!match) return null;
+    const val = decodeURIComponent(match[1]);
+    return val === 'granted' || val === 'denied' ? val : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeSharedConsentCookie(choice: AnalyticsConsent): void {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  try {
+    const host = window.location.hostname;
+    const isRstDomain = host === 'rstcentral.com' || host.endsWith('.rstcentral.com');
+    const domainPart = isRstDomain ? '; Domain=.rstcentral.com; Secure' : '';
+    document.cookie = `rst_consent=${choice}; Path=/; Max-Age=31536000; SameSite=Lax${domainPart}`;
+  } catch {
+    // Ignore cookie denial
+  }
 }
 
 export function getAnalyticsConsent(): AnalyticsConsent | null {
@@ -30,38 +54,28 @@ export function getAnalyticsConsent(): AnalyticsConsent | null {
   } catch {
     // A choice still applies to the current page when browser storage is unavailable.
   }
-  return /(?:^|;\s*)rst_consent=denied(?:;|$)/.test(document.cookie) ? 'denied' : null;
+  return readSharedConsentCookie();
 }
 
-function gtag(..._args: unknown[]): void {
-  (analyticsWindow.dataLayer ??= []).push(arguments);
+function dispatchGtag(...args: unknown[]): void {
+  if (typeof analyticsWindow.gtag === 'function') {
+    analyticsWindow.gtag(...args);
+    return;
+  }
+  (analyticsWindow.dataLayer ??= []).push(args);
 }
 
 function applyAnalyticsConsent(choice: AnalyticsConsent | null): void {
-  const enabled = choice === 'granted' && location.origin === PRODUCTION_ORIGIN;
-  analyticsWindow[DISABLE_FLAG] = !enabled;
-  if (!enabled || tagStarted) return;
-
-  tagStarted = true;
-  gtag('consent', 'default', {
-    analytics_storage: 'granted',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-  });
-  gtag('js', new Date());
-  gtag('config', MEASUREMENT_ID, {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-    cookie_domain: 'none',
-    page_location: new URL(document.documentElement.lang === 'ar' ? '/ar/' : '/', location.origin).href,
-    page_referrer: document.referrer ? new URL(document.referrer).origin : '',
-  });
-
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
-  document.head.appendChild(script);
+  const explicitlyDenied = hasGlobalPrivacyControl() || choice === 'denied';
+  analyticsWindow[DISABLE_FLAG] = explicitlyDenied;
+  if (choice === 'granted' || choice === 'denied') {
+    dispatchGtag('consent', 'update', {
+      analytics_storage: choice,
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+  }
 }
 
 export function setAnalyticsConsent(choice: AnalyticsConsent): void {
@@ -71,6 +85,7 @@ export function setAnalyticsConsent(choice: AnalyticsConsent): void {
   } catch {
     // Fall back to an in-memory choice.
   }
+  writeSharedConsentCookie(consent);
   applyAnalyticsConsent(consent);
 }
 
@@ -95,19 +110,30 @@ export function trackSelectContent(
   contentId: string,
   extra?: Record<string, unknown>
 ): void {
-  if (!tagStarted || getAnalyticsConsent() !== 'granted') return;
-  gtag('event', 'select_content', {
-    content_type: contentType,
-    content_id: contentId,
-    transport_type: 'beacon',
-    ...extra,
-  });
+  if (typeof window === 'undefined' || typeof analyticsWindow.gtag !== 'function') return;
+  if (getAnalyticsConsent() === 'denied') return;
+  try {
+    analyticsWindow.gtag('event', 'select_content', {
+      content_type: contentType,
+      content_id: contentId,
+      transport_type: 'beacon',
+      ...extra,
+    });
+  } catch {
+    // Ignore
+  }
 }
 
 export function trackWhatsAppClick(source: 'hero' | 'ventures' | 'social_hub' | 'composer'): void {
-  if (!tagStarted || getAnalyticsConsent() !== 'granted') return;
-  gtag('event', 'whatsapp_click', {
-    contact_source: source,
-    transport_type: 'beacon',
-  });
+  if (typeof window === 'undefined' || typeof analyticsWindow.gtag !== 'function') return;
+  if (getAnalyticsConsent() === 'denied') return;
+  try {
+    analyticsWindow.gtag('event', 'whatsapp_click', {
+      contact_source: source,
+      transport_type: 'beacon',
+    });
+  } catch {
+    // Ignore
+  }
+  trackSelectContent('adham_contact', `whatsapp:${source}`, { contact_source: source });
 }

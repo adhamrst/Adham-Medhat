@@ -19,6 +19,81 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="google-site-verification" content="hH4WcvlVLwldbwMD0Cgvu7rUpyTs-ORWH89Gnb" />
 
+    <!-- Google Consent Mode v2 (Regional Defaults) & Prod-Only GA4 (G-H8WKVX7S8P) -->
+    <script>
+      (function() {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){window.dataLayer.push(arguments);}
+        window.gtag = gtag;
+
+        gtag('set', 'url_passthrough', true);
+        gtag('set', 'ads_data_redaction', true);
+
+        var gpc = Boolean(typeof navigator !== 'undefined' && navigator.globalPrivacyControl);
+        var cookieMatch = typeof document !== 'undefined' ? document.cookie.match(/(?:^|;\s*)rst_consent=([^;]+)/) : null;
+        var cookieConsent = cookieMatch ? decodeURIComponent(cookieMatch[1]) : null;
+        var storedConsent = null;
+        try {
+          storedConsent = localStorage.getItem('adham_analytics_consent_v1');
+        } catch (e) {}
+
+        var explicitChoice = storedConsent === 'granted' || storedConsent === 'denied'
+          ? storedConsent
+          : (cookieConsent === 'granted' || cookieConsent === 'denied' ? cookieConsent : null);
+
+        if (gpc || explicitChoice === 'denied') {
+          gtag('consent', 'default', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'wait_for_update': 500
+          });
+        } else if (explicitChoice === 'granted') {
+          gtag('consent', 'default', {
+            'analytics_storage': 'granted',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'wait_for_update': 500
+          });
+        } else {
+          gtag('consent', 'default', {
+            'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'wait_for_update': 500
+          });
+          gtag('consent', 'default', {
+            'analytics_storage': 'granted',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'wait_for_update': 500
+          });
+        }
+
+        var host = typeof window !== 'undefined' ? window.location.hostname : '';
+        var search = typeof window !== 'undefined' ? window.location.search : '';
+        var isProdDomain = host === 'adham.rstcentral.com' || search.indexOf('enable_ga=true') !== -1;
+
+        if (isProdDomain && typeof document !== 'undefined') {
+          var gaScript = document.createElement('script');
+          gaScript.async = true;
+          gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-H8WKVX7S8P';
+          document.head.appendChild(gaScript);
+          gtag('js', new Date());
+          gtag('config', 'G-H8WKVX7S8P', {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+            send_page_view: true
+          });
+        }
+      })();
+    </script>
+
     <!-- Favicon & App Icons (Google Search >=48px PNG/ICO + SVG + iOS + PWA) -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
