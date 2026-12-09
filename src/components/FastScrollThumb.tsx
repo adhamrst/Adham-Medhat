@@ -185,15 +185,15 @@ export function FastScrollThumb() {
           <div
             className={`flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
               isDragging
-                ? 'w-2.5 h-12 bg-black/75 backdrop-blur-md border border-white/25 shadow-[0_4px_20px_rgba(0,0,0,0.8)]'
-                : 'w-1.5 hover:w-2.5 h-11 bg-black/45 backdrop-blur-md border border-white/10 hover:border-white/25 shadow-[0_2px_12px_rgba(0,0,0,0.6)]'
+                ? 'w-2.5 h-12 bg-thumb/75 backdrop-blur-md border border-thumb-mark/25 shadow-[0_4px_20px_color-mix(in_srgb,_var(--shadow-tint)_80%,_transparent)]'
+                : 'w-1.5 hover:w-2.5 h-11 bg-thumb/45 light:bg-thumb/80 backdrop-blur-md border border-thumb-mark/10 hover:border-thumb-mark/25 shadow-[0_2px_12px_color-mix(in_srgb,_var(--shadow-tint)_60%,_transparent)]'
             }`}
           >
             {/* Subtle neutral grip indicator without any other colors */}
             <div className="flex flex-col items-center gap-0.5">
               <span
                 className={`w-0.5 rounded-full transition-all ${
-                  isDragging ? 'h-3 bg-white/35' : 'h-2 bg-white/15'
+                  isDragging ? 'h-3 bg-thumb-mark/35' : 'h-2 bg-thumb-mark/15'
                 }`}
               />
             </div>

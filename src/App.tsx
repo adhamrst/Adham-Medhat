@@ -20,12 +20,33 @@ import { buildVCardString } from './utils/portfolioLogic';
 const QrPassModal = lazy(() =>
   import('./components/QrPassModal').then((module) => ({ default: module.QrPassModal })),
 );
+
+type Theme = 'dark' | 'light';
+
 export default function App({ lang }: { lang: Language }) {
+  const [theme, setTheme] = useState<Theme>(() =>
+    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
+  );
   const [vcardSaved, setVcardSaved] = useState(false);
   const [isAmbientPlaying, setIsAmbientPlaying] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [isQrOpen, setIsQrOpen] = useState(false);
   const [hasLoadedQrModal, setHasLoadedQrModal] = useState(false);
+
+  const handleToggleTheme = () => {
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = nextTheme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content',
+      nextTheme === 'light' ? '#F6EFDF' : '#070709',
+    );
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem('adham_theme', nextTheme);
+    } catch {
+      // The current page keeps the selection when storage is unavailable.
+    }
+  };
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -51,8 +72,14 @@ export default function App({ lang }: { lang: Language }) {
 
   // Gracefully fade in calm ambient jazz upon first interaction if not explicitly muted
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (sessionStorage.getItem('adham_ambient_muted') === 'true') return;
+    const isMuted = () => {
+      try {
+        return sessionStorage.getItem('adham_ambient_muted') === 'true';
+      } catch {
+        return false;
+      }
+    };
+    if (isMuted()) return;
 
     let isCleanedUp = false;
 
@@ -67,7 +94,7 @@ export default function App({ lang }: { lang: Language }) {
 
     const triggerOnFirstInteraction = async (event: Event) => {
       if (event.target instanceof Element && event.target.closest('[data-analytics-preferences]')) return;
-      if (sessionStorage.getItem('adham_ambient_muted') === 'true') {
+      if (isMuted()) {
         cleanup();
         return;
       }
@@ -131,17 +158,25 @@ export default function App({ lang }: { lang: Language }) {
     setIsQrOpen(true);
   }, []);
 
+  const handleCloseQrPass = useCallback(() => setIsQrOpen(false), []);
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#070709] text-[#F4F3EF]">
+      <div className="min-h-screen bg-page text-ink">
         {/* Silky spring-smoothed reading progress hairline */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX }}
-          className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-[#B8893A] via-[#D4A853] to-[#F0D390]"
+          className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-progress-start via-accent to-progress-end"
         />
 
-        <Navbar lang={lang} vcardSaved={vcardSaved} onDownloadVCard={handleDownloadVCard} />
+        <Navbar
+          lang={lang}
+          isLight={theme === 'light'}
+          onToggleTheme={handleToggleTheme}
+          vcardSaved={vcardSaved}
+          onDownloadVCard={handleDownloadVCard}
+        />
         <AnalyticsPreferences lang={lang} />
         <FastScrollThumb />
         <main>
@@ -165,7 +200,7 @@ export default function App({ lang }: { lang: Language }) {
         {/* Interactive Scannable QR Contact Pass Modal (Lazy-loaded) */}
         <Suspense fallback={null}>
           {hasLoadedQrModal && (
-            <QrPassModal isOpen={isQrOpen} lang={lang} onClose={() => setIsQrOpen(false)} />
+            <QrPassModal isOpen={isQrOpen} lang={lang} onClose={handleCloseQrPass} />
           )}
         </Suspense>
 
@@ -183,7 +218,7 @@ export default function App({ lang }: { lang: Language }) {
               onClick={handleToggleAmbient}
               title={UI_COPY.audio.ariaPause[lang]}
               aria-label={UI_COPY.audio.ariaPause[lang]}
-              className="fixed bottom-4 end-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#D4A853]/65 bg-[#0B0C10]/92 text-[#D4A853] shadow-lg backdrop-blur-md transition-colors hover:border-[#E8C478] hover:text-[#E8C478] cursor-pointer"
+              className="fixed bottom-4 end-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-accent/65 bg-surface-inset/92 text-accent shadow-lg backdrop-blur-md transition-colors hover:border-accent-hover hover:text-accent-hover cursor-pointer"
             >
               <Volume2 className="h-4 w-4" aria-hidden="true" />
             </motion.button>
@@ -200,16 +235,16 @@ export default function App({ lang }: { lang: Language }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.94 }}
               transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-              className="fixed bottom-5 start-4 sm:start-8 z-50 flex items-center gap-3.5 rounded-xl border border-[#D4A853]/55 bg-[#0C0D12]/96 px-4 py-3 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl max-w-sm sm:max-w-md pointer-events-auto"
+              className="fixed bottom-5 start-4 sm:start-8 z-50 flex items-center gap-3.5 rounded-xl border border-accent/55 bg-surface-floating/96 px-4 py-3 shadow-[0_12px_40px_color-mix(in_srgb,_var(--shadow-tint)_85%,_transparent)] backdrop-blur-xl max-w-sm sm:max-w-md pointer-events-auto"
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#D4A853]/15 text-[#D4A853] border border-[#D4A853]/30">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent border border-accent/30">
                 <Check className="h-4 w-4 stroke-[2.4]" aria-hidden="true" />
               </div>
               <div className="flex-1 text-xs">
-                <p className="font-semibold text-[#F4F3EF]">
+                <p className="font-semibold text-ink">
                   {lang === 'ar' ? 'تم تنزيل بطاقة الاتصال الرسمية (.vcf)' : 'Official Contact Saved (.vcf)'}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#9D9FA8]">
+                <p className="mt-0.5 text-[11px] text-ink-muted">
                   {lang === 'ar'
                     ? 'أدهم مدحت · جاهزة للإضافة المباشرة لجهات اتصال هاتفك'
                     : 'Adham Medhat · Ready to import to your phone contacts'}

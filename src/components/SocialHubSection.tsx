@@ -104,24 +104,24 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
   return (
     <section
       id="connect"
-      className="scroll-mt-16 border-b border-[#242731] bg-[#090A0E] py-14 sm:py-20 lg:py-28"
+      className="scroll-mt-16 border-b border-hairline bg-band py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         {/* Header Row */}
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <EditorialReveal>
-              <p className="text-xs font-medium tracking-wide text-[#D4A853]">
+              <p className="text-xs font-medium tracking-wide text-accent">
                 {UI_COPY.connect.kicker[lang]}
               </p>
             </EditorialReveal>
             <LineMaskReveal delay={0.06}>
-              <h2 className="font-editorial mt-2.5 sm:mt-3 text-balance text-3xl font-semibold leading-tight text-[#F4F3EF] sm:text-5xl">
+              <h2 className="font-editorial mt-2.5 sm:mt-3 text-balance text-3xl font-semibold leading-tight text-ink sm:text-5xl">
                 {UI_COPY.connect.heading[lang]}
               </h2>
             </LineMaskReveal>
             <EditorialReveal delay={0.12}>
-              <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-7 text-[#9D9FA8]">
+              <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-7 text-ink-muted">
                 {UI_COPY.connect.lead[lang]}
               </p>
             </EditorialReveal>
@@ -133,12 +133,12 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.97 }}
               onClick={handleCopyHandle}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#242731] bg-[#101115] px-5 py-2.5 text-xs font-medium text-[#F4F3EF] transition-colors hover:border-[#D4A853] hover:text-[#D4A853] whitespace-nowrap cursor-pointer"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-control bg-surface px-5 py-2.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent whitespace-nowrap cursor-pointer"
             >
               {copiedHandle ? (
-                <Check className="h-4 w-4 text-[#D4A853]" aria-hidden="true" />
+                <Check className="h-4 w-4 text-accent" aria-hidden="true" />
               ) : (
-                <Copy className="h-4 w-4 text-[#D4A853]" aria-hidden="true" />
+                <Copy className="h-4 w-4 text-accent" aria-hidden="true" />
               )}
               <span>
                 {copiedHandle ? UI_COPY.connect.copiedHandle[lang] : UI_COPY.connect.copyHandle[lang]}
@@ -167,31 +167,31 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                   whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.985 }}
                   transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-                  className="group flex h-full flex-col justify-between rounded-xl border border-[#242731] bg-[#101115] p-4 sm:p-5 transition-colors duration-200 hover:border-[#D4A853]/70 hover:bg-[#14161D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A853]"
+                  className="group flex h-full flex-col justify-between rounded-xl border border-hairline bg-surface p-4 sm:p-5 transition-colors duration-200 hover:border-accent/70 hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-[#242731] bg-[#0B0C10] text-[#D4A853] transition-colors group-hover:border-[#D4A853]/50">
+                    <div className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-hairline bg-surface-inset text-accent transition-colors group-hover:border-accent/50">
                       <SocialGlyph id={item.id} />
                     </div>
                     <ArrowUpRight
-                      className="h-4 w-4 text-[#6F7280] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D4A853]"
+                      className="h-4 w-4 text-ink-subtle transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
                       aria-hidden="true"
                     />
                   </div>
 
                   <div className="mt-4 sm:mt-5">
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
-                      <span className="text-sm sm:text-base font-semibold text-[#F4F3EF]">
+                      <span className="text-sm sm:text-base font-semibold text-ink">
                         {item.name}
                       </span>
                       <span
                         dir="ltr"
-                        className="truncate text-[11px] sm:text-xs font-medium text-[#D4A853] tabular-nums"
+                        className="truncate text-[11px] sm:text-xs font-medium text-accent tabular-nums"
                       >
                         {item.handle}
                       </span>
                     </div>
-                    <p className="mt-1 hidden sm:block text-xs text-[#9D9FA8]">{item.role[lang]}</p>
+                    <p className="mt-1 hidden sm:block text-xs text-ink-muted">{item.role[lang]}</p>
                   </div>
                 </motion.a>
               </StaggerItem>
@@ -200,17 +200,17 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
 
           {/* RST Central Business Concierge Composer */}
           <EditorialReveal delay={0.18} className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#242731] bg-[#101115] p-5 sm:p-8">
-              <h3 className="font-editorial text-2xl font-semibold text-[#F4F3EF]">
+            <div className="rounded-2xl border border-hairline bg-surface p-5 sm:p-8">
+              <h3 className="font-editorial text-2xl font-semibold text-ink">
                 {UI_COPY.connect.composerHeading[lang]}
               </h3>
-              <p className="mt-2 text-xs leading-5 text-[#9D9FA8]">
+              <p className="mt-2 text-xs leading-5 text-ink-muted">
                 {UI_COPY.connect.composerSubnote[lang]}
               </p>
 
               <form onSubmit={handleComposerSubmit} noValidate className="mt-5 sm:mt-6 space-y-4 sm:space-y-5">
                 <div>
-                  <span className="block text-xs font-medium text-[#9D9FA8]">
+                  <span className="block text-xs font-medium text-ink-muted">
                     {UI_COPY.connect.composerTopicLabel[lang]}
                   </span>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -227,8 +227,8 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                           aria-pressed={isSelected}
                           className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                             isSelected
-                              ? 'border-[#D4A853] bg-[#D4A853]/15 text-[#F4F3EF]'
-                              : 'border-[#242731] bg-[#0B0C10] text-[#9D9FA8] hover:border-[#3A3E4C] hover:text-[#F4F3EF]'
+                              ? 'border-accent bg-accent/15 text-ink'
+                              : 'border-control bg-surface-inset text-ink-muted hover:border-edge-hover hover:text-ink'
                           }`}
                         >
                           {topic.label[lang]}
@@ -241,7 +241,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                 <div>
                   <label
                     htmlFor="whatsapp-inquiry-message"
-                    className="block text-xs font-medium text-[#9D9FA8]"
+                    className="block text-xs font-medium text-ink-muted"
                   >
                     {UI_COPY.connect.composerMessageLabel[lang]}
                   </label>
@@ -257,13 +257,13 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                     placeholder={UI_COPY.connect.composerPlaceholder[lang]}
                     aria-invalid={validationError}
                     aria-describedby={validationError ? 'whatsapp-inquiry-error' : undefined}
-                    className="mt-2 w-full rounded-xl border border-[#242731] bg-[#0B0C10] px-4 py-3 text-sm text-[#F4F3EF] placeholder:text-[#666977] focus:border-[#D4A853] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-control bg-surface-inset px-4 py-3 text-sm text-ink placeholder:text-ink-placeholder focus:border-accent focus:outline-none"
                   />
                   {validationError && (
                     <p
                       id="whatsapp-inquiry-error"
                       role="alert"
-                      className="mt-2 text-xs font-medium text-[#E57373]"
+                      className="mt-2 text-xs font-medium text-error"
                     >
                       {UI_COPY.connect.composerError[lang]}
                     </p>
@@ -274,7 +274,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                   type="submit"
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.98 }}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#D4A853] px-5 py-3 text-sm font-semibold text-[#070709] transition-colors hover:bg-[#E8C478] cursor-pointer"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover cursor-pointer"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>{UI_COPY.connect.composerSubmit[lang]}</span>
@@ -288,14 +288,14 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-                      className="rounded-xl border border-[#D4A853]/50 bg-[#0B0C10] p-4"
+                      className="rounded-xl border border-accent/50 bg-surface-inset p-4"
                     >
-                      <p className="text-xs font-semibold text-[#D4A853]">
+                      <p className="text-xs font-semibold text-accent">
                         {lang === 'ar'
                           ? 'رسالتك جاهزة لبوت RST Central (‎+1 202 978 0356)'
                           : 'Ready for RST Central Bot (+1 202 978 0356)'}
                       </p>
-                      <p className="mt-1.5 text-xs leading-5 text-[#C8C7C1]">
+                      <p className="mt-1.5 text-xs leading-5 text-ink-body">
                         {preparedWhatsApp.previewText}
                       </p>
                        <button
@@ -305,7 +305,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                            // Keep the message out of link URLs collected by analytics.
                            window.open(preparedWhatsApp.url, '_blank', 'noopener,noreferrer');
                          }}
-                         className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#F4F3EF] underline decoration-[#D4A853] underline-offset-4 hover:text-[#D4A853]"
+                         className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-ink underline decoration-accent underline-offset-4 hover:text-accent"
                       >
                         <span>
                           {lang === 'ar'

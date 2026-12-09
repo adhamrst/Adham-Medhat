@@ -72,15 +72,15 @@ export function AnimatedSignature({
         <svg
           key={`ar-${cycleKey}`}
           viewBox="0 0 290 95"
-          className="h-14 sm:h-18 w-auto select-none overflow-visible drop-shadow-[0_2px_12px_rgba(212,168,83,0.25)]"
+          className="h-14 sm:h-18 w-auto select-none overflow-visible drop-shadow-[0_2px_12px_color-mix(in_srgb,_var(--accent)_25%,_transparent)]"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
             <linearGradient id="sigGoldAr" x1="100%" y1="0%" x2="0%" y2="0%">
-              <stop offset="0%" stopColor="#E8C478" />
-              <stop offset="60%" stopColor="#D4A853" />
-              <stop offset="100%" stopColor="#C8973A" />
+              <stop offset="0%" stopColor="var(--accent-hover)" />
+              <stop offset="60%" stopColor="var(--accent)" />
+              <stop offset="100%" stopColor="var(--signature-end)" />
             </linearGradient>
           </defs>
 
@@ -98,7 +98,7 @@ export function AnimatedSignature({
               fontWeight: 400,
               stroke: 'url(#sigGoldAr)',
               strokeWidth: '0.85px',
-              fill: '#D4A853',
+              fill: 'var(--accent)',
               strokeDasharray: 450,
               strokeDashoffset: 450,
               animation: 'signatureDrawAr 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards',
@@ -123,7 +123,7 @@ export function AnimatedSignature({
             cx="7"
             cy="67.5"
             r="2"
-            fill="#E8C478"
+            fill="var(--accent-hover)"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.25, delay: 1.75, ease: 'easeOut' }}
@@ -134,15 +134,15 @@ export function AnimatedSignature({
         <svg
           key={`en-${cycleKey}`}
           viewBox="0 0 380 95"
-          className="h-14 sm:h-18 w-auto select-none overflow-visible drop-shadow-[0_2px_12px_rgba(212,168,83,0.25)]"
+          className="h-14 sm:h-18 w-auto select-none overflow-visible drop-shadow-[0_2px_12px_color-mix(in_srgb,_var(--accent)_25%,_transparent)]"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
             <linearGradient id="signatureGoldEn" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#E8C478" />
-              <stop offset="60%" stopColor="#D4A853" />
-              <stop offset="100%" stopColor="#C8973A" />
+              <stop offset="0%" stopColor="var(--accent-hover)" />
+              <stop offset="60%" stopColor="var(--accent)" />
+              <stop offset="100%" stopColor="var(--signature-end)" />
             </linearGradient>
           </defs>
 
@@ -156,7 +156,7 @@ export function AnimatedSignature({
               fontSize: '54px',
               stroke: 'url(#signatureGoldEn)',
               strokeWidth: '1.25px',
-              fill: '#D4A853',
+              fill: 'var(--accent)',
               letterSpacing: '0.02em',
               strokeDasharray: 500,
               strokeDashoffset: 500,
@@ -182,7 +182,7 @@ export function AnimatedSignature({
             cx="358"
             cy="63.5"
             r="2.2"
-            fill="#E8C478"
+            fill="var(--accent-hover)"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.3, delay: 1.85, ease: 'easeOut' }}
@@ -191,8 +191,8 @@ export function AnimatedSignature({
       )}
 
       {showLabel && (
-        <div className="flex items-center gap-2 pt-1 text-[10px] tracking-wider uppercase text-[#858894]">
-          <span className="h-1 w-1 rounded-full bg-[#D4A853]" />
+        <div className="flex items-center gap-2 pt-1 text-[10px] tracking-wider uppercase text-ink-dim">
+          <span className="h-1 w-1 rounded-full bg-accent" />
           <span>
             {isArabic ? 'التوقيع الرقمي المعتمد • أدهم مدحت' : 'Authenticated Signature • Adham Medhat'}
           </span>

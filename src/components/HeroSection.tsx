@@ -48,14 +48,14 @@ export function HeroSection({
   };
 
   return (
-    <section id="top" className="relative overflow-hidden border-b border-[#242731]">
+    <section id="top" className="relative overflow-hidden border-b border-hairline">
       {/* Subtle architectural gallery spotlight */}
       <motion.div
         aria-hidden="true"
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.2, ease: EDITORIAL_EASE }}
-        className="pointer-events-none absolute -top-24 right-[10%] h-[380px] w-[380px] rounded-full bg-[#D4A853]/[0.05] blur-3xl"
+        className="pointer-events-none absolute -top-24 right-[10%] h-[380px] w-[380px] rounded-full bg-accent/[0.05] blur-3xl"
       />
 
       <div className="relative mx-auto max-w-7xl px-5 pt-5 pb-10 sm:px-6 sm:pt-8 sm:pb-12 lg:px-10 lg:pt-10 lg:pb-14">
@@ -64,9 +64,9 @@ export function HeroSection({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
-          className="mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#242731]/70 pb-3.5 sm:pb-4"
+          className="mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-hairline/70 pb-3.5 sm:pb-4"
         >
-          <p className="hidden sm:block text-xs sm:text-sm font-medium tracking-wide text-[#9D9FA8]">
+          <p className="hidden sm:block text-xs sm:text-sm font-medium tracking-wide text-ink-muted">
             {UI_COPY.hero.kicker[lang]}
           </p>
 
@@ -80,35 +80,35 @@ export function HeroSection({
               aria-label={
                 isAmbientPlaying ? UI_COPY.audio.ariaPause[lang] : UI_COPY.audio.ariaPlay[lang]
               }
-              className={`inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A853] ${
+              className={`inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
                 isAmbientPlaying
-                  ? 'border-[#D4A853]/70 bg-[#D4A853]/12 text-[#F4F3EF]'
-                  : 'border-[#242731] bg-[#101115] text-[#9D9FA8] hover:border-[#3A3E4C] hover:text-[#F4F3EF]'
+                  ? 'border-accent/70 light:border-accent bg-accent/12 text-ink'
+                  : 'border-control bg-surface text-ink-muted hover:border-edge-hover hover:text-ink'
               }`}
             >
               {isAmbientPlaying ? (
                 <span className="inline-flex h-3 items-end gap-[2px]" aria-hidden="true">
                   <span
-                    className="eq-bar w-[2px] h-full bg-[#D4A853] rounded-full"
+                    className="eq-bar w-[2px] h-full bg-accent rounded-full"
                     style={{ animationDelay: '0ms' }}
                   />
                   <span
-                    className="eq-bar w-[2px] h-full bg-[#D4A853] rounded-full"
+                    className="eq-bar w-[2px] h-full bg-accent rounded-full"
                     style={{ animationDelay: '240ms' }}
                   />
                   <span
-                    className="eq-bar w-[2px] h-full bg-[#D4A853] rounded-full"
+                    className="eq-bar w-[2px] h-full bg-accent rounded-full"
                     style={{ animationDelay: '480ms' }}
                   />
                 </span>
               ) : (
-                <VolumeX className="h-3.5 w-3.5 text-[#9D9FA8]" aria-hidden="true" />
+                <VolumeX className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
               )}
               <span>
                 {isAmbientPlaying ? UI_COPY.audio.playing[lang] : UI_COPY.audio.play[lang]}
               </span>
               {isAmbientPlaying && (
-                <Volume2 className="h-3.5 w-3.5 text-[#D4A853]" aria-hidden="true" />
+                <Volume2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               )}
             </motion.button>
 
@@ -116,7 +116,7 @@ export function HeroSection({
             <div
               role="group"
               aria-label={lang === 'ar' ? 'اختيار اللغة' : 'Language selector'}
-              className="inline-flex items-center rounded-lg border border-[#242731] bg-[#101115] p-1"
+              className="inline-flex items-center rounded-lg border border-control bg-surface p-1"
             >
               <a
                 href={`/${languageSwitchQuery}`}
@@ -125,8 +125,8 @@ export function HeroSection({
                 aria-current={lang === 'en' ? 'page' : undefined}
                 className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   lang === 'en'
-                    ? 'bg-[#D4A853] text-[#070709]'
-                    : 'text-[#9D9FA8] hover:text-[#F4F3EF]'
+                    ? 'bg-accent text-on-accent'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 English
@@ -138,8 +138,8 @@ export function HeroSection({
                 aria-current={lang === 'ar' ? 'page' : undefined}
                 className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   lang === 'ar'
-                    ? 'bg-[#D4A853] text-[#070709]'
-                    : 'text-[#9D9FA8] hover:text-[#F4F3EF]'
+                    ? 'bg-accent text-on-accent'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 العربية
@@ -158,7 +158,7 @@ export function HeroSection({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.08, ease: EDITORIAL_EASE }}
-                className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-[#D4A853]"
+                className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-accent"
               >
                 <span lang={lang === 'ar' ? 'en' : 'ar'}>
                   {lang === 'ar' ? 'Adham Medhat' : 'أدهم مدحت'}
@@ -168,7 +168,7 @@ export function HeroSection({
               <LineMaskReveal immediate delay={0.14} duration={0.82}>
                 <h1
                   key={`h1-${lang}`}
-                  className="font-editorial mt-2.5 sm:mt-3.5 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-[#F4F3EF] sm:text-6xl lg:text-7xl"
+                  className="font-editorial mt-2.5 sm:mt-3.5 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl"
                 >
                   {UI_COPY.hero.displayName[lang]}
                 </h1>
@@ -179,7 +179,7 @@ export function HeroSection({
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.24, ease: EDITORIAL_EASE }}
-                className="mt-4 sm:mt-5 max-w-2xl text-lg sm:text-2xl font-medium leading-relaxed text-[#E2DFD7]"
+                className="mt-4 sm:mt-5 max-w-2xl text-lg sm:text-2xl font-medium leading-relaxed text-ink-soft"
               >
                 {UI_COPY.hero.tagline[lang]}
               </motion.p>
@@ -189,7 +189,7 @@ export function HeroSection({
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.72, delay: 0.32, ease: EDITORIAL_EASE }}
-                className="mt-3 sm:mt-4 max-w-xl text-sm sm:text-base leading-7 text-[#9D9FA8]"
+                className="mt-3 sm:mt-4 max-w-xl text-sm sm:text-base leading-7 text-ink-muted"
               >
                 {UI_COPY.hero.description[lang]}
               </motion.p>
@@ -210,7 +210,7 @@ export function HeroSection({
                   trackSelectContent('adham_contact', 'hero_vcard');
                   onDownloadVCard();
                 }}
-                className="inline-flex min-h-11 sm:min-h-12 flex-1 sm:flex-none items-center justify-center gap-2 rounded-lg bg-[#D4A853] px-5 sm:px-6 py-2.5 sm:py-3 text-sm font-semibold text-[#070709] transition-colors duration-200 hover:bg-[#E8C478] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8C478]"
+                className="inline-flex min-h-11 sm:min-h-12 flex-1 sm:flex-none items-center justify-center gap-2 rounded-lg bg-accent px-5 sm:px-6 py-2.5 sm:py-3 text-sm font-semibold text-on-accent transition-colors duration-200 hover:bg-accent-hover whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-strong"
               >
                 {vcardSaved ? (
                   <Check className="h-4 w-4" aria-hidden="true" />
@@ -226,9 +226,9 @@ export function HeroSection({
                 href="#connect"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex min-h-11 sm:min-h-12 flex-1 sm:flex-none items-center justify-center gap-2 rounded-lg border border-[#242731] bg-[#101115] px-5 sm:px-6 py-2.5 sm:py-3 text-sm font-medium text-[#F4F3EF] transition-colors duration-200 hover:border-[#D4A853] hover:text-[#D4A853] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A853]"
+                className="inline-flex min-h-11 sm:min-h-12 flex-1 sm:flex-none items-center justify-center gap-2 rounded-lg border border-control bg-surface px-5 sm:px-6 py-2.5 sm:py-3 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
-                <AtSign className="h-4 w-4 text-[#D4A853]" aria-hidden="true" />
+                <AtSign className="h-4 w-4 text-accent" aria-hidden="true" />
                 {lang === 'ar' ? (
                   <span className="inline-flex items-center gap-1.5">
                     <span>تواصل عبر</span>
@@ -247,9 +247,9 @@ export function HeroSection({
                   trackSelectContent('adham_contact', 'hero_qr_pass');
                   onOpenQrPass();
                 }}
-                className="inline-flex min-h-11 sm:min-h-12 items-center justify-center gap-2 rounded-lg border border-[#242731] bg-[#0D0E13] px-4 py-2.5 sm:py-3 text-sm font-medium text-[#D5D3CC] transition-colors duration-200 hover:border-[#D4A853] hover:text-[#D4A853] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A853]"
+                className="inline-flex min-h-11 sm:min-h-12 items-center justify-center gap-2 rounded-lg border border-control bg-surface-panel px-4 py-2.5 sm:py-3 text-sm font-medium text-ink-warm transition-colors duration-200 hover:border-accent hover:text-accent whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
-                <QrCode className="h-4 w-4 text-[#D4A853]" aria-hidden="true" />
+                <QrCode className="h-4 w-4 text-accent" aria-hidden="true" />
                 <span>{UI_COPY.qrPass.buttonLabel[lang]}</span>
               </motion.button>
             </motion.div>
@@ -265,7 +265,7 @@ export function HeroSection({
             <div
               onMouseMove={handlePortraitMove}
               onMouseLeave={handlePortraitLeave}
-              className="portrait-social-card group relative h-[350px] sm:h-[460px] lg:h-[480px] rounded-2xl border border-[#242731] bg-[#101115] p-2.5 sm:p-3 transition-colors duration-300 lg:hover:border-[#D4A853]/60"
+              className="portrait-social-card group relative h-[350px] sm:h-[460px] lg:h-[480px] rounded-2xl border border-hairline bg-surface p-2.5 sm:p-3 transition-colors duration-300 lg:hover:border-accent/60"
               style={{ perspective: '1000px' }}
             >
               <figure
@@ -414,16 +414,16 @@ export function HeroSection({
           immediate
           delayChildren={0.45}
           staggerDelay={0.07}
-          className="mt-8 sm:mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#242731] bg-[#242731] lg:grid-cols-4"
+          className="mt-8 sm:mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline bg-hairline lg:grid-cols-4"
         >
           {IDENTITY_METRICS.map((item) => (
             <StaggerItem
               key={item.label.en}
               y={14}
-              className="bg-[#0B0C10] px-4 py-3.5 sm:px-6 sm:py-5 transition-colors hover:bg-[#101218]"
+              className="bg-surface-inset px-4 py-3.5 sm:px-6 sm:py-5 transition-colors hover:bg-surface-hover"
             >
-              <p className="text-[11px] sm:text-xs text-[#9D9FA8]">{item.label[lang]}</p>
-              <p className="font-editorial mt-1 text-lg sm:text-2xl font-semibold text-[#F4F3EF]">
+              <p className="text-[11px] sm:text-xs text-ink-muted">{item.label[lang]}</p>
+              <p className="font-editorial mt-1 text-lg sm:text-2xl font-semibold text-ink">
                 {item.value[lang].startsWith('@') ? (
                   <span dir="ltr" className="inline-block">
                     {item.value[lang]}
@@ -432,7 +432,7 @@ export function HeroSection({
                   item.value[lang]
                 )}
               </p>
-              <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-[#858894] line-clamp-1">
+              <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-ink-dim line-clamp-1">
                 {item.sublabel[lang]}
               </p>
             </StaggerItem>

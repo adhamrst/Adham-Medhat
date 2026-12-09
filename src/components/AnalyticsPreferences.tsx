@@ -62,17 +62,17 @@ export function AnalyticsPreferences({ lang }: { lang: Language }) {
       data-analytics-preferences
       open={open}
       onToggle={(event) => setOpen(event.currentTarget.open)}
-      className="scroll-mt-16 border-b border-[#242731] bg-[#101115]"
+      className="scroll-mt-16 border-b border-hairline bg-surface"
     >
       <summary
         ref={summary}
-        className="mx-auto flex min-h-11 max-w-7xl cursor-pointer list-none items-center justify-between gap-3 rounded px-5 text-xs font-semibold text-[#F4F3EF] marker:content-none focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#D4A853] sm:px-6 lg:px-10 [&::-webkit-details-marker]:hidden"
+        className="mx-auto flex min-h-11 max-w-7xl cursor-pointer list-none items-center justify-between gap-3 rounded px-5 text-xs font-semibold text-ink marker:content-none focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-focus sm:px-6 lg:px-10 [&::-webkit-details-marker]:hidden"
       >
         {text.title}
         <ChevronDown className={`h-4 w-4 shrink-0 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </summary>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 pb-4 text-sm sm:px-6 lg:px-10">
-        <div className="max-w-xl space-y-1 text-[#9D9FA8]">
+        <div className="max-w-xl space-y-1 text-ink-muted">
           <p>{text.description}</p>
           <p role="status">{gpc ? text.gpc : consent === 'granted' ? text.enabled : text.disabled}</p>
         </div>
@@ -84,7 +84,7 @@ export function AnalyticsPreferences({ lang }: { lang: Language }) {
                 type="button"
                 aria-pressed={consent === choice}
                 onClick={() => chooseAnalytics(choice)}
-                className="min-h-11 cursor-pointer rounded-md border border-[#444753] px-3 text-xs font-semibold text-[#F4F3EF] transition-colors hover:border-[#D4A853] focus-visible:outline-2 focus-visible:outline-[#D4A853] aria-pressed:border-[#D4A853] aria-pressed:text-[#D4A853]"
+                className="min-h-11 cursor-pointer rounded-md border border-control-strong px-3 text-xs font-semibold text-ink transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-focus aria-pressed:border-accent aria-pressed:text-accent"
               >
                 {choice === 'granted' ? text.allow : text.decline}
               </button>

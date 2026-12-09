@@ -44,18 +44,18 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
   return (
     <section
       id="ventures"
-      className="scroll-mt-16 border-b border-[#242731] py-14 sm:py-20 lg:py-24"
+      className="scroll-mt-16 border-b border-hairline py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         {/* Focused Flagship Header */}
         <div className="max-w-3xl">
           <EditorialReveal>
-            <p className="text-xs font-medium tracking-wide text-[#D4A853]">
+            <p className="text-xs font-medium tracking-wide text-accent">
               {UI_COPY.ventures.kicker[lang]}
             </p>
           </EditorialReveal>
           <LineMaskReveal delay={0.06}>
-            <h2 className="font-editorial mt-2.5 sm:mt-3 text-balance text-3xl font-semibold leading-tight text-[#F4F3EF] sm:text-5xl">
+            <h2 className="font-editorial mt-2.5 sm:mt-3 text-balance text-3xl font-semibold leading-tight text-ink sm:text-5xl">
               {UI_COPY.ventures.heading[lang]}
             </h2>
           </LineMaskReveal>
@@ -63,7 +63,7 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
 
         {/* Single Zero-Bloat Flagship Spread: Interactive RST Central Gold Business Card + Directly Indexable Brief */}
         <EditorialReveal delay={0.12}>
-          <article className="mt-8 sm:mt-12 grid grid-cols-1 items-center gap-8 rounded-2xl border border-[#242731] bg-[#101115] p-6 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-12">
+          <article className="mt-8 sm:mt-12 grid grid-cols-1 items-center gap-8 rounded-2xl border border-hairline bg-surface p-6 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-12">
             {/* Minimal Luxury Matte-Black & Gold Foil Print Card */}
             <div
               onMouseMove={handleCardMove}
@@ -84,7 +84,7 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                 style={{
                   transform: `perspective(1000px) rotateX(${cardTilt.rotateX}deg) rotateY(${cardTilt.rotateY}deg)`,
                 }}
-                className="rst-print-card group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4A853]"
+                className="rst-print-card group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
               >
                 {/* Spot UV Lacquer Texture Layer (Catches specular light as card tilts) */}
                 <div
@@ -138,7 +138,7 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                 </div>
               </a>
 
-              <p className="mt-3 text-center text-xs text-[#858894]">
+              <p className="mt-3 text-center text-xs text-ink-dim">
                 {lang === 'ar'
                   ? 'بطاقة RST Central الرسمية · اضغط لزيارة المنصة'
                   : 'Official RST Central Card · Tap to visit rstcentral.com'}
@@ -148,19 +148,19 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
             {/* Directly Indexable RST Central Brief (No Hidden Modal Text) */}
             <div className="flex flex-col justify-between lg:col-span-7">
               <div>
-                <p className="text-xs font-medium text-[#D4A853]">{rstVenture.eyebrow[lang]}</p>
-                <h3 className="font-editorial mt-2 text-2xl sm:text-4xl font-semibold text-[#F4F3EF]">
+                <p className="text-xs font-medium text-accent">{rstVenture.eyebrow[lang]}</p>
+                <h3 className="font-editorial mt-2 text-2xl sm:text-4xl font-semibold text-ink">
                   {rstVenture.title[lang]}
                 </h3>
-                <p className="mt-1.5 text-sm font-medium text-[#C8C7C1]">
+                <p className="mt-1.5 text-sm font-medium text-ink-body">
                   {rstVenture.role[lang]}
                 </p>
-                <p className="mt-4 text-sm sm:text-base leading-7 text-[#9D9FA8]">
+                <p className="mt-4 text-sm sm:text-base leading-7 text-ink-muted">
                   {rstVenture.detailBody[lang]}
                 </p>
 
-                <div className="mt-6 border-t border-[#242731] pt-5">
-                  <h4 className="text-xs font-semibold text-[#D4A853]">
+                <div className="mt-6 border-t border-hairline pt-5">
+                  <h4 className="text-xs font-semibold text-accent">
                     {UI_COPY.ventures.capabilitiesHeading[lang]}
                   </h4>
                   <ul className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -169,12 +169,12 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                         key={cap}
                         whileHover={{ y: -2 }}
                         transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-                        className="group/cap flex items-center gap-3 rounded-xl border border-[#242731] bg-[#0C0D12] p-3 transition-colors hover:border-[#D4A853]/55 hover:bg-[#12141C]"
+                        className="group/cap flex items-center gap-3 rounded-xl border border-hairline bg-surface-floating p-3 transition-colors hover:border-accent/55 hover:bg-surface-active"
                       >
-                        <span className="font-editorial flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#D4A853]/30 bg-[#D4A853]/10 text-xs font-semibold text-[#D4A853] tabular-nums transition-colors group-hover/cap:bg-[#D4A853] group-hover/cap:text-[#070709]">
+                        <span className="font-editorial flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 text-xs font-semibold text-accent tabular-nums transition-colors group-hover/cap:bg-accent group-hover/cap:text-on-accent">
                           0{idx + 1}
                         </span>
-                        <span className="text-xs sm:text-sm font-medium text-[#E2DFD7] transition-colors group-hover/cap:text-[#F4F3EF]">
+                        <span className="text-xs sm:text-sm font-medium text-ink-soft transition-colors group-hover/cap:text-ink">
                           {cap}
                         </span>
                       </motion.li>
@@ -193,7 +193,7 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
                     transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#D4A853] px-5 py-2.5 text-xs font-semibold text-[#070709] transition-colors hover:bg-[#E8C478] whitespace-nowrap"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-xs font-semibold text-on-accent transition-colors hover:bg-accent-hover whitespace-nowrap"
                   >
                     <span>{rstVenture.externalLabel[lang]}</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -208,9 +208,9 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#242731] bg-[#16181F] px-5 py-2.5 text-xs font-medium text-[#F4F3EF] transition-colors hover:border-[#D4A853] hover:text-[#D4A853] whitespace-nowrap"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-control bg-surface-raised px-5 py-2.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent whitespace-nowrap"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-[#D4A853]" aria-hidden="true" />
+                  <MessageCircle className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   <span>
                     {lang === 'ar'
                       ? 'الخط المباشر لـ RST Central'
@@ -227,9 +227,9 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
           <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
             {secondaryVentures.map((venture, idx) => (
               <EditorialReveal key={venture.id} delay={0.16 + idx * 0.06}>
-                <article className="flex h-full flex-col justify-between rounded-2xl border border-[#242731] bg-[#101115] p-5 sm:p-7 transition-colors duration-200 hover:border-[#D4A853]/45">
+                <article className="flex h-full flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 sm:p-7 transition-colors duration-200 hover:border-accent/45">
                   <div>
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#242731] bg-[#0B0C10]">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-hairline bg-surface-inset">
                       <ResilientImage
                         src={venture.image}
                         alt={venture.imageAlt[lang]}
@@ -239,28 +239,28 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                       />
                     </div>
 
-                    <p className="mt-5 text-xs font-medium text-[#D4A853]">
+                    <p className="mt-5 text-xs font-medium text-accent">
                       {venture.eyebrow[lang]}
                     </p>
-                    <h3 className="font-editorial mt-1.5 text-2xl sm:text-3xl font-semibold text-[#F4F3EF]">
+                    <h3 className="font-editorial mt-1.5 text-2xl sm:text-3xl font-semibold text-ink">
                       {venture.title[lang]}
                     </h3>
-                    <p className="mt-1 text-xs sm:text-sm font-medium text-[#C8C7C1]">
+                    <p className="mt-1 text-xs sm:text-sm font-medium text-ink-body">
                       {venture.role[lang]}
                     </p>
-                    <p className="mt-3 text-xs sm:text-sm leading-6 text-[#9D9FA8]">
+                    <p className="mt-3 text-xs sm:text-sm leading-6 text-ink-muted">
                       {venture.detailBody[lang]}
                     </p>
                   </div>
 
-                  <div className="mt-5 border-t border-[#242731] pt-4">
+                  <div className="mt-5 border-t border-hairline pt-4">
                     <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {venture.capabilities[lang].map((cap, capIdx) => (
                         <li
                           key={cap}
-                          className="flex items-baseline gap-2.5 text-xs text-[#E2DFD7]"
+                          className="flex items-baseline gap-2.5 text-xs text-ink-soft"
                         >
-                          <span className="font-editorial text-xs font-semibold text-[#D4A853] tabular-nums">
+                          <span className="font-editorial text-xs font-semibold text-accent tabular-nums">
                             0{capIdx + 1}
                           </span>
                           <span>{cap}</span>

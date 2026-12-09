@@ -7,6 +7,22 @@
     <meta name="description" content="الموقع الرسمي لأدهم مدحت، مؤسس RST Central وطالب طب بشري بجامعة حورس في مصر. تعرّف على أعماله ومؤهلاته وحساباته الرسمية باسم @adhamrst." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#070709" />
+    <script>
+      (() => {
+        let theme = 'dark';
+        try {
+          const saved = localStorage.getItem('adham_theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === 'light' ? '#F6EFDF' : '#070709';
+      })();
+    </script>
+    <style>
+      html { color-scheme: dark; background-color: #070709; color: #F4F3EF; }
+      html[data-theme="light"] { color-scheme: light; background-color: #F6EFDF; color: #291A13; }
+    </style>
     <meta name="color-scheme" content="dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 

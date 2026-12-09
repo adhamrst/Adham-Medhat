@@ -28,9 +28,9 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#14161D] via-[#0E1015] to-[#090A0D] text-center p-6 border border-[#242731] ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-surface-elevated via-fallback-mid to-fallback-end text-center p-6 border border-hairline ${className}`}
       >
-        <span className="font-editorial text-2xl text-[#D4A853] tracking-tight">
+        <span className="font-editorial text-2xl text-accent tracking-tight">
           {fallbackLabel}
         </span>
       </div>

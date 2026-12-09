@@ -15,24 +15,24 @@ export function PressSection({ lang }: PressSectionProps) {
   return (
     <section
       id="press"
-      className="scroll-mt-16 border-b border-[#242731] py-14 sm:py-20 lg:py-24"
+      className="scroll-mt-16 border-b border-hairline py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="max-w-3xl">
           <EditorialReveal>
-            <p className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#D4A853]">
+            <p className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-accent">
               <Newspaper className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{UI_COPY.press.kicker[lang]}</span>
             </p>
           </EditorialReveal>
           <LineMaskReveal delay={0.06}>
-            <h2 className="font-editorial mt-2.5 sm:mt-3 text-balance text-3xl font-semibold leading-tight text-[#F4F3EF] sm:text-5xl">
+            <h2 className="font-editorial mt-2.5 sm:mt-3 text-balance text-3xl font-semibold leading-tight text-ink sm:text-5xl">
               {UI_COPY.press.heading[lang]}
             </h2>
           </LineMaskReveal>
           <EditorialReveal delay={0.12}>
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-7 text-[#9D9FA8]">
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-7 text-ink-muted">
               {UI_COPY.press.lead[lang]}
             </p>
           </EditorialReveal>
@@ -45,7 +45,7 @@ export function PressSection({ lang }: PressSectionProps) {
 
             return (
               <EditorialReveal key={feature.id} delay={0.14}>
-                <article className="grid grid-cols-1 items-start gap-7 rounded-2xl border border-[#242731] bg-[#101115] p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10 transition-colors hover:border-[#343846]">
+                <article className="grid grid-cols-1 items-start gap-7 rounded-2xl border border-hairline bg-surface p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10 transition-colors hover:border-edge-subtle">
                   {/* Visual Column: Magazine Post Artwork */}
                   <div className="lg:col-span-5">
                     <a
@@ -53,7 +53,7 @@ export function PressSection({ lang }: PressSectionProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${feature.outlet} — ${feature.headline[lang]}`}
-                      className="group relative block overflow-hidden rounded-xl border border-[#242731] bg-[#0B0C10] transition-colors hover:border-[#D4A853]/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4A853]"
+                      className="group relative block overflow-hidden rounded-xl border border-hairline bg-surface-inset transition-colors hover:border-accent/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                     >
                       <ResilientImage
                         src={feature.image}
@@ -71,30 +71,30 @@ export function PressSection({ lang }: PressSectionProps) {
                   <div className="flex flex-col justify-between lg:col-span-7">
                     {/* Publication Meta Pills */}
                     <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A853]/35 bg-[#D4A853]/10 px-3 py-1 font-semibold text-[#D4A853]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/10 px-3 py-1 font-semibold text-accent">
                         {feature.outlet}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#242731] bg-[#0B0C10] px-3 py-1 text-[#9D9FA8]">
-                        <PenLine className="h-3 w-3 text-[#D4A853]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface-inset px-3 py-1 text-ink-muted">
+                        <PenLine className="h-3 w-3 text-accent" aria-hidden="true" />
                         <span>
                           {UI_COPY.press.byLabel[lang]} {feature.author[lang]}
                         </span>
                       </span>
                       <time
                         dateTime={feature.dateIso}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#242731] bg-[#0B0C10] px-3 py-1 text-[#9D9FA8]"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface-inset px-3 py-1 text-ink-muted"
                       >
-                        <Calendar className="h-3 w-3 text-[#D4A853]" aria-hidden="true" />
+                        <Calendar className="h-3 w-3 text-accent" aria-hidden="true" />
                         <span>{feature.dateLabel[lang]}</span>
                       </time>
                     </div>
 
                     {/* Headline & Lead Summary */}
-                    <h3 className="font-editorial mt-4 text-balance text-2xl font-semibold leading-snug text-[#F4F3EF] sm:text-3xl">
+                    <h3 className="font-editorial mt-4 text-balance text-2xl font-semibold leading-snug text-ink sm:text-3xl">
                       {feature.headline[lang]}
                     </h3>
 
-                    <p className="mt-3 text-sm sm:text-[15px] leading-7 text-[#C4C6CE]">
+                    <p className="mt-3 text-sm sm:text-[15px] leading-7 text-ink-neutral">
                       {feature.summary[lang]}
                     </p>
 
@@ -109,20 +109,20 @@ export function PressSection({ lang }: PressSectionProps) {
                           transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
                           className="overflow-hidden"
                         >
-                          <div className="mt-5 space-y-4 border-t border-[#242731] pt-5">
+                          <div className="mt-5 space-y-4 border-t border-hairline pt-5">
                             <div>
-                              <h4 className="text-xs font-semibold tracking-wide text-[#D4A853]">
+                              <h4 className="text-xs font-semibold tracking-wide text-accent">
                                 {UI_COPY.press.highlightsHeading[lang]}
                               </h4>
                               <ul className="mt-2.5 space-y-2">
                                 {feature.highlights[lang].map((point) => (
                                   <li
                                     key={point}
-                                    className="flex items-start gap-2.5 text-xs sm:text-sm leading-6 text-[#9D9FA8]"
+                                    className="flex items-start gap-2.5 text-xs sm:text-sm leading-6 text-ink-muted"
                                   >
                                     <span
                                       aria-hidden="true"
-                                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A853]"
+                                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                                     />
                                     <span>{point}</span>
                                   </li>
@@ -130,13 +130,13 @@ export function PressSection({ lang }: PressSectionProps) {
                               </ul>
                             </div>
 
-                            <blockquote className="rounded-xl border border-[#242731] bg-[#0B0C10] p-4 sm:p-5">
+                            <blockquote className="rounded-xl border border-hairline bg-surface-inset p-4 sm:p-5">
                               <div className="flex items-start gap-3">
                                 <Quote
-                                  className="mt-0.5 h-4 w-4 shrink-0 text-[#D4A853]"
+                                  className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                                   aria-hidden="true"
                                 />
-                                <p className="text-xs sm:text-sm italic leading-relaxed text-[#E2E0D8]">
+                                <p className="text-xs sm:text-sm italic leading-relaxed text-ink-quote">
                                   "{feature.quote[lang]}"
                                 </p>
                               </div>
@@ -154,7 +154,7 @@ export function PressSection({ lang }: PressSectionProps) {
                         rel="noopener noreferrer"
                         whileHover={{ y: -1 }}
                         whileTap={{ scale: 0.98 }}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#D4A853] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#070709] transition-colors hover:bg-[#E8C478] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8C478]"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-xs sm:text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-strong"
                       >
                         <span>{UI_COPY.press.readFeature[lang]}</span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -167,7 +167,7 @@ export function PressSection({ lang }: PressSectionProps) {
                         onClick={() =>
                           setExpandedId((prev) => (prev === feature.id ? null : feature.id))
                         }
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#242731] bg-[#0B0C10] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#F4F3EF] transition-colors hover:border-[#393D4B] hover:bg-[#14161D] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A853]"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-control bg-surface-inset px-4 py-2.5 text-xs sm:text-sm font-semibold text-ink transition-colors hover:border-edge-raised hover:bg-surface-elevated cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                       >
                         <span>
                           {isExpanded
@@ -175,9 +175,9 @@ export function PressSection({ lang }: PressSectionProps) {
                             : UI_COPY.press.toggleBriefOpen[lang]}
                         </span>
                         {isExpanded ? (
-                          <ChevronUp className="h-4 w-4 text-[#D4A853]" aria-hidden="true" />
+                          <ChevronUp className="h-4 w-4 text-accent" aria-hidden="true" />
                         ) : (
-                          <ChevronDown className="h-4 w-4 text-[#D4A853]" aria-hidden="true" />
+                          <ChevronDown className="h-4 w-4 text-accent" aria-hidden="true" />
                         )}
                       </button>
                     </div>
