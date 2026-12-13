@@ -40,9 +40,13 @@ const QrPassModal = lazy(() =>
 type Theme = 'dark' | 'light';
 
 export default function App({ lang }: { lang: Language }) {
-  const [theme, setTheme] = useState<Theme>(() =>
-    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
-  );
+  const [theme, setTheme] = useState<Theme>('dark');
+
+  useEffect(() => {
+    if (document.documentElement.dataset.theme === 'light') {
+      setTheme('light');
+    }
+  }, []);
   const [vcardSaved, setVcardSaved] = useState(false);
   const [isAmbientPlaying, setIsAmbientPlaying] = useState(false);
   const [pastHero, setPastHero] = useState(false);

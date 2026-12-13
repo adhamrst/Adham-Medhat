@@ -1,15 +1,20 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ isSsrBuild }) => {
   return {
     plugins: [react(), tailwindcss()],
-    build: {
-      rolldownOptions: {
-        input: ['index.html', 'ar/index.html'],
-      },
+    build: isSsrBuild
+      ? undefined
+      : {
+          rolldownOptions: {
+            input: ['index.html', 'ar/index.html'],
+          },
+        },
+    ssr: {
+      noExternal: ['lucide-react', 'motion', 'framer-motion', 'motion-dom', 'motion-utils'],
     },
     resolve: {
       alias: {

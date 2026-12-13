@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { m, useInView, useReducedMotion } from 'motion/react';
+import { m, useInView } from 'motion/react';
 import { EDITORIAL_EASE } from './MotionPrimitives';
 
 interface AnimatedSignatureProps {
@@ -23,7 +23,16 @@ export function AnimatedSignature({
     amount: 0.1,
   });
 
-  const prefersReducedMotion = useReducedMotion();
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mq.matches);
+    const onChange = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
   const [cycleKey, setCycleKey] = useState(0);
 
   // Trigger re-play when entering viewport or changing language

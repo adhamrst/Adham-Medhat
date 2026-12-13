@@ -1,4 +1,4 @@
-import {createRoot} from 'react-dom/client';
+import {createRoot, hydrateRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
@@ -10,5 +10,10 @@ if (url.pathname === '/' && url.searchParams.get('lang') === 'ar') {
   url.searchParams.delete('lang');
   window.location.replace(url);
 } else {
-  createRoot(document.getElementById('root')!).render(<App lang={lang} />);
+  const rootEl = document.getElementById('root')!;
+  if (rootEl.hasChildNodes()) {
+    hydrateRoot(rootEl, <App lang={lang} />);
+  } else {
+    createRoot(rootEl).render(<App lang={lang} />);
+  }
 }

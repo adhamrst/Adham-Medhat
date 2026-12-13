@@ -1,0 +1,77 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const rootDir = process.cwd();
+const ssrOutDir = path.join(rootDir, '.ssr-tmp');
+
+const NO_JS_REVEAL_BLOCK = `<noscript>
+      <style>
+        main [style*="opacity:0"]:not(.carousel-card-3d),
+        main [style*="opacity: 0"]:not(.carousel-card-3d),
+        footer [style*="opacity:0"],
+        footer [style*="opacity: 0"] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>`;
+
+function assertRenderedHtml(html, lang) {
+  const requiredTokens = [
+    '<main',
+    '<h1',
+    'id="journey"',
+    'id="credentials"',
+    'id="ventures"',
+    'id="press"',
+    'id="connect"',
+    'id="faq"',
+    '<footer',
+    lang === 'ar' ? 'أدهم مدحت' : 'Adham Medhat',
+  ];
+  for (const token of requiredTokens) {
+    if (!html.includes(token)) {
+      throw new Error(`Pre-render check failed for lang="${lang}": missing "${token}"`);
+    }
+  }
+}
+
+try {
+  execFileSync(
+    process.execPath,
+    ['./node_modules/vite/bin/vite.js', 'build', '--ssr', 'src/entry-server.tsx', '--outDir', '.ssr-tmp'],
+    { cwd: rootDir, stdio: 'inherit' },
+  );
+
+  const serverEntryUrl = pathToFileURL(path.join(ssrOutDir, 'entry-server.js')).href;
+  const { render } = await import(serverEntryUrl);
+
+  const targets = [
+    { lang: 'en', htmlPath: path.join(rootDir, 'dist', 'index.html') },
+    { lang: 'ar', htmlPath: path.join(rootDir, 'dist', 'ar', 'index.html') },
+  ];
+
+  for (const { lang, htmlPath } of targets) {
+    const rendered = await render(lang);
+    assertRenderedHtml(rendered, lang);
+
+    const template = fs.readFileSync(htmlPath, 'utf8');
+    if (!template.includes('<div id="root"></div>')) {
+      throw new Error(`Expected empty <div id="root"></div> in ${htmlPath}`);
+    }
+
+    let updated = template.replace('<div id="root"></div>', () => `<div id="root">${rendered}</div>`);
+    if (/<noscript>[\s\S]*?<\/noscript>/i.test(updated)) {
+      updated = updated.replace(/<noscript>[\s\S]*?<\/noscript>/i, () => NO_JS_REVEAL_BLOCK);
+    }
+
+    fs.writeFileSync(htmlPath, updated, 'utf8');
+    console.log(
+      `Pre-rendered ${path.relative(rootDir, htmlPath)} (${lang}): injected ${Buffer.byteLength(rendered, 'utf8')} bytes into #root`,
+    );
+  }
+} finally {
+  fs.rmSync(ssrOutDir, { recursive: true, force: true });
+}

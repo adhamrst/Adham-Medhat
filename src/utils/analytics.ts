@@ -1,11 +1,15 @@
 const MEASUREMENT_ID = 'G-H8WKVX7S8P';
 const CONSENT_KEY = 'adham_analytics_consent_v1';
 const DISABLE_FLAG = `ga-disable-${MEASUREMENT_ID}` as const;
-const analyticsWindow = window as Window & {
+type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
   [DISABLE_FLAG]?: boolean;
 };
+
+function getAnalyticsWindow(): AnalyticsWindow | null {
+  return typeof window === 'undefined' ? null : (window as AnalyticsWindow);
+}
 
 export type AnalyticsConsent = 'granted' | 'denied';
 let consent: AnalyticsConsent | null = null;
@@ -46,6 +50,7 @@ export function writeSharedConsentCookie(choice: AnalyticsConsent): void {
 }
 
 export function getAnalyticsConsent(): AnalyticsConsent | null {
+  if (typeof window === 'undefined') return null;
   if (hasGlobalPrivacyControl()) return 'denied';
   if (consent) return consent;
   try {
@@ -58,16 +63,20 @@ export function getAnalyticsConsent(): AnalyticsConsent | null {
 }
 
 function dispatchGtag(...args: unknown[]): void {
-  if (typeof analyticsWindow.gtag === 'function') {
-    analyticsWindow.gtag(...args);
+  const win = getAnalyticsWindow();
+  if (!win) return;
+  if (typeof win.gtag === 'function') {
+    win.gtag(...args);
     return;
   }
-  (analyticsWindow.dataLayer ??= []).push(args);
+  (win.dataLayer ??= []).push(args);
 }
 
 function applyAnalyticsConsent(choice: AnalyticsConsent | null): void {
+  const win = getAnalyticsWindow();
+  if (!win) return;
   const explicitlyDenied = hasGlobalPrivacyControl() || choice === 'denied';
-  analyticsWindow[DISABLE_FLAG] = explicitlyDenied;
+  win[DISABLE_FLAG] = explicitlyDenied;
   if (choice === 'granted' || choice === 'denied') {
     dispatchGtag('consent', 'update', {
       analytics_storage: choice,
@@ -110,10 +119,11 @@ export function trackSelectContent(
   contentId: string,
   extra?: Record<string, unknown>
 ): void {
-  if (typeof window === 'undefined' || typeof analyticsWindow.gtag !== 'function') return;
+  const win = getAnalyticsWindow();
+  if (!win || typeof win.gtag !== 'function') return;
   if (getAnalyticsConsent() === 'denied') return;
   try {
-    analyticsWindow.gtag('event', 'select_content', {
+    win.gtag('event', 'select_content', {
       content_type: contentType,
       content_id: contentId,
       transport_type: 'beacon',
@@ -125,10 +135,11 @@ export function trackSelectContent(
 }
 
 export function trackWhatsAppClick(source: 'hero' | 'ventures' | 'social_hub' | 'composer'): void {
-  if (typeof window === 'undefined' || typeof analyticsWindow.gtag !== 'function') return;
+  const win = getAnalyticsWindow();
+  if (!win || typeof win.gtag !== 'function') return;
   if (getAnalyticsConsent() === 'denied') return;
   try {
-    analyticsWindow.gtag('event', 'whatsapp_click', {
+    win.gtag('event', 'whatsapp_click', {
       contact_source: source,
       transport_type: 'beacon',
     });

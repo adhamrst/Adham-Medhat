@@ -33,13 +33,21 @@ const copy = {
 };
 
 export function AnalyticsPreferences({ lang }: { lang: Language }) {
-  const [consent, setConsent] = useState(getAnalyticsConsent);
-  const [open, setOpen] = useState(() => getAnalyticsConsent() === null);
+  const [consent, setConsent] = useState<AnalyticsConsent | null>(null);
+  const [gpc, setGpc] = useState(false);
+  const [open, setOpen] = useState(true);
   const summary = useRef<HTMLElement>(null);
   const text = copy[lang];
-  const gpc = hasGlobalPrivacyControl();
 
-  useEffect(() => watchAnalyticsConsent(setConsent), []);
+  useEffect(() => {
+    const gpcActive = hasGlobalPrivacyControl();
+    setGpc(gpcActive);
+    const initial = getAnalyticsConsent();
+    if (initial !== null || gpcActive) {
+      setOpen(window.location.hash === '#analytics-preferences');
+    }
+    return watchAnalyticsConsent(setConsent);
+  }, []);
   useEffect(() => {
     const openFromLink = () => {
       if (location.hash === '#analytics-preferences') setOpen(true);
@@ -50,9 +58,10 @@ export function AnalyticsPreferences({ lang }: { lang: Language }) {
   }, []);
 
   function chooseAnalytics(choice: AnalyticsConsent) {
+    const wasUnset = consent === null;
     setAnalyticsConsent(choice);
     setConsent(getAnalyticsConsent());
-    if (consent === null) {
+    if (wasUnset) {
       setOpen(false);
       summary.current?.focus();
     }

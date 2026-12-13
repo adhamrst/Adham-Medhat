@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { AtSign, Check, Download, QrCode, Volume2, VolumeX } from 'lucide-react';
 import { m } from 'motion/react';
 import { ASSETS, IDENTITY_METRICS, Language, UI_COPY } from '../data/coreData';
@@ -28,10 +28,10 @@ export function HeroSection({
   onOpenQrPass,
 }: HeroSectionProps) {
   const [portraitTilt, setPortraitTilt] = useState<TiltResult>(DEFAULT_TILT);
-  const certificateId =
-    typeof window !== 'undefined'
-      ? new URLSearchParams(window.location.search).get('cert')
-      : null;
+  const [certificateId, setCertificateId] = useState<string | null>(null);
+  useEffect(() => {
+    setCertificateId(new URLSearchParams(window.location.search).get('cert'));
+  }, []);
   const languageSwitchQuery = certificateId ? `?cert=${encodeURIComponent(certificateId)}` : '';
 
   const handlePortraitMove = (event: MouseEvent<HTMLDivElement>) => {
@@ -63,10 +63,7 @@ export function HeroSection({
 
       <div className="relative mx-auto max-w-7xl px-5 pt-5 pb-10 sm:px-6 sm:pt-8 sm:pb-12 lg:px-10 lg:pt-10 lg:pb-14">
         {/* Top Row inside Hero: Unboxed Credential Kicker + Ambient Sound & Language Switch */}
-        <m.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+        <div
           className="mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-hairline/70 pb-3.5 sm:pb-4"
         >
           <p className="hidden sm:block text-xs sm:text-sm font-medium tracking-wide text-ink-muted">
@@ -149,7 +146,7 @@ export function HeroSection({
               </a>
             </div>
           </div>
-        </m.div>
+        </div>
 
         {/* Split-Screen Architectural Hero */}
         <div className="grid grid-cols-1 items-stretch gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">

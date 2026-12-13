@@ -79,6 +79,7 @@
 * `src/components/Navbar.tsx` — 3-zone Top Bar Contract, audio controller, language switcher.
 * `src/components/VenturesSection.tsx` — RST Central flagship interactive spotlight.
 * `src/components/SocialHubSection.tsx` — Unified `@adhamrst` connection hub & US concierge WhatsApp bot composer.
+* `src/entry-server.tsx` & `scripts/prerender.mjs` — Build-time React 19 `renderToPipeableStream` SSG pre-renderer injecting static HTML for `/` and `/ar/` into `dist/`.
 * `public/CNAME` — `adham.rstcentral.com`.
 * `public/images/adham-medhat-og-cover.jpg` — Production 1200x630 Executive Social Identity Card featuring studio portrait, credentials, and gold signature.
 * `public/images/certificates/` — Production-grade WebP certificates.
@@ -86,9 +87,9 @@
 ---
 
 ## 5. Next Immediate Upgrades (AAA-Class Experience)
-1. **Static Pre-rendering / SSG (`hydrateRoot`) — [DEFERRED for Orchestrator / Gemini 4 Neon session]**:
-   - Pre-render `/` (`index.html`) and `/ar/` (`ar/index.html`) at build time into `#root` and switch `src/main.tsx` to `hydrateRoot`, eliminating WebPageTest's `"Some HTML was generated after delivery"` warning.
-   - Before enabling SSG, audit every `window` / `document` / `localStorage` / `sessionStorage` / `new Date().getFullYear()` read (`App.tsx`, `AnalyticsPreferences.tsx`, `Footer.tsx`, `HeroSection.tsx`, `CredentialsCarousel.tsx`, `analytics.ts`, `MotionPrimitives.tsx`) so SSR HTML matches client hydration cleanly with zero mismatches.
+1. **Static Pre-rendering / SSG (`hydrateRoot`) — [COMPLETED]**:
+   - `/` (`dist/index.html`) and `/ar/` (`dist/ar/index.html`) are pre-rendered at build time via `src/entry-server.tsx` (`renderToPipeableStream`) and `scripts/prerender.mjs`, and hydrated on the client via `hydrateRoot` in `src/main.tsx`.
+   - SSR/hydration guards are in place across `App.tsx`, `AnalyticsPreferences.tsx`, `AnimatedSignature.tsx`, `Footer.tsx`, `HeroSection.tsx`, `CredentialsCarousel.tsx`, and `utils/analytics.ts`.
 2. **Audio & Asset Polish**: Optionally compress `public/audio/calm-jazz.mp3` (~2.09 MB) via `ffmpeg` and optionally prune unreferenced legacy assets (`public/images/adham-medhat-og-cover.png`, `public/fonts/diwani.woff2`, `public/fonts/diwani-bent.woff2`, `src/assets/images/`) once confirmed no external backups rely on them.
 3. **Interactive Magnetic Hover & Smooth Cursor Spotlight**: Subtle cursor follower glow reflecting off golden borders.
 4. **Kinetic Typography & Staggered Reveal**: Enhancing MotionPrimitives transitions for ultra-luxurious feel.

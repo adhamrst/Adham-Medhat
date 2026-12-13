@@ -1,10 +1,14 @@
+import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { Language, UI_COPY } from '../data/coreData';
 import { EditorialReveal } from './MotionPrimitives';
 import { trackSelectContent } from '../utils/analytics';
 
 export function Footer({ lang }: { lang: Language }) {
-  const year = new Date().getFullYear();
+  const [year, setYear] = useState(2026);
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="bg-page py-10 sm:py-12">
