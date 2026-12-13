@@ -18,10 +18,10 @@ export const PUBLIC_MEDIA_ASSETS = {
   portraitWebp: '/images/adham-medhat-portrait.webp',
   ogCover: '/images/adham-medhat-og-cover.jpg',
   certMicroMba: '/images/certificates/adham-medhat-micro-mba-horus-university.webp',
-  certGraphicDesign: '/images/adham-medhat-graphic-design-certification.jpg',
-  certMedical: '/images/adham-medhat-medical-studies-horus-university.jpg',
-  ventureRst: '/images/rst-central-fabrication-venture.jpg',
-  ventureDesign: '/images/adham-medhat-visual-identity-studio.jpg',
+  certGraphicDesign: '/images/adham-medhat-graphic-design-certification.webp',
+  certMedical: '/images/adham-medhat-medical-studies-horus-university.webp',
+  ventureRst: '/images/rst-central-fabrication-venture.webp',
+  ventureDesign: '/images/adham-medhat-visual-identity-studio.webp',
   press3030Magazine: '/images/adham-medhat-30-30-magazine-feature.jpg',
   curated: {
     keynoteSpeaker: '/images/adham-medhat-keynote-speaker.jpg',
@@ -33,13 +33,14 @@ export const PUBLIC_MEDIA_ASSETS = {
   /**
    * Official RST Central Logo (downloaded from official portal)
    */
-  customRstLogoUrl: '/images/rst-central-logo.png' as string | null,
+  customRstLogoUrl: '/images/rst-central-logo.webp' as string | null,
 
   /**
    * Verified High-Authority Certificates (Optimized WebP)
    */
   certificates: {
     microMba: '/images/certificates/adham-medhat-micro-mba-horus-university.webp',
+    mckinseyForward: '/images/certificates/adham-medhat-mckinsey-forward-2026.webp',
     generativeAiMicrosoft: '/images/certificates/adham-medhat-generative-ai-career-essentials-microsoft.webp',
     digitalMarketingGoogle: '/images/certificates/adham-medhat-digital-marketing-google-iab.webp',
     globalBankingHsbc: '/images/certificates/adham-medhat-global-banking-markets-hsbc.webp',

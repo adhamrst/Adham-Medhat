@@ -24,17 +24,15 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { SITE_ORIGIN } from '../data/entityConfig';
 import {
   CREDENTIAL_CATEGORIES,
-  CredentialCategoryId,
-  CredentialItem,
   CREDENTIALS,
-  Language,
   LINKEDIN_CERTIFICATIONS_URL,
-  UI_COPY,
-} from '../data/profileData';
+} from '../data/credentialsData';
+import type { CredentialCategoryId, CredentialItem, Language } from '../data/coreData';
+import { UI_COPY } from '../data/coreData';
 import {
   calculateTiltAngles,
   filterCredentialsByCategory,
@@ -407,7 +405,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackSelectContent('adham_credential', 'linkedin_all_certifications')}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent transition-colors hover:text-accent-hover whitespace-nowrap shrink-0"
+                className="inline-flex min-h-8 items-center gap-1.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:text-accent-hover whitespace-nowrap shrink-0"
               >
                 <span>{UI_COPY.credentials.viewAllLinkedin[lang]}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -441,7 +439,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
           <EditorialReveal delay={0.2} className="mt-8">
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {visibleCredentials.map((credential, idx) => (
-                <motion.div
+                <m.div
                   key={credential.id}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -501,8 +499,20 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                   </div>
 
                   {/* Card Bottom: Identity Alignment & LinkedIn Direct Link */}
-                  <div className="mt-3 flex items-center justify-between border-t border-hairline/70 px-2 pt-3 text-[11px]">
-                    <span className="text-ink-dim truncate">{credential.issuedTo}</span>
+                  <div className="mt-3 flex items-center justify-between gap-2.5 border-t border-hairline/70 px-2 pt-3 text-[11px]">
+                    <span className="min-w-0 flex-1 text-ink-dim truncate">{credential.issuedTo}</span>
+                    {credential.verifyUrl && (
+                      <a
+                        href={credential.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackSelectContent('adham_credential', `verify:${credential.id}`)}
+                        className="inline-flex items-center gap-1 font-semibold text-ink-soft hover:text-accent transition-colors shrink-0"
+                      >
+                        <ShieldCheck className="h-3 w-3 text-accent" aria-hidden="true" />
+                        <span>{credential.verifyLabel?.[lang] ?? (lang === 'ar' ? 'تحقق' : 'Verify')}</span>
+                      </a>
+                    )}
                     <a
                       href={credential.linkedinUrl}
                       target="_blank"
@@ -514,7 +524,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                       <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                     </a>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </EditorialReveal>
@@ -531,7 +541,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
             className="relative overflow-hidden rounded-2xl border border-hairline bg-surface"
           >
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
+              <m.div
                 key={`${activeCredential.id}-${lang}`}
                 initial={{ opacity: 0, x: slideDirection * (isRtl ? -26 : 26) }}
                 animate={{ opacity: 1, x: 0 }}
@@ -587,7 +597,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                     </div>
                   </div>
                 </button>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </EditorialReveal>
@@ -620,6 +630,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                 <div
                   key={credential.id}
                   aria-hidden={!cardTransform.isVisible}
+                  inert={!cardTransform.isVisible ? true : undefined}
                   style={{
                     transform: outerTransform,
                     opacity: cardTransform.opacity,
@@ -677,6 +688,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                           : credential.title[lang]
                       }
                       className="group block w-full text-start cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-focus"
+                      tabIndex={cardTransform.isVisible ? 0 : -1}
                     >
                       <div className="relative aspect-[1.38/1] w-full overflow-hidden bg-gradient-to-b from-media-start via-surface-inset to-media-end flex items-center justify-center p-2 sm:p-2.5">
                         <ResilientImage
@@ -738,7 +750,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
           </div>
 
           <div
-            role="tablist"
+            role="group"
             aria-label={lang === 'ar' ? 'التنقل السريع بين الشهادات' : 'Quick jump between certificates'}
             className="no-scrollbar flex items-center gap-2.5 overflow-x-auto pb-1"
           >
@@ -748,8 +760,8 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                 <button
                   key={`thumb-${item.id}`}
                   type="button"
-                  role="tab"
-                  aria-selected={isSelected}
+                  aria-pressed={isSelected}
+                  data-selected={isSelected ? 'true' : undefined}
                   aria-label={`${idx + 1}: ${item.title[lang]}`}
                   onClick={() => {
                     setSlideDirection(idx >= safeActiveIndex ? 1 : -1);
@@ -759,7 +771,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                   className={`group flex shrink-0 items-center gap-2.5 rounded-lg border p-1.5 pe-3 text-start transition-all duration-200 cursor-pointer ${
                     isSelected
                       ? 'border-accent bg-surface-selected'
-                        : 'border-control bg-surface-panel opacity-75 hover:opacity-100 hover:border-edge-hover light:opacity-100'
+                      : 'border-control bg-surface-panel hover:border-edge-hover hover:bg-surface-hover'
                   }`}
                 >
                   <div className="h-9 w-12 shrink-0 overflow-hidden rounded bg-page">
@@ -793,7 +805,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
       {/* Fullscreen High-Resolution Lightbox Modal */}
       <AnimatePresence>
         {lightboxCredential && lightboxIndex !== null && (
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-labelledby="credential-lightbox-title"
@@ -807,7 +819,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
               setIsZoomed(false);
             }}
           >
-            <motion.div
+            <m.div
               ref={lightboxPanel}
               initial={{ opacity: 0, y: 20, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -925,6 +937,27 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                     </ul>
 
                     <div className="mt-5 flex flex-wrap items-center gap-4">
+                      {lightboxCredential.verifyUrl && (
+                        <a
+                          href={lightboxCredential.verifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            trackSelectContent('adham_credential', `verify_lightbox:${lightboxCredential.id}`)
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent hover:bg-accent/20 transition-colors"
+                        >
+                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>
+                            {lightboxCredential.verifyLabel
+                              ? (lang === 'ar'
+                                  ? `التحقق الرسمي (${lightboxCredential.verifyLabel.ar})`
+                                  : `Verify Credential (${lightboxCredential.verifyLabel.en})`)
+                              : (lang === 'ar' ? 'التحقق الرسمي من الشهادة' : 'Verify Official Credential')}
+                          </span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      )}
                       <a
                         href={lightboxCredential.linkedinUrl}
                         target="_blank"
@@ -982,8 +1015,8 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                   </div>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

@@ -65,6 +65,7 @@ Direct deep-link format: `https://adham.rstcentral.com/?cert=<id>`
 
 ### Business & Finance
 1. `micro-mba` — **Micro MBA Program (90 Training Hours)** | Horus University · ETC Center (Supreme Council of Universities Accredited, 2026)
+2. `mckinsey-forward` — **McKinsey.org Forward Program** | McKinsey.org (Dec 2026, non-accredited online learning program; Credly: `https://www.credly.com/badges/7e44e8c3-1d17-45eb-b0da-b6f0fb4ae712/public_url`)
 3. `google-digital-marketing` — **The Fundamentals of Digital Marketing** | Google & IAB Europe (2023)
 4. `hsbc-global-banking` — **Global Banking & Markets Simulation** | HSBC & Forage (2024)
 5. `central-bank-egypt` — **Banking & Financial Systems Leadership** | Central Bank of Egypt · EBI (2024)

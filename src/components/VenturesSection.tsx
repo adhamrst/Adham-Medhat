@@ -1,6 +1,6 @@
 import { useState, type MouseEvent } from 'react';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { PUBLIC_MEDIA_ASSETS } from '../data/entityConfig';
 import { Language, UI_COPY, VENTURES } from '../data/profileData';
 import { calculateTiltAngles, RST_BOT_WHATSAPP_DIGITS, TiltResult } from '../utils/portfolioLogic';
@@ -108,11 +108,11 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                 <div className="absolute inset-0 z-20 flex items-center justify-center p-8 pointer-events-none">
                   <div className="relative flex items-center justify-center transition-transform duration-400 ease-out group-hover:scale-[1.03]">
                     <img
-                      src={PUBLIC_MEDIA_ASSETS.customRstLogoUrl || '/images/rst-central-logo.png'}
+                      src={PUBLIC_MEDIA_ASSETS.customRstLogoUrl || '/images/rst-central-logo.webp'}
                       alt="RST Central Official Logo"
                       loading="lazy"
-                      width={5143}
-                      height={1855}
+                      width={560}
+                      height={202}
                       className="rst-gold-foil max-h-9 sm:max-h-10 w-auto object-contain"
                     />
                   </div>
@@ -165,7 +165,7 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                   </h4>
                   <ul className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {rstVenture.capabilities[lang].map((cap, idx) => (
-                      <motion.li
+                      <m.li
                         key={cap}
                         whileHover={{ y: -2 }}
                         transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
@@ -177,7 +177,7 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                         <span className="text-xs sm:text-sm font-medium text-ink-soft transition-colors group-hover/cap:text-ink">
                           {cap}
                         </span>
-                      </motion.li>
+                      </m.li>
                     ))}
                   </ul>
                 </div>
@@ -185,7 +185,7 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 {rstVenture.externalUrl && rstVenture.externalLabel && (
-                  <motion.a
+                  <m.a
                     href={rstVenture.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -197,10 +197,10 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                   >
                     <span>{rstVenture.externalLabel[lang]}</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </motion.a>
+                  </m.a>
                 )}
 
-                <motion.a
+                <m.a
                   href={rstConciergeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -216,7 +216,7 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
                       ? 'الخط المباشر لـ RST Central'
                       : 'RST Central WhatsApp Line'}
                   </span>
-                </motion.a>
+                </m.a>
               </div>
             </div>
           </article>

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy, Download, Globe, QrCode, Share2, UserRound, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import QRCode from 'qrcode';
-import { Language, UI_COPY } from '../data/profileData';
+import { Language, UI_COPY } from '../data/coreData';
 import { buildVCardString } from '../utils/portfolioLogic';
 import { useDialogFocus } from '../utils/useDialogFocus';
 import { EDITORIAL_EASE } from './MotionPrimitives';
@@ -109,7 +109,7 @@ export function QrPassModal({ isOpen, lang, onClose }: QrPassModalProps) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <motion.div
+        <m.div
           role="dialog"
           aria-modal="true"
           aria-labelledby="qr-pass-modal-title"
@@ -120,7 +120,7 @@ export function QrPassModal({ isOpen, lang, onClose }: QrPassModalProps) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-scrim/90 p-4 sm:p-6 backdrop-blur-md"
           onClick={onClose}
         >
-          <motion.div
+          <m.div
             ref={dialogPanel}
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -259,8 +259,8 @@ export function QrPassModal({ isOpen, lang, onClose }: QrPassModalProps) {
                 </button>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

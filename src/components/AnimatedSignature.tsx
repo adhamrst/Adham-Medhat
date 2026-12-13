@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, useInView } from 'motion/react';
+import { m, useInView, useReducedMotion } from 'motion/react';
 import { EDITORIAL_EASE } from './MotionPrimitives';
 
 interface AnimatedSignatureProps {
@@ -23,28 +23,29 @@ export function AnimatedSignature({
     amount: 0.1,
   });
 
+  const prefersReducedMotion = useReducedMotion();
   const [cycleKey, setCycleKey] = useState(0);
 
   // Trigger re-play when entering viewport or changing language
   useEffect(() => {
-    if (isInView) {
+    if (isInView && !prefersReducedMotion) {
       setCycleKey((prev) => prev + 1);
     }
-  }, [isInView, lang]);
+  }, [isInView, lang, prefersReducedMotion]);
 
   // Periodic automatic replay while the signature is in view
   useEffect(() => {
-    if (!isInView || autoReplayInterval <= 0) return;
+    if (!isInView || autoReplayInterval <= 0 || prefersReducedMotion) return;
 
     const interval = setInterval(() => {
       setCycleKey((prev) => prev + 1);
     }, autoReplayInterval);
 
     return () => clearInterval(interval);
-  }, [isInView, autoReplayInterval]);
+  }, [isInView, autoReplayInterval, prefersReducedMotion]);
 
   const handleManualClick = () => {
-    if (interactive) {
+    if (interactive && !prefersReducedMotion) {
       setCycleKey((prev) => prev + 1);
     }
   };
@@ -100,15 +101,18 @@ export function AnimatedSignature({
               strokeWidth: '0.85px',
               fill: 'var(--accent)',
               strokeDasharray: 450,
-              strokeDashoffset: 450,
-              animation: 'signatureDrawAr 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards',
+              strokeDashoffset: prefersReducedMotion ? 0 : 450,
+              fillOpacity: prefersReducedMotion ? 1 : undefined,
+              animation: prefersReducedMotion
+                ? 'none'
+                : 'signatureDrawAr 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards',
             }}
           >
             أدهم مدحت
           </text>
 
           {/* Sweeping Arabic Underline Flourish from Right to Left */}
-          <motion.path
+          <m.path
             d="M 275 68 Q 145 88 28 64 Q 18 62 10 66"
             stroke="url(#sigGoldAr)"
             strokeWidth="1.6"
@@ -119,7 +123,7 @@ export function AnimatedSignature({
           />
 
           {/* End Flourish Seal Dot */}
-          <motion.circle
+          <m.circle
             cx="7"
             cy="67.5"
             r="2"
@@ -159,15 +163,18 @@ export function AnimatedSignature({
               fill: 'var(--accent)',
               letterSpacing: '0.02em',
               strokeDasharray: 500,
-              strokeDashoffset: 500,
-              animation: 'signatureDrawEn 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+              strokeDashoffset: prefersReducedMotion ? 0 : 500,
+              fillOpacity: prefersReducedMotion ? 1 : undefined,
+              animation: prefersReducedMotion
+                ? 'none'
+                : 'signatureDrawEn 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards',
             }}
           >
             Adham Medhat
           </text>
 
           {/* Sweeping Paraph / Underline Flourish */}
-          <motion.path
+          <m.path
             d="M 16 68 Q 140 92 330 58 Q 345 56 354 62"
             stroke="url(#signatureGoldEn)"
             strokeWidth="1.8"
@@ -178,7 +185,7 @@ export function AnimatedSignature({
           />
 
           {/* End Flourish Seal Dot */}
-          <motion.circle
+          <m.circle
             cx="358"
             cy="63.5"
             r="2.2"

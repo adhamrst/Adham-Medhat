@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { ENTITY_FAQS, Language, UI_COPY } from '../data/profileData';
 import { EDITORIAL_EASE, EditorialReveal, LineMaskReveal } from './MotionPrimitives';
 
@@ -88,7 +88,7 @@ export function EntityFaqSection({ lang }: EntityFaqSectionProps) {
 
                     <AnimatePresence initial={false}>
                       {isOpen && (
-                        <motion.div
+                        <m.div
                           id={panelId}
                           role="region"
                           aria-labelledby={triggerId}
@@ -103,7 +103,7 @@ export function EntityFaqSection({ lang }: EntityFaqSectionProps) {
                               {item.answer[lang]}
                             </p>
                           </div>
-                        </motion.div>
+                        </m.div>
                       )}
                     </AnimatePresence>
                   </div>

@@ -70,7 +70,9 @@
 ## 4. Current File Structure
 * `index.html` — Rich SEO, Knowledge Graph Schema.org JSON-LD, FAQ Schema for AI search engines, noscript crawlers fallback.
 * `src/data/entityConfig.ts` — Drop-in image config, WebP certificate asset map, & RST Central official branding.
-* `src/data/profileData.ts` — Unified bilingual dataset (Full Credentials portfolio, Ventures, Pillars, Copy).
+* `src/data/coreData.ts` — Core types, above-the-fold identity metrics, and shared UI copy.
+* `src/data/credentialsData.ts` — Full bilingual credentials dataset loaded lazily by `CredentialsCarousel`.
+* `src/data/profileData.ts` — Pillars, ventures, press features, social links, and FAQ data.
 * `src/components/CredentialsCarousel.tsx` — Dual Grid / 3D Slider display engine with Lightbox and 6-discipline filter bar.
 * `src/components/HeroSection.tsx` — Editorial hero with magnetic CTAs, 3D tilt portrait effects, clean unoccluded studio portrait, and social fan.
 * `src/components/AnimatedSignature.tsx` — Bilingual live SVG handwritten gold signature (Aref Ruqaa in Arabic, Pinyon Script in English) with viewport scroll trigger and automatic periodic loop.
@@ -84,6 +86,9 @@
 ---
 
 ## 5. Next Immediate Upgrades (AAA-Class Experience)
-1. **Interactive Magnetic Hover & Smooth Cursor Spotlight**: Subtle cursor follower glow reflecting off golden borders.
-2. **Kinetic Typography & Staggered Reveal**: Enhancing MotionPrimitives transitions for ultra-luxurious feel.
-3. **Sound Design**: Polished ambient soundscapes with smooth volume fade.
+1. **Static Pre-rendering / SSG (`hydrateRoot`) — [DEFERRED for Orchestrator / Gemini 4 Neon session]**:
+   - Pre-render `/` (`index.html`) and `/ar/` (`ar/index.html`) at build time into `#root` and switch `src/main.tsx` to `hydrateRoot`, eliminating WebPageTest's `"Some HTML was generated after delivery"` warning.
+   - Before enabling SSG, audit every `window` / `document` / `localStorage` / `sessionStorage` / `new Date().getFullYear()` read (`App.tsx`, `AnalyticsPreferences.tsx`, `Footer.tsx`, `HeroSection.tsx`, `CredentialsCarousel.tsx`, `analytics.ts`, `MotionPrimitives.tsx`) so SSR HTML matches client hydration cleanly with zero mismatches.
+2. **Audio & Asset Polish**: Optionally compress `public/audio/calm-jazz.mp3` (~2.09 MB) via `ffmpeg` and optionally prune unreferenced legacy assets (`public/images/adham-medhat-og-cover.png`, `public/fonts/diwani.woff2`, `public/fonts/diwani-bent.woff2`, `src/assets/images/`) once confirmed no external backups rely on them.
+3. **Interactive Magnetic Hover & Smooth Cursor Spotlight**: Subtle cursor follower glow reflecting off golden borders.
+4. **Kinetic Typography & Staggered Reveal**: Enhancing MotionPrimitives transitions for ultra-luxurious feel.

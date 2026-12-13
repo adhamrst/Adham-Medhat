@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { JOURNEY_PILLARS, Language, UI_COPY } from '../data/profileData';
 import { EDITORIAL_EASE, EditorialReveal, LineMaskReveal } from './MotionPrimitives';
 
@@ -40,7 +40,7 @@ export function JourneySection({ lang }: JourneySectionProps) {
         {/* Mobile Compact Horizontal Chapter Strip (< lg) */}
         <EditorialReveal delay={0.16} className="mt-7 lg:hidden">
           <div
-            role="tablist"
+            role="group"
             aria-label={UI_COPY.journey.kicker[lang]}
             className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"
           >
@@ -49,9 +49,8 @@ export function JourneySection({ lang }: JourneySectionProps) {
               return (
                 <button
                   key={`mobile-${pillar.id}`}
-                  role="tab"
                   type="button"
-                  aria-selected={isSelected}
+                  aria-pressed={isSelected}
                   onClick={() => setActiveId(pillar.id)}
                   className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     isSelected
@@ -79,7 +78,7 @@ export function JourneySection({ lang }: JourneySectionProps) {
               {JOURNEY_PILLARS.map((pillar) => {
                 const isSelected = pillar.id === activePillar.id;
                 return (
-                  <motion.button
+                  <m.button
                     key={pillar.id}
                     id={`journey-tab-${pillar.id}`}
                     role="tab"
@@ -111,7 +110,7 @@ export function JourneySection({ lang }: JourneySectionProps) {
                       </div>
                     </div>
                     <p className="mt-2 text-xs text-ink-muted">{pillar.institution[lang]}</p>
-                  </motion.button>
+                  </m.button>
                 );
               })}
             </div>
@@ -126,7 +125,7 @@ export function JourneySection({ lang }: JourneySectionProps) {
               className="flex h-full flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 sm:p-8 lg:p-10"
             >
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={`${activePillar.id}-${lang}`}
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -162,7 +161,7 @@ export function JourneySection({ lang }: JourneySectionProps) {
                       </h4>
                       <ul className="mt-3.5 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
                         {activePillar.focusAreas[lang].map((area, index) => (
-                          <motion.li
+                          <m.li
                             key={area}
                             initial={{ opacity: 0, y: 8 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -177,7 +176,7 @@ export function JourneySection({ lang }: JourneySectionProps) {
                               0{index + 1}
                             </span>
                             <span>{area}</span>
-                          </motion.li>
+                          </m.li>
                         ))}
                       </ul>
                     </div>
@@ -192,7 +191,7 @@ export function JourneySection({ lang }: JourneySectionProps) {
                       {activePillar.synthesisNote[lang]}
                     </p>
                   </div>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
           </EditorialReveal>

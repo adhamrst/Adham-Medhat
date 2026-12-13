@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Calendar, ChevronDown, ChevronUp, Newspaper, PenLine, Quote } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { Language, PRESS_FEATURES, UI_COPY } from '../data/profileData';
 import { EDITORIAL_EASE, EditorialReveal, LineMaskReveal } from './MotionPrimitives';
 import { ResilientImage } from './ResilientImage';
@@ -101,7 +101,7 @@ export function PressSection({ lang }: PressSectionProps) {
                     {/* Expandable Brief & Pull Quote */}
                     <AnimatePresence initial={false}>
                       {isExpanded && (
-                        <motion.div
+                        <m.div
                           id={`press-brief-${feature.id}`}
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: 'auto' }}
@@ -142,13 +142,13 @@ export function PressSection({ lang }: PressSectionProps) {
                               </div>
                             </blockquote>
                           </div>
-                        </motion.div>
+                        </m.div>
                       )}
                     </AnimatePresence>
 
                     {/* Action Row */}
                     <div className="mt-6 flex flex-wrap items-center gap-3">
-                      <motion.a
+                      <m.a
                         href={feature.articleUrl}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -158,7 +158,7 @@ export function PressSection({ lang }: PressSectionProps) {
                       >
                         <span>{UI_COPY.press.readFeature[lang]}</span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </motion.a>
+                      </m.a>
 
                       <button
                         type="button"

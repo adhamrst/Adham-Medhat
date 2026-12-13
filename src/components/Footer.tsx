@@ -1,5 +1,5 @@
 import { ArrowUp } from 'lucide-react';
-import { Language, UI_COPY } from '../data/profileData';
+import { Language, UI_COPY } from '../data/coreData';
 import { EditorialReveal } from './MotionPrimitives';
 import { trackSelectContent } from '../utils/analytics';
 
@@ -17,13 +17,13 @@ export function Footer({ lang }: { lang: Language }) {
             <p className="mt-1.5 text-xs text-ink-muted">{UI_COPY.footer.affiliations[lang]}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 sm:gap-6 text-xs font-medium text-ink-muted">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-xs font-medium text-ink-muted">
             <a
               href="https://rstcentral.com"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackSelectContent('adham_venture', 'footer_rst_central')}
-              className="transition-colors hover:text-ink"
+              className="inline-flex min-h-8 items-center py-1.5 transition-colors hover:text-ink"
             >
               RST Central
             </a>
@@ -32,7 +32,7 @@ export function Footer({ lang }: { lang: Language }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackSelectContent('adham_credential', 'footer_horus_university')}
-              className="transition-colors hover:text-ink"
+              className="inline-flex min-h-8 items-center py-1.5 transition-colors hover:text-ink"
             >
               {lang === 'ar' ? 'جامعة حورس' : 'Horus University'}
             </a>
@@ -40,14 +40,14 @@ export function Footer({ lang }: { lang: Language }) {
               href="/adham-medhat.vcf"
               download="adham-medhat.vcf"
               onClick={() => trackSelectContent('adham_contact', 'footer_vcard')}
-              className="transition-colors hover:text-accent"
+              className="inline-flex min-h-8 items-center py-1.5 transition-colors hover:text-accent"
             >
               vCard
             </a>
             <a
               href="#analytics-preferences"
               data-analytics-preferences
-              className="transition-colors hover:text-ink"
+              className="inline-flex min-h-8 items-center py-1.5 transition-colors hover:text-ink"
             >
               {lang === 'ar' ? 'الخصوصية والتحليلات' : 'Privacy & analytics'}
             </a>
@@ -61,7 +61,7 @@ export function Footer({ lang }: { lang: Language }) {
 
           <a
             href="#top"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-accent"
+            className="inline-flex min-h-8 items-center gap-1.5 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-accent"
           >
             <span>{UI_COPY.footer.backToTop[lang]}</span>
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />

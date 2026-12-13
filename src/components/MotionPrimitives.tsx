@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { motion, type HTMLMotionProps } from 'motion/react';
+import { m, type HTMLMotionProps } from 'motion/react';
 
 export const EDITORIAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -23,7 +23,7 @@ export function EditorialReveal({
   ...rest
 }: EditorialRevealProps) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
@@ -32,7 +32,7 @@ export function EditorialReveal({
       {...rest}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -56,7 +56,7 @@ export function LineMaskReveal({
 }: LineMaskRevealProps) {
   return (
     <div className={`overflow-hidden ${className ?? ''}`}>
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: '28%' }}
         {...(immediate
           ? { animate: { opacity: 1, y: '0%' } }
@@ -64,7 +64,7 @@ export function LineMaskReveal({
         transition={{ duration, delay, ease: EDITORIAL_EASE }}
       >
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 }
@@ -86,7 +86,7 @@ export function StaggerGroup({
   ...rest
 }: StaggerGroupProps) {
   return (
-    <motion.div
+    <m.div
       initial="hidden"
       {...(immediate
         ? { animate: 'visible' }
@@ -104,7 +104,7 @@ export function StaggerGroup({
       {...rest}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -116,7 +116,7 @@ interface StaggerItemProps extends HTMLMotionProps<'div'> {
 
 export function StaggerItem({ children, y = 18, className, ...rest }: StaggerItemProps) {
   return (
-    <motion.div
+    <m.div
       variants={{
         hidden: { opacity: 0, y },
         visible: {
@@ -129,6 +129,6 @@ export function StaggerItem({ children, y = 18, className, ...rest }: StaggerIte
       {...rest}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

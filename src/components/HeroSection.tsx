@@ -1,9 +1,9 @@
 import { useState, type MouseEvent } from 'react';
 import { AtSign, Check, Download, QrCode, Volume2, VolumeX } from 'lucide-react';
-import { motion } from 'motion/react';
-import { ASSETS, IDENTITY_METRICS, Language, UI_COPY } from '../data/profileData';
+import { m } from 'motion/react';
+import { ASSETS, IDENTITY_METRICS, Language, UI_COPY } from '../data/coreData';
 import { calculateTiltAngles, TiltResult } from '../utils/portfolioLogic';
-import { EDITORIAL_EASE, LineMaskReveal, StaggerGroup, StaggerItem } from './MotionPrimitives';
+import { EDITORIAL_EASE, StaggerGroup, StaggerItem } from './MotionPrimitives';
 import { ResilientImage } from './ResilientImage';
 import { AnimatedSignature } from './AnimatedSignature';
 import { trackSelectContent, trackWhatsAppClick } from '../utils/analytics';
@@ -28,7 +28,10 @@ export function HeroSection({
   onOpenQrPass,
 }: HeroSectionProps) {
   const [portraitTilt, setPortraitTilt] = useState<TiltResult>(DEFAULT_TILT);
-  const certificateId = new URLSearchParams(window.location.search).get('cert');
+  const certificateId =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('cert')
+      : null;
   const languageSwitchQuery = certificateId ? `?cert=${encodeURIComponent(certificateId)}` : '';
 
   const handlePortraitMove = (event: MouseEvent<HTMLDivElement>) => {
@@ -50,7 +53,7 @@ export function HeroSection({
   return (
     <section id="top" className="relative overflow-hidden border-b border-hairline">
       {/* Subtle architectural gallery spotlight */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -60,7 +63,7 @@ export function HeroSection({
 
       <div className="relative mx-auto max-w-7xl px-5 pt-5 pb-10 sm:px-6 sm:pt-8 sm:pb-12 lg:px-10 lg:pt-10 lg:pb-14">
         {/* Top Row inside Hero: Unboxed Credential Kicker + Ambient Sound & Language Switch */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
@@ -72,7 +75,7 @@ export function HeroSection({
 
           <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-2.5">
             {/* Luxury Ambient Soundscape Toggle */}
-            <motion.button
+            <m.button
               type="button"
               whileTap={{ scale: 0.96 }}
               onClick={onToggleAmbient}
@@ -110,7 +113,7 @@ export function HeroSection({
               {isAmbientPlaying && (
                 <Volume2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               )}
-            </motion.button>
+            </m.button>
 
             {/* Language Segmented Switch */}
             <div
@@ -123,7 +126,7 @@ export function HeroSection({
                 hrefLang="en"
                 lang="en"
                 aria-current={lang === 'en' ? 'page' : undefined}
-                className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex min-h-8 items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   lang === 'en'
                     ? 'bg-accent text-on-accent'
                     : 'text-ink-muted hover:text-ink'
@@ -136,7 +139,7 @@ export function HeroSection({
                 hrefLang="ar"
                 lang="ar"
                 aria-current={lang === 'ar' ? 'page' : undefined}
-                className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex min-h-8 items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   lang === 'ar'
                     ? 'bg-accent text-on-accent'
                     : 'text-ink-muted hover:text-ink'
@@ -146,63 +149,47 @@ export function HeroSection({
               </a>
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Split-Screen Architectural Hero */}
         <div className="grid grid-cols-1 items-stretch gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Typographic Column */}
           <div className="flex flex-col justify-center lg:col-span-7">
             <div>
-              <motion.p
+              <p
                 key={`identity-${lang}`}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.08, ease: EDITORIAL_EASE }}
                 className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-accent"
               >
                 <span lang={lang === 'ar' ? 'en' : 'ar'}>
                   {lang === 'ar' ? 'Adham Medhat' : 'أدهم مدحت'}
                 </span>
-              </motion.p>
+              </p>
 
-              <LineMaskReveal immediate delay={0.14} duration={0.82}>
-                <h1
-                  key={`h1-${lang}`}
-                  className="font-editorial mt-2.5 sm:mt-3.5 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl"
-                >
-                  {UI_COPY.hero.displayName[lang]}
-                </h1>
-              </LineMaskReveal>
+              <h1
+                key={`h1-${lang}`}
+                className="font-editorial mt-2.5 sm:mt-3.5 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl"
+              >
+                {UI_COPY.hero.displayName[lang]}
+              </h1>
 
-              <motion.p
+              <p
                 key={`tagline-${lang}`}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.24, ease: EDITORIAL_EASE }}
                 className="mt-4 sm:mt-5 max-w-2xl text-lg sm:text-2xl font-medium leading-relaxed text-ink-soft"
               >
                 {UI_COPY.hero.tagline[lang]}
-              </motion.p>
+              </p>
 
-              <motion.p
+              <p
                 key={`desc-${lang}`}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.72, delay: 0.32, ease: EDITORIAL_EASE }}
                 className="mt-3 sm:mt-4 max-w-xl text-sm sm:text-base leading-7 text-ink-muted"
               >
                 {UI_COPY.hero.description[lang]}
-              </motion.p>
+              </p>
             </div>
 
             {/* Quick Action CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4, ease: EDITORIAL_EASE }}
-              className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4"
-            >
-              <motion.button
+            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+              <m.button
                 type="button"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
@@ -220,9 +207,9 @@ export function HeroSection({
                 <span>
                   {vcardSaved ? UI_COPY.nav.vcardSaved[lang] : UI_COPY.hero.ctaPrimary[lang]}
                 </span>
-              </motion.button>
+              </m.button>
 
-              <motion.a
+              <m.a
                 href="#connect"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
@@ -237,9 +224,9 @@ export function HeroSection({
                 ) : (
                   <span>{UI_COPY.hero.ctaConnect[lang]}</span>
                 )}
-              </motion.a>
+              </m.a>
 
-              <motion.button
+              <m.button
                 type="button"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
@@ -251,17 +238,12 @@ export function HeroSection({
               >
                 <QrCode className="h-4 w-4 text-accent" aria-hidden="true" />
                 <span>{UI_COPY.qrPass.buttonLabel[lang]}</span>
-              </motion.button>
-            </motion.div>
+              </m.button>
+            </div>
           </div>
 
           {/* Right Editorial Portrait Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.85, delay: 0.22, ease: EDITORIAL_EASE }}
-            className="lg:col-span-5"
-          >
+          <div className="lg:col-span-5">
             <div
               onMouseMove={handlePortraitMove}
               onMouseLeave={handlePortraitLeave}
@@ -295,7 +277,7 @@ export function HeroSection({
                 />
 
                 {/* Desktop-Only Nested Glassmorphic Social Fan on Portrait Hover */}
-                <div
+                <nav
                   dir="ltr"
                   aria-label={lang === 'ar' ? 'روابط التواصل السريعة' : 'Quick social profiles'}
                   className="hidden lg:block"
@@ -393,20 +375,20 @@ export function HeroSection({
                       {lang === 'ar' ? 'الحسابات الرسمية' : 'Official Handles'}
                     </span>
                   </div>
-                </div>
+                </nav>
               </figure>
             </div>
 
             {/* Executive Hand-Drawn Signature Seal */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.42, ease: EDITORIAL_EASE }}
               className="mt-3.5 flex items-center px-2"
             >
               <AnimatedSignature lang={lang} />
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </div>
         </div>
 
         {/* Full-Width Identity Strip: Compact 2x2 Grid on Mobile, 4-Column on Desktop */}

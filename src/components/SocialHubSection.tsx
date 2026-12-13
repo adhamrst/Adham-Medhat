@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, Copy, Send } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import {
   INQUIRY_TOPICS,
   Language,
@@ -128,7 +128,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
           </div>
 
           <EditorialReveal delay={0.16} className="flex items-center shrink-0">
-            <motion.button
+            <m.button
               type="button"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.97 }}
@@ -143,7 +143,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
               <span>
                 {copiedHandle ? UI_COPY.connect.copiedHandle[lang] : UI_COPY.connect.copyHandle[lang]}
               </span>
-            </motion.button>
+            </m.button>
           </EditorialReveal>
         </div>
 
@@ -156,7 +156,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
           >
             {SOCIAL_LINKS.map((item) => (
               <StaggerItem key={item.id} y={14}>
-                <motion.a
+                <m.a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer me"
@@ -193,7 +193,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                     </div>
                     <p className="mt-1 hidden sm:block text-xs text-ink-muted">{item.role[lang]}</p>
                   </div>
-                </motion.a>
+                </m.a>
               </StaggerItem>
             ))}
           </StaggerGroup>
@@ -270,7 +270,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                   )}
                 </div>
 
-                <motion.button
+                <m.button
                   type="submit"
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.98 }}
@@ -278,11 +278,11 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>{UI_COPY.connect.composerSubmit[lang]}</span>
-                </motion.button>
+                </m.button>
 
                 <AnimatePresence>
                   {preparedWhatsApp && (
-                    <motion.div
+                    <m.div
                       role="status"
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -314,7 +314,7 @@ export function SocialHubSection({ lang }: SocialHubSectionProps) {
                         </span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                        </button>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Download, Menu, Moon, Sun, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
-import { Language, UI_COPY } from '../data/profileData';
+import { AnimatePresence, m } from 'motion/react';
+import { Language, UI_COPY } from '../data/coreData';
 import { EDITORIAL_EASE } from './MotionPrimitives';
 
 interface NavbarProps {
@@ -41,10 +41,25 @@ export function Navbar({ lang, isLight, onToggleTheme, vcardSaved, onDownloadVCa
       },
     );
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    const observed = new Set<Element>();
+    const syncSections = () => {
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && !observed.has(el)) {
+          observed.add(el);
+          observer.observe(el);
+        }
+      });
+    };
+
+    syncSections();
+    const mainEl = document.querySelector('main');
+    const mutationObserver = mainEl
+      ? new MutationObserver(() => syncSections())
+      : null;
+    if (mainEl && mutationObserver) {
+      mutationObserver.observe(mainEl, { childList: true, subtree: true });
+    }
 
     const handleScroll = () => {
       if (window.scrollY < 240) {
@@ -55,21 +70,19 @@ export function Navbar({ lang, isLight, onToggleTheme, vcardSaved, onDownloadVCa
 
     return () => {
       observer.disconnect();
+      mutationObserver?.disconnect();
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
   return (
-    <motion.header
+    <header
       onKeyDown={(event) => {
         if (event.key === 'Escape' && mobileMenuOpen) {
           setMobileMenuOpen(false);
           menuButton.current?.focus();
         }
       }}
-      initial={{ opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
       className="sticky top-0 z-40 border-b border-hairline/90 bg-page/88 backdrop-blur-md"
     >
       <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between gap-3 px-5 sm:px-6 lg:gap-6 lg:px-10">
@@ -97,7 +110,7 @@ export function Navbar({ lang, isLight, onToggleTheme, vcardSaved, onDownloadVCa
                 }`}
               >
                 {isActive && (
-                  <motion.span
+                  <m.span
                     layoutId="navbar-active-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     className="absolute inset-0 rounded-full bg-accent/15 border border-accent/40 light:border-accent shadow-[0_0_12px_color-mix(in_srgb,_var(--accent)_12%,_transparent)]"
@@ -111,7 +124,7 @@ export function Navbar({ lang, isLight, onToggleTheme, vcardSaved, onDownloadVCa
 
         {/* Zone 3: Contact, theme, and mobile menu */}
         <div className="flex items-center gap-2 lg:gap-2.5 shrink-0">
-          <motion.button
+          <m.button
             type="button"
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.97 }}
@@ -124,7 +137,7 @@ export function Navbar({ lang, isLight, onToggleTheme, vcardSaved, onDownloadVCa
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
             )}
             <span>{vcardSaved ? UI_COPY.nav.vcardSaved[lang] : UI_COPY.nav.vcard[lang]}</span>
-          </motion.button>
+          </m.button>
 
           <button
             type="button"
@@ -161,7 +174,7 @@ export function Navbar({ lang, isLight, onToggleTheme, vcardSaved, onDownloadVCa
       {/* Animated Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.nav
+          <m.nav
             id="mobile-navigation-drawer"
             aria-label={lang === 'ar' ? 'قائمة الجوال' : 'Mobile navigation'}
             initial={{ opacity: 0, y: -8 }}
@@ -172,7 +185,7 @@ export function Navbar({ lang, isLight, onToggleTheme, vcardSaved, onDownloadVCa
           >
             <div className="flex flex-col gap-1">
               {navItems.map((item, idx) => (
-                <motion.a
+                <m.a
                   key={item.href}
                   href={item.href}
                   initial={{ opacity: 0, x: lang === 'ar' ? 10 : -10 }}
@@ -182,7 +195,7 @@ export function Navbar({ lang, isLight, onToggleTheme, vcardSaved, onDownloadVCa
                   className="flex min-h-11 items-center text-sm font-medium text-ink transition-colors hover:text-accent"
                 >
                   {item.label}
-                </motion.a>
+                </m.a>
               ))}
               <button
                 type="button"
@@ -196,9 +209,9 @@ export function Navbar({ lang, isLight, onToggleTheme, vcardSaved, onDownloadVCa
                 <span>{vcardSaved ? UI_COPY.nav.vcardSaved[lang] : UI_COPY.nav.vcard[lang]}</span>
               </button>
             </div>
-          </motion.nav>
+          </m.nav>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }
