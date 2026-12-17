@@ -98,21 +98,19 @@ export function JourneySection({ lang }: JourneySectionProps) {
                         : 'border-control bg-surface-inset hover:border-edge-raised hover:bg-surface-hover'
                     }`}
                   >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <div className="flex items-baseline gap-3">
-                        <span
-                          className={`font-editorial text-lg font-semibold tabular-nums transition-colors ${
-                            isSelected ? 'text-accent' : 'text-ink-subtle'
-                          }`}
-                        >
-                          {pillar.index}.
-                        </span>
-                        <span className="text-base font-semibold text-ink">
-                          {pillar.title[lang]}
-                        </span>
-                      </div>
-                    </div>
-                    <p className="mt-2 text-xs text-ink-muted">{pillar.institution[lang]}</p>
+                    <span className="flex items-baseline gap-3">
+                      <span
+                        className={`font-editorial text-lg font-semibold tabular-nums transition-colors ${
+                          isSelected ? 'text-accent' : 'text-ink-subtle'
+                        }`}
+                      >
+                        {pillar.index}.
+                      </span>
+                      <span className="text-base font-semibold text-ink">
+                        {pillar.title[lang]}
+                      </span>
+                    </span>
+                    <span className="mt-2 block text-xs text-ink-muted">{pillar.institution[lang]}</span>
                   </m.button>
                 );
               })}

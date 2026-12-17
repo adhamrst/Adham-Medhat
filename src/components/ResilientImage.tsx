@@ -29,7 +29,7 @@ export function ResilientImage({
 
   if (hasError) {
     return (
-      <div
+      <span
         role="img"
         aria-label={alt}
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-surface-elevated via-fallback-mid to-fallback-end text-center p-6 border border-hairline ${className}`}
@@ -37,7 +37,7 @@ export function ResilientImage({
         <span className="font-editorial text-2xl text-accent tracking-tight">
           {fallbackLabel}
         </span>
-      </div>
+      </span>
     );
   }
 

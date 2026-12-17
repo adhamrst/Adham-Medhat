@@ -420,12 +420,12 @@ export const PRESS_FEATURES: PressFeatureItem[] = [
     },
     highlights: {
       en: [
-        'Academic Track: Medical Student & Micro MBA Graduate (Horus University)',
+        'Horus University: medical studies in progress and a completed 90-hour Micro MBA training program',
         'Venture Timeline: RST Designs (2020) · RST Prints (Late 2024) · RST Central Platform (2027)',
         'Community & Leadership: Gamers Space (100k+ members), Egyptian PC Community, Rally Society & Horus Medical Conferences',
       ],
       ar: [
-        'المسار الأكاديمي: طالب طب بشري وحاصل على Micro MBA (جامعة حورس)',
+        'جامعة حورس: طالب طب بشري أتمّ برنامج Micro MBA بواقع 90 ساعة تدريبية',
         'تطور المشروع: RST Designs (2020) · RST Prints (أواخر 2024) · منصة RST Central المتكاملة (2027)',
         'القيادة والمجتمعات: إدارة Gamers Space (+100 ألف عضو) وEgyptian PC Community وتنظيم مؤتمرات جامعة حورس الطبية',
       ],

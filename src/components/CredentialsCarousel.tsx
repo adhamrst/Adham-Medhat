@@ -575,7 +575,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                   aria-label={`${UI_COPY.credentials.inspectButton[lang]}: ${activeCredential.title[lang]}`}
                   className="group block w-full text-start cursor-pointer"
                 >
-                  <div className="relative aspect-[1.38/1] w-full overflow-hidden bg-gradient-to-b from-media-start via-surface-inset to-media-end flex items-center justify-center p-2 sm:p-2.5">
+                  <span className="relative aspect-[1.38/1] w-full overflow-hidden bg-gradient-to-b from-media-start via-surface-inset to-media-end flex items-center justify-center p-2 sm:p-2.5">
                     <ResilientImage
                       src={activeCredential.image}
                       alt={activeCredential.imageAlt[lang]}
@@ -583,14 +583,14 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                       loading="lazy"
                       className="h-full w-full object-contain rounded-md shadow-[0_4px_20px_color-mix(in_srgb,_var(--shadow-tint)_65%,_transparent)] ring-1 ring-white/10"
                     />
-                    <div className="absolute end-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-[#242731] bg-[#070709]/85 px-2.5 py-1.5 text-xs font-medium text-[#F4F3EF] backdrop-blur-sm">
+                    <span className="absolute end-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-[#242731] bg-[#070709]/85 px-2.5 py-1.5 text-xs font-medium text-[#F4F3EF] backdrop-blur-sm">
                       <Maximize2 className="h-3.5 w-3.5 text-[#D4A853]" aria-hidden="true" />
                       <span>{UI_COPY.credentials.inspectButton[lang]}</span>
-                    </div>
-                  </div>
+                    </span>
+                  </span>
 
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
+                  <span className="block p-5">
+                    <span className="flex items-center justify-between gap-2 text-xs text-ink-muted">
                       <span className="truncate font-medium text-accent">
                         {activeCredential.issuer[lang]}
                       </span>
@@ -598,21 +598,21 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                         {String(safeActiveIndex + 1).padStart(2, '0')} /{' '}
                         {String(total).padStart(2, '0')}
                       </span>
-                    </div>
+                    </span>
 
-                    <h3 className="font-editorial mt-2 text-2xl font-semibold leading-snug text-ink">
+                    <span className="block font-editorial mt-2 text-2xl font-semibold leading-snug text-ink">
                       {activeCredential.title[lang]}
-                    </h3>
+                    </span>
 
-                    <p className="mt-2.5 text-xs leading-6 text-ink-muted">
+                    <span className="block mt-2.5 text-xs leading-6 text-ink-muted">
                       {activeCredential.description[lang]}
-                    </p>
+                    </span>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-hairline pt-3 text-[11px] text-ink-body">
+                    <span className="mt-4 flex items-center justify-between border-t border-hairline pt-3 text-[11px] text-ink-body">
                       <span>{activeCredential.issuedTo}</span>
                       <span className="tabular-nums text-accent">{activeCredential.year}</span>
-                    </div>
-                  </div>
+                    </span>
+                  </span>
                 </button>
               </m.div>
             </AnimatePresence>
@@ -709,7 +709,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                       className="group block w-full text-start cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-focus"
                       tabIndex={cardTransform.isVisible ? 0 : -1}
                     >
-                      <div className="relative aspect-[1.38/1] w-full overflow-hidden bg-gradient-to-b from-media-start via-surface-inset to-media-end flex items-center justify-center p-2 sm:p-2.5">
+                      <span className="relative aspect-[1.38/1] w-full overflow-hidden bg-gradient-to-b from-media-start via-surface-inset to-media-end flex items-center justify-center p-2 sm:p-2.5">
                         <ResilientImage
                           src={credential.image}
                           alt={credential.imageAlt[lang]}
@@ -718,15 +718,15 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                           className="h-full w-full object-contain rounded-md shadow-[0_4px_20px_color-mix(in_srgb,_var(--shadow-tint)_65%,_transparent)] ring-1 ring-white/10 transition-transform duration-500 group-hover:scale-[1.01]"
                         />
                         {isFront && (
-                          <div className="absolute end-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-[#242731] bg-[#070709]/85 px-2.5 py-1.5 text-xs font-medium text-[#F4F3EF] backdrop-blur-sm">
+                          <span className="absolute end-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-[#242731] bg-[#070709]/85 px-2.5 py-1.5 text-xs font-medium text-[#F4F3EF] backdrop-blur-sm">
                             <Maximize2 className="h-3.5 w-3.5 text-[#D4A853]" aria-hidden="true" />
                             <span>{UI_COPY.credentials.inspectButton[lang]}</span>
-                          </div>
+                          </span>
                         )}
-                      </div>
+                      </span>
 
-                      <div className="p-5 sm:p-6">
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                      <span className="block p-5 sm:p-6">
+                        <span className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
                           <span className="font-medium text-accent">
                             {credential.category[lang]}
                           </span>
@@ -734,16 +734,16 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                           <span className="truncate max-w-[200px]">{credential.issuer[lang]}</span>
                           <span aria-hidden="true">·</span>
                           <span className="tabular-nums">{credential.year}</span>
-                        </div>
+                        </span>
 
-                        <h3 className="font-editorial mt-2 text-xl sm:text-2xl font-semibold text-ink line-clamp-2">
+                        <span className="font-editorial mt-2 text-xl sm:text-2xl font-semibold text-ink line-clamp-2">
                           {credential.title[lang]}
-                        </h3>
+                        </span>
 
-                        <p className="mt-3 border-t border-hairline pt-3 text-xs font-medium text-ink-body truncate">
+                        <span className="block mt-3 border-t border-hairline pt-3 text-xs font-medium text-ink-body truncate">
                           {credential.issuedTo}
-                        </p>
-                      </div>
+                        </span>
+                      </span>
                     </button>
                   </div>
                 </div>
@@ -792,7 +792,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                       : 'border-control bg-surface-panel hover:border-edge-hover hover:bg-surface-hover'
                   }`}
                 >
-                  <div className="h-9 w-12 shrink-0 overflow-hidden rounded bg-page">
+                  <span className="h-9 w-12 shrink-0 overflow-hidden rounded bg-page">
                     <ResilientImage
                       src={`/images/credential-thumbs/${item.image.split('/').pop()}`}
                       alt=""
@@ -802,17 +802,17 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                       loading="lazy"
                       className="h-full w-full object-cover"
                     />
-                  </div>
-                  <div className="max-w-[140px]">
-                    <p
-                      className={`truncate text-xs font-medium ${
+                  </span>
+                  <span className="max-w-[140px]">
+                    <span
+                      className={`block truncate text-xs font-medium ${
                         isSelected ? 'text-ink' : 'text-ink-muted'
                       }`}
                     >
                       {item.title[lang]}
-                    </p>
-                    <p className="truncate text-[10px] text-ink-caption tabular-nums">{item.year}</p>
-                  </div>
+                    </span>
+                    <span className="block truncate text-[10px] text-ink-caption tabular-nums">{item.year}</span>
+                  </span>
                 </button>
               );
             })}

@@ -72,9 +72,9 @@ try {
     let updated = template.replace(graph[0], '')
       .replace('<div id="root"></div>', () => `<div id="root">${rendered}</div>`)
       .replace('</body>', () => `<script type="application/ld+json">${json}</script>\n  </body>`);
-    if (/<noscript>[\s\S]*?<\/noscript>/i.test(updated)) {
-      updated = updated.replace(/<noscript>[\s\S]*?<\/noscript>/i, () => NO_JS_REVEAL_BLOCK);
-    }
+    // The prerendered root supersedes the template fallback. Keep CSS in the head.
+    updated = updated.replace(/<noscript>[\s\S]*?<\/noscript>/i, '')
+      .replace('</head>', () => `${NO_JS_REVEAL_BLOCK}\n  </head>`);
 
     fs.writeFileSync(htmlPath, updated, 'utf8');
     console.log(

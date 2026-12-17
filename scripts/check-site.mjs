@@ -53,6 +53,10 @@ try {
       const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
       const person = graph['@graph'].find(item => item['@id'] === `${origin}/#person`);
       assert.ok(person);
+      const horus = 'https://www.horus.edu.eg/#organization';
+      assert.ok(person.affiliation.some(item => item['@id'] === horus));
+      assert.ok(![person.alumniOf].flat().some(item => item?.['@id'] === horus || item === horus));
+      assert.equal(await page.locator('button :is(div, p, h3), body noscript style').count(), 0);
       for (const [slug, category] of [['micro-mba', 'certificate'], ['medical-studies', 'enrollment']]) {
         const credential = person.hasCredential.find(item => item.url === `${origin}${path}?cert=${slug}`);
         assert.equal(credential?.credentialCategory, category, `${path} ${slug}`);
@@ -107,6 +111,18 @@ try {
       assert.equal(analyticsLoads, 0);
       if (javaScriptEnabled) {
         const choices = page.locator('#analytics-preferences button');
+        // Exercise the real handler, without navigating to WhatsApp or sending GA traffic.
+        const checkWhatsApp = async expected => {
+          const count = await page.locator('#top a[href^="https://wa.me/"]').first().evaluate(link => {
+            link.addEventListener('click', event => event.preventDefault(), { once: true });
+            link.click();
+            return (window.dataLayer ?? []).filter(args =>
+              args[0] === 'event' && args[1] === 'whatsapp_click' && args[2]?.contact_source === 'hero',
+            ).length;
+          });
+          assert.equal(count, expected);
+        };
+        await checkWhatsApp(0);
         await choices.last().click();
         await page.reload();
         assert.equal(analyticsLoads, 0);
@@ -116,12 +132,15 @@ try {
           choices.first().click(),
         ]);
         assert.equal(analyticsLoads, 1);
+        await checkWhatsApp(1);
         await choices.last().click();
         assert.equal(await page.evaluate(() => window['ga-disable-G-H8WKVX7S8P']), true);
+        await checkWhatsApp(1);
         await choices.first().click();
         await page.addInitScript(() => Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }));
         await page.reload();
         await page.locator('#analytics-preferences button').first().waitFor({ state: 'detached' });
+        await checkWhatsApp(0);
         assert.equal(analyticsLoads, 1);
       }
       assert.equal(audioLoads, 0);
