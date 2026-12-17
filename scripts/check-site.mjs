@@ -66,6 +66,18 @@ try {
         assert.equal(analyticsLoads, 1);
       }
       assert.equal(audioLoads, 0);
+      const pressLink = page.locator(`#press a[href="${path}press/"]`);
+      await Promise.all([
+        page.waitForURL(`${origin}${path}press/`),
+        pressLink.press('Enter'),
+      ]);
+      assert.equal(await page.locator('h1').count(), 1);
+      assert.ok(await page.locator('article a').count());
+      const portrait = await page.locator('a[download]').getAttribute('href');
+      assert.ok(files.has(portrait), `Missing portrait: ${portrait}`);
+      const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+      assert.equal(schema.url, page.url());
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.goto(`${origin}${path}privacy/`);
       assert.equal(await page.locator('h1').count(), 1);
       for (const [width, height] of [[375, 812], [812, 375]]) {

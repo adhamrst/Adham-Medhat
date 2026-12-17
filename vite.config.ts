@@ -2,15 +2,22 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig } from 'vite';
+import { renderPressKit } from './src/press-kit';
 
 export default defineConfig(({ isSsrBuild }) => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), {
+      name: 'static-press-kit',
+      transformIndexHtml(html) {
+        return html.replace(/<!--press-kit:(en|ar)-->/, (_, lang) => renderPressKit(lang));
+      },
+    }],
     build: isSsrBuild
       ? undefined
       : {
           rolldownOptions: {
-            input: ['index.html', 'ar/index.html', 'privacy/index.html', 'ar/privacy/index.html'],
+            input: ['index.html', 'ar/index.html', 'privacy/index.html', 'ar/privacy/index.html',
+              'press/index.html', 'ar/press/index.html'],
           },
         },
     ssr: {

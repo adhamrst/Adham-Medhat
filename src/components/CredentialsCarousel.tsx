@@ -563,7 +563,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                       src={activeCredential.image}
                       alt={activeCredential.imageAlt[lang]}
                       fallbackLabel={activeCredential.title.en}
-                      loading="eager"
+                      loading="lazy"
                       className="h-full w-full object-contain rounded-md shadow-[0_4px_20px_color-mix(in_srgb,_var(--shadow-tint)_65%,_transparent)] ring-1 ring-white/10"
                     />
                     <div className="absolute end-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-[#242731] bg-[#070709]/85 px-2.5 py-1.5 text-xs font-medium text-[#F4F3EF] backdrop-blur-sm">
@@ -695,7 +695,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                           src={credential.image}
                           alt={credential.imageAlt[lang]}
                           fallbackLabel={credential.title.en}
-                          loading={index === 0 ? 'eager' : 'lazy'}
+                          loading="lazy"
                           className="h-full w-full object-contain rounded-md shadow-[0_4px_20px_color-mix(in_srgb,_var(--shadow-tint)_65%,_transparent)] ring-1 ring-white/10 transition-transform duration-500 group-hover:scale-[1.01]"
                         />
                         {isFront && (
@@ -762,7 +762,6 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                   type="button"
                   aria-pressed={isSelected}
                   data-selected={isSelected ? 'true' : undefined}
-                  aria-label={`${idx + 1}: ${item.title[lang]}`}
                   onClick={() => {
                     setSlideDirection(idx >= safeActiveIndex ? 1 : -1);
                     setActiveIndex(idx);

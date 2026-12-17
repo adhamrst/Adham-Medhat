@@ -78,7 +78,9 @@ export function HeroSection({
               onClick={onToggleAmbient}
               aria-pressed={isAmbientPlaying}
               aria-label={
-                isAmbientPlaying ? UI_COPY.audio.ariaPause[lang] : UI_COPY.audio.ariaPlay[lang]
+                isAmbientPlaying
+                  ? `${UI_COPY.audio.playing[lang]}: ${UI_COPY.audio.ariaPause[lang]}`
+                  : `${UI_COPY.audio.play[lang]}: ${UI_COPY.audio.ariaPlay[lang]}`
               }
               className={`inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
                 isAmbientPlaying

@@ -2,6 +2,7 @@
 
 > Official Personal Entity & Portfolio — https://adham.rstcentral.com/
 > Full Machine-Readable Dossier — https://adham.rstcentral.com/llms-full.txt
+> Press kit, biography and portrait — [English](https://adham.rstcentral.com/press/) · [العربية](https://adham.rstcentral.com/ar/press/)
 
 ## Identity Summary
 - **Canonical Name**: Adham Medhat

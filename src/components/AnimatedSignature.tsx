@@ -75,7 +75,7 @@ export function AnimatedSignature({
         }
       }}
       title={interactive ? (isArabic ? 'انقر لإعادة رسم التوقيع' : 'Click to replay signature') : undefined}
-      aria-label={isArabic ? 'توقيع أدهم مدحت المعتمد' : 'Official signature of Adham Medhat'}
+      aria-label={isArabic ? 'أدهم مدحت — إعادة عرض التوقيع' : 'Adham Medhat — Replay signature'}
     >
       {isArabic ? (
         /* Arabic Authentic Calligraphic Signature (Aref Ruqaa) */
@@ -210,7 +210,7 @@ export function AnimatedSignature({
         <div className="flex items-center gap-2 pt-1 text-[10px] tracking-wider uppercase text-ink-dim">
           <span className="h-1 w-1 rounded-full bg-accent" />
           <span>
-            {isArabic ? 'التوقيع الرقمي المعتمد • أدهم مدحت' : 'Authenticated Signature • Adham Medhat'}
+            {isArabic ? 'أدهم مدحت — إعادة عرض التوقيع' : 'Adham Medhat — Replay signature'}
           </span>
         </div>
       )}

@@ -147,8 +147,8 @@ export const UI_COPY = {
       ar: 'مؤسس RST Central وطالب طب بشري بجامعة حورس.',
     },
     description: {
-      en: 'Based in Egypt, I hold a Micro MBA in Strategic Management and work in visual identity and digital design. Find my work and official profiles as @adhamrst.',
-      ar: 'أعمل في تصميم الهويات البصرية والتصميم الرقمي، وحاصل على شهادة Micro MBA في الإدارة الاستراتيجية. تجد أعمالي وحساباتي الرسمية باسم @adhamrst.',
+      en: 'I design visual identities and bring them to life in print and laser engraving through RST Central. Alongside my medical studies in Egypt, I’ve completed a Micro MBA in Strategic Management.',
+      ar: 'أصمّم الهويات البصرية وأحوّلها إلى مطبوعات ومنتجات محفورة بالليزر من خلال RST Central. وإلى جانب دراستي للطب في مصر، حصلت على شهادة Micro MBA في الإدارة الاستراتيجية.',
     },
     ctaPrimary: { en: 'Download vCard', ar: 'تحميل كارت التواصل' },
     ctaConnect: { en: 'Connect · @adhamrst', ar: 'تواصل عبر @adhamrst' },
