@@ -110,7 +110,7 @@ export const IDENTITY_METRICS: Array<{
     sublabel: { en: 'Founder · Digital Fabrication', ar: 'المؤسس · التصنيع الرقمي' },
   },
   {
-    label: { en: 'Unified Handle', ar: 'الهوية الرقمية الموحدة' },
+    label: { en: 'Primary Handle', ar: 'المعرّف الرئيسي' },
     value: { en: '@adhamrst', ar: '@adhamrst' },
     sublabel: { en: 'Adham Ahmed Medhat', ar: 'أدهم أحمد مدحت' },
   },

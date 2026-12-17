@@ -6,7 +6,7 @@ Official production codebase for [adham.rstcentral.com](https://adham.rstcentral
 
 ## Overview
 
-This static bilingual (English / Arabic, LTR / RTL) personal entity platform consolidates the academic, executive, entrepreneurial, and creative portfolio of **Adham Medhat** (**Adham Ahmed Medhat** · **أدهم أحمد مدحت**, unified handle `@adhamrst`):
+This static bilingual (English / Arabic, LTR / RTL) personal entity platform consolidates the academic, executive, entrepreneurial, and creative portfolio of **Adham Medhat** (**Adham Ahmed Medhat** · **أدهم أحمد مدحت**, primary handle `@adhamrst`):
 
 - **Academic Medical Track**: Active undergraduate medical student (MBBS candidate) at Horus University Faculty of Medicine, New Damietta, Egypt.
 - **Executive Education**: 90-hour Micro MBA in Strategic Management (Horus University ETC, accredited by the Supreme Council of Universities).

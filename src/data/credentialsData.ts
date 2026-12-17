@@ -25,7 +25,7 @@ export const CREDENTIALS: CredentialItem[] = [
       en: 'Micro MBA Program (90 Training Hours)',
       ar: 'برنامج مايكرو MBA التنفيذي (90 ساعة تدريبية)',
     },
-    category: { en: 'Accredited Executive Program', ar: 'برنامج تنفيذي معتمد من المجلس الأعلى للجامعات' },
+    category: { en: 'Executive Training Program', ar: 'برنامج تدريبي تنفيذي' },
     issuer: { en: 'Horus University · ETC Center', ar: 'جامعة حورس · مركز ريادة الأعمال والتدريب' },
     year: '2026',
     issuedTo: 'Issued to: Adham Ahmed Medhat · أدهم أحمد مدحت',
@@ -35,8 +35,8 @@ export const CREDENTIALS: CredentialItem[] = [
       ar: 'شهادة برنامج مايكرو MBA المعتمدة من مركز ريادة الأعمال والتدريب بجامعة حورس لأدهم أحمد مدحت',
     },
     description: {
-      en: 'Completed all 12 modules of the executive Micro MBA at Horus University’s Entrepreneurship and Training Center, totaling 90 training hours. The program is accredited by the Supreme Council of Universities.',
-      ar: 'أتممت الوحدات الـ12 لبرنامج مايكرو MBA التنفيذي بمركز ريادة الأعمال والتدريب في جامعة حورس، بإجمالي 90 ساعة تدريبية. البرنامج معتمد من المجلس الأعلى للجامعات.',
+      en: 'I completed 90 training hours at Horus University’s Entrepreneurship and Training Center, including a capstone business pitch. The center is accredited by the Supreme Council of Universities. My certificate was issued on April 1, 2026.',
+      ar: 'أتممت 90 ساعة تدريبية بمركز ريادة الأعمال والتدريب في جامعة حورس، شملت عرض مشروع أعمال ختامي. المركز معتمد من المجلس الأعلى للجامعات، وصدرت شهادتي في 1 أبريل 2026.',
     },
     highlights: {
       en: [

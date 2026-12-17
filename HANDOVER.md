@@ -11,13 +11,13 @@
 ## 1. Core Identity & Entity Specifications
 * **Primary Name:** Adham Medhat (أدهم مدحت)
 * **Full Legal Name:** Adham Ahmed Medhat (أدهم أحمد مدحت)
-* **Unified Social Handle:** `@adhamrst` (LinkedIn, Telegram, WhatsApp, Instagram, YouTube, Facebook)
+* **Social handles:** `@adhamrst` (LinkedIn, Telegram, YouTube, GitHub), `@adham_rst` (Instagram), `@adhamrstt` (Facebook). WhatsApp is the RST Central business line.
 * **Primary Academic Track:**
   * **Horus University — Faculty of Medicine** (دمياط الجديدة - جامعة حورس).
   * **Status:** Active Undergraduate Student / MBBS Candidate (قيد الدراسة الأكاديمية والسريرية — طالب مقيد).
   * **Placement Rule:** MUST always be placed at the **END** of the credentials list under `Academic Studies (Medicine)`, never at the top as a graduated doctor.
 * **Executive Credentials:**
-  * **Micro MBA in Strategic Management** — Horus University (Executive Track, 2025).
+   * **Micro MBA Program** — Horus University ETC (90 training hours, issued April 1, 2026).
   * **Visual Identity & Graphic Design Professional Certification** (Verified on LinkedIn).
   * **Strategic Marketing & Commercial Growth** (Horus University Executive Track).
   * **Brand Architecture & Editorial Typography** (LinkedIn Archive).
@@ -62,7 +62,7 @@
 * **Ingested & Optimized WebP Assets:**
   * All 21 high-authority credentials converted to lightweight, ultra-crisp WebP under `/public/images/certificates/` (~35KB-160KB per cert).
   * Official Portrait converted to WebP (`/public/images/adham-medhat-portrait.webp`, ~51KB) and optimized progressive JPEG (~122KB, 93% bandwidth saving).
-  * Official Micro MBA Certificate & Transcript with university seal, hologram, and accreditation from the Supreme Council of Universities.
+   * Micro MBA certificate and transcript. The certificate identifies the training center as accredited by the Supreme Council of Universities.
   * Modern EF SET Certificate rendered from vector PDF showcasing sleek graphic breakdown (68/100, C2 Listening 76, B2 Reading 59, URL: `cert.efset.org/TerEUU`).
 
 ---

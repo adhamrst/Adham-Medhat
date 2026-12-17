@@ -1,0 +1,46 @@
+name: Mobile performance
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Deploy to GitHub Pages']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Audit the live homepages in alternating order
+        run: |
+          mkdir -p build/mobile
+          for round in 1 2 3; do
+            for lang in en ar; do
+              url=https://adham.rstcentral.com/
+              if [ "$lang" = ar ]; then url="${url}ar/"; fi
+              npm exec --yes --package=lighthouse@13.9.0 -- lighthouse "$url" \
+                --only-categories=performance --chrome-flags="--headless" --quiet \
+                --output=json --output-path="./build/mobile/$lang-$round.json"
+            done
+          done
+      - name: Report all runs and per-metric medians
+        id: summary
+        run: node scripts/mobile-summary.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-lighthouse-${{ steps.summary.outputs.medians || 'incomplete' }}
+          path: build/mobile/*.json
+          retention-days: 14

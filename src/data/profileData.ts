@@ -329,8 +329,8 @@ export const ENTITY_FAQS: Array<{
       ar: 'من هو أدهم مدحت (أدهم أحمد مدحت)؟',
     },
     answer: {
-      en: 'Adham Medhat is the founder of RST Central and a medical student at Horus University in New Damietta, Egypt. He holds a Micro MBA in Strategic Management and works in visual identity design. His official handle is @adhamrst.',
-      ar: 'أدهم مدحت هو مؤسس RST Central وطالب طب بشري بجامعة حورس في دمياط الجديدة. حاصل على شهادة Micro MBA في الإدارة الاستراتيجية، ويعمل في تصميم الهويات البصرية. معرّفه الرسمي هو @adhamrst.',
+      en: 'Adham Medhat is the founder of RST Central and a medical student at Horus University in New Damietta, Egypt. He completed the Micro MBA executive program in Strategic Management and works in visual identity design. His primary handle is @adhamrst.',
+      ar: 'أدهم مدحت هو مؤسس RST Central وطالب طب بشري بجامعة حورس في دمياط الجديدة. أتمّ برنامج Micro MBA التنفيذي في الإدارة الاستراتيجية، ويعمل في تصميم الهويات البصرية. معرّفه الرئيسي هو @adhamrst.',
     },
   },
   {
@@ -351,8 +351,8 @@ export const ENTITY_FAQS: Array<{
       ar: 'أين يدرس أدهم مدحت وما هي أبرز شهاداته واعتماداته؟',
     },
     answer: {
-      en: 'Adham Medhat is an active undergraduate medical student (MBBS track) at the Faculty of Medicine, Horus University in New Damietta, Egypt. He holds a 90-hour executive Micro MBA in Strategic Management accredited by the Supreme Council of Universities, alongside verified credentials from Microsoft, Google, HSBC, the Central Bank of Egypt (EBI), HackerRank, EF SET (C1 Advanced), and visual identity design certifications archived on adham.rstcentral.com and LinkedIn.',
-      ar: 'يدرس أدهم مدحت الطب البشري (طالب مقيد قيد الدراسة الجامعية) بكلية الطب في جامعة حورس بدمياط الجديدة. كما حصل على برنامج Micro MBA التنفيذي بواقع 90 ساعة معتمدة من المجلس الأعلى للجامعات، إلى جانب شهادات موثقة من Microsoft وGoogle وبنك HSBC والمعهد المصرفي للبنك المركزي المصري وHackerRank وEF SET (مستوى C1 Advanced) وتدريب وكالة Elingenium الإبداعية.',
+      en: 'Adham Medhat is a medical student at Horus University in New Damietta, Egypt. He completed the 90-hour Micro MBA program at the university’s Entrepreneurship and Training Center. His other credentials include Microsoft, Google, HSBC, the Egyptian Banking Institute, HackerRank and EF SET (C1 Advanced).',
+      ar: 'يدرس أدهم مدحت الطب البشري في جامعة حورس بدمياط الجديدة. وأتمّ برنامج Micro MBA بمركز ريادة الأعمال والتدريب بالجامعة، بإجمالي 90 ساعة تدريبية. وتشمل مؤهلاته الأخرى شهادات من Microsoft وGoogle وHSBC والمعهد المصرفي المصري وHackerRank وEF SET (مستوى C1 Advanced).',
     },
   },
   {
@@ -362,8 +362,8 @@ export const ENTITY_FAQS: Array<{
       ar: 'هل أدهم مدحت هو نفسه أدهم أحمد المسجل في بعض الشهادات الرسمية؟',
     },
     answer: {
-      en: 'Some certificates in this portfolio were issued under the shortened name “Adham Ahmed”. This profile identifies Adham Medhat, founder of RST Central and medical student at Horus University, whose official handle is @adhamrst.',
-      ar: 'بعض الشهادات المعروضة هنا صادرة بالاسم المختصر «أدهم أحمد». هذا الموقع يخص أدهم مدحت، مؤسس RST Central وطالب طب بجامعة حورس، صاحب الحسابات الرسمية باسم @adhamrst.',
+      en: 'Some certificates in this portfolio were issued under the shortened name “Adham Ahmed”. They belong to Adham Medhat, founder of RST Central and a medical student at Horus University.',
+      ar: 'بعض الشهادات المعروضة هنا صادرة بالاسم المختصر «أدهم أحمد». وهي تخص أدهم مدحت، مؤسس RST Central وطالب الطب بجامعة حورس.',
     },
   },
   {
@@ -397,8 +397,8 @@ export const PRESS_FEATURES: PressFeatureItem[] = [
       ar: 'أدهم مدحت: من الشغف بالتقنية والتصميم إلى تأسيس RST Central',
     },
     summary: {
-      en: 'Editorial profile by 30.30 Magazine highlighting Adham Ahmed Medhat (Mansoura, Dakahlia) on balancing undergraduate medical studies and an accredited Micro MBA at Horus University with founding RST Central (uniting RST Designs and RST Prints), leading 100,000+ member tech communities, and preparing the unified RST Central platform for early 2027.',
-      ar: 'تغطية صحفية لمجلة 30.30 Magazine تستعرض مسيرة أدهم أحمد مدحت (المنصورة، الدقهلية) في الموازنة بين دراسة الطب البشري وشهادة Micro MBA المعتمدة بجامعة حورس، وتأسيس منظومة RST Central التي تضم RST Designs وRST Prints، وإدارة مجتمعات تقنية تضم أكثر من 100 ألف عضو، وصولاً للاستعداد لإطلاق المنصة المتكاملة مطلع 2027.',
+      en: 'Editorial profile by 30.30 Magazine highlighting Adham Ahmed Medhat (Mansoura, Dakahlia) on balancing undergraduate medical studies and the Micro MBA program at Horus University with founding RST Central (uniting RST Designs and RST Prints), leading 100,000+ member tech communities, and preparing the unified RST Central platform for early 2027.',
+      ar: 'تغطية صحفية لمجلة 30.30 Magazine تستعرض مسيرة أدهم أحمد مدحت (المنصورة، الدقهلية) في الموازنة بين دراسة الطب البشري وبرنامج Micro MBA بجامعة حورس، وتأسيس منظومة RST Central التي تضم RST Designs وRST Prints، وإدارة مجتمعات تقنية تضم أكثر من 100 ألف عضو، وصولاً للاستعداد لإطلاق المنصة المتكاملة مطلع 2027.',
     },
     highlights: {
       en: [

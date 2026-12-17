@@ -36,9 +36,18 @@ try {
       });
       await page.goto(origin + path);
       const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-      assert.ok(graph['@graph'].some(item => item['@id'] === `${origin}/#person`));
+      const person = graph['@graph'].find(item => item['@id'] === `${origin}/#person`);
+      assert.ok(person);
+      for (const [slug, category] of [['micro-mba', 'certificate'], ['medical-studies', 'enrollment']]) {
+        const credential = person.hasCredential.find(item => item.url === `${origin}${path}?cert=${slug}`);
+        assert.equal(credential?.credentialCategory, category, `${path} ${slug}`);
+      }
       const hero = page.locator('#top img[srcset]').first();
       assert.ok(await hero.evaluate(img => img.naturalWidth > 0 && img.currentSrc.endsWith('-768.webp')));
+      for (const [width, height] of [[1440, 900], [375, 812]]) {
+        await page.setViewportSize({ width, height });
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} ${width}`);
+      }
       assert.equal(await page.locator(`#journey a[href="${path}about/"]`).count(), 1);
       const thumbs = page.locator('#credentials img[src^="/images/credential-thumbs/"]');
       const previews = await thumbs.evaluateAll(images => images.map(img => img.getAttribute('src')));
@@ -126,7 +135,7 @@ try {
           assert.equal(images.length, previews.length);
           for (const src of images) assert.ok(files.has(src), src);
         }
-        for (const [width, height] of [[375, 812], [812, 375]]) {
+        for (const [width, height] of [[1440, 900], [375, 812], [812, 375]]) {
           await page.setViewportSize({ width, height });
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         }
