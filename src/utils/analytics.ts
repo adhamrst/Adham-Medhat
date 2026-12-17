@@ -64,6 +64,8 @@ function applyAnalyticsConsent(choice: AnalyticsConsent | null): void {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     cookie_domain: win.location.hostname,
+    // Attribute referrals without forwarding conversation paths or query strings.
+    page_referrer: document.referrer ? new URL(document.referrer).origin : '',
   });
   const script = document.createElement('script');
   script.async = true;
@@ -81,11 +83,11 @@ export function setAnalyticsConsent(choice: AnalyticsConsent): void {
   applyAnalyticsConsent(consent);
 }
 
-export function watchAnalyticsConsent(onChange: (choice: AnalyticsConsent | null) => void): () => void {
+export function watchAnalyticsConsent(onChange?: (choice: AnalyticsConsent | null) => void): () => void {
   const sync = () => {
     const choice = getAnalyticsConsent();
     applyAnalyticsConsent(choice);
-    onChange(choice);
+    onChange?.(choice);
   };
   const onStorage = (event: StorageEvent) => {
     if (event.key !== CONSENT_KEY && event.key !== null) return;
@@ -94,7 +96,17 @@ export function watchAnalyticsConsent(onChange: (choice: AnalyticsConsent | null
   };
   sync();
   window.addEventListener('storage', onStorage);
-  return () => window.removeEventListener('storage', onStorage);
+  const onRestore = (event: PageTransitionEvent) => {
+    if (event.persisted) {
+      consent = null;
+      sync();
+    }
+  };
+  window.addEventListener('pageshow', onRestore);
+  return () => {
+    window.removeEventListener('storage', onStorage);
+    window.removeEventListener('pageshow', onRestore);
+  };
 }
 
 export function trackSelectContent(

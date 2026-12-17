@@ -48,6 +48,22 @@ try {
         errors.push(url.href);
         return route.abort();
       });
+      const checkStaticAnalytics = async (allowed) => {
+        const pages = ['about', 'ventures', 'credentials', 'press', 'privacy'];
+        const sources = ['chatgpt.com', 'www.perplexity.ai', 'gemini.google.com', 'copilot.microsoft.com'];
+        for (const [index, slug] of pages.entries()) {
+          const source = `https://${sources[index] ?? 'example.org'}`;
+          const before = analyticsLoads;
+          const expected = allowed && slug !== 'privacy';
+          await page.goto(`${origin}${path}${slug}/`, { referer: `${source}/conversation/example?q=test` });
+          const configs = await page.evaluate(() => (window.dataLayer ?? [])
+            .filter(args => args[0] === 'config').map(args => args[2].page_referrer));
+          assert.deepEqual(configs, expected ? [source] : [], page.url());
+          assert.equal(analyticsLoads - before, Number(expected), page.url());
+          assert.equal(await page.locator(`a[href="${path}#analytics-preferences"]`).count(), 1);
+        }
+      };
+      if (javaScriptEnabled) await checkStaticAnalytics(false);
       await page.goto(origin + path);
       await checkSearchMetadata(page, '');
       const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
@@ -124,7 +140,8 @@ try {
         };
         await checkWhatsApp(0);
         await choices.last().click();
-        await page.reload();
+        await checkStaticAnalytics(false);
+        await page.goto(origin + path);
         assert.equal(analyticsLoads, 0);
         await page.locator('#analytics-preferences:not([open]) summary').click();
         await Promise.all([
@@ -137,11 +154,24 @@ try {
         assert.equal(await page.evaluate(() => window['ga-disable-G-H8WKVX7S8P']), true);
         await checkWhatsApp(1);
         await choices.first().click();
+        await checkStaticAnalytics(true);
+        await page.goto(`${origin}${path}about/`);
+        assert.equal(await page.evaluate(() =>
+          window.dataLayer.find(args => args[0] === 'config')[2].page_referrer), '');
+        // A restored tab must respect a choice changed while it was cached.
+        await page.evaluate(() => {
+          localStorage.setItem('adham_analytics_consent_v1', 'denied');
+          window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+        });
+        assert.equal(await page.evaluate(() => window['ga-disable-G-H8WKVX7S8P']), true);
+        await page.evaluate(() => localStorage.setItem('adham_analytics_consent_v1', 'granted'));
+        const loadsBeforeGpc = analyticsLoads;
         await page.addInitScript(() => Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }));
-        await page.reload();
+        await page.goto(origin + path);
         await page.locator('#analytics-preferences button').first().waitFor({ state: 'detached' });
         await checkWhatsApp(0);
-        assert.equal(analyticsLoads, 1);
+        assert.equal(analyticsLoads, loadsBeforeGpc);
+        await checkStaticAnalytics(false);
       }
       assert.equal(audioLoads, 0);
       if (javaScriptEnabled) {

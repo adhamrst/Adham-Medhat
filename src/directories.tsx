@@ -137,6 +137,9 @@ export function renderDirectory(page: Directory, lang: Language, template: strin
       <a className="mt-6 inline-block rounded-lg bg-accent px-5 py-3 font-semibold text-on-accent" href={`${home}#connect`}>
         {ar ? 'تواصل مع أدهم' : 'Contact Adham'}
       </a>
+      <a className="mt-6 block w-fit py-3 text-sm text-ink-muted underline underline-offset-4" href={`${home}#analytics-preferences`}>
+        {ar ? 'إعدادات الخصوصية والتحليلات' : 'Privacy and analytics settings'}
+      </a>
     </main>,
   );
   return template.replace('<!--metadata-->', () => meta).replace('<!--directory-->', () => body);
