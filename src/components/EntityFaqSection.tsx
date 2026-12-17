@@ -1,20 +1,13 @@
-import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { AnimatePresence, m } from 'motion/react';
 import { ENTITY_FAQS, Language, UI_COPY } from '../data/profileData';
-import { EDITORIAL_EASE, EditorialReveal, LineMaskReveal } from './MotionPrimitives';
+import { EditorialReveal, LineMaskReveal } from './MotionPrimitives';
 
 interface EntityFaqSectionProps {
   lang: Language;
 }
 
 export function EntityFaqSection({ lang }: EntityFaqSectionProps) {
-  const [openId, setOpenId] = useState<string | null>(ENTITY_FAQS[0]?.id ?? null);
-
-  const toggleItem = (id: string) => {
-    setOpenId((prev) => (prev === id ? null : id));
-  };
-
+  const home = lang === 'ar' ? '/ar/' : '/';
   return (
     <section
       id="faq"
@@ -42,73 +35,27 @@ export function EntityFaqSection({ lang }: EntityFaqSectionProps) {
 
           <EditorialReveal delay={0.14} className="lg:col-span-7">
             <div className="space-y-3">
-              {ENTITY_FAQS.map((item, idx) => {
-                const isOpen = openId === item.id;
-                const panelId = `faq-panel-${item.id}`;
-                const triggerId = `faq-trigger-${item.id}`;
-
-                return (
-                  <div
-                    key={item.id}
-                    className={`rounded-2xl border transition-colors duration-200 ${
-                      isOpen
-                        ? 'border-accent/55 light:border-accent bg-surface'
-                        : 'border-control bg-surface-inset hover:border-edge-raised'
-                    }`}
-                  >
-                    <h3>
-                      <button
-                        id={triggerId}
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={panelId}
-                        onClick={() => toggleItem(item.id)}
-                        className="flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-start cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus rounded-2xl"
-                      >
-                        <div className="flex items-baseline gap-3">
-                          <span
-                            className={`font-editorial text-sm sm:text-base font-semibold tabular-nums transition-colors ${
-                              isOpen ? 'text-accent' : 'text-ink-subtle'
-                            }`}
-                          >
-                            0{idx + 1}.
-                          </span>
-                          <span className="text-sm sm:text-base font-semibold text-ink">
-                            {item.question[lang]}
-                          </span>
-                        </div>
-                        <ChevronDown
-                          className={`h-4 w-4 shrink-0 text-accent transition-transform duration-300 ${
-                            isOpen ? 'rotate-180' : ''
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </button>
+              {ENTITY_FAQS.map((item, idx) => (
+                <details key={item.id} name="profile-faq" open={idx === 0}
+                  className="group rounded-2xl border border-control bg-surface-inset transition-colors hover:border-edge-raised open:border-accent/55 open:bg-surface">
+                  <summary className="cursor-pointer list-none rounded-2xl px-5 py-4 sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
+                    <h3 className="flex items-center gap-3 text-sm font-semibold text-ink sm:text-base">
+                      <span aria-hidden="true" className="font-editorial tabular-nums text-ink-subtle group-open:text-accent">
+                        0{idx + 1}.
+                      </span>
+                      <span>{item.question[lang]}</span>
+                      <ChevronDown aria-hidden="true" className="ms-auto h-4 w-4 shrink-0 text-accent motion-safe:transition-transform group-open:rotate-180" />
                     </h3>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <m.div
-                          id={panelId}
-                          role="region"
-                          aria-labelledby={triggerId}
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-                          className="overflow-hidden"
-                        >
-                          <div className="border-t border-hairline/70 px-5 py-4 sm:px-6 sm:py-5">
-                            <p className="text-xs sm:text-sm leading-7 text-ink-body">
-                              {item.answer[lang]}
-                            </p>
-                          </div>
-                        </m.div>
-                      )}
-                    </AnimatePresence>
+                  </summary>
+                  <div className="border-t border-hairline/70 px-5 py-4 text-sm leading-7 sm:px-6 sm:py-5">
+                    <p className="text-ink-body">{item.answer[lang]}</p>
+                    <a className="mt-1 inline-block py-2 font-semibold text-accent underline underline-offset-4"
+                      href={item.reference.path.startsWith('/') ? item.reference.path : home + item.reference.path}>
+                      {item.reference.label[lang]}
+                    </a>
                   </div>
-                );
-              })}
+                </details>
+              ))}
             </div>
           </EditorialReveal>
         </div>

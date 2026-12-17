@@ -319,33 +319,37 @@ export const INQUIRY_TOPICS: Array<{ id: string; label: LocalizedText }> = [
 
 export const ENTITY_FAQS: Array<{
   id: string;
+  reference: { path: string; label: LocalizedText };
   question: LocalizedText;
   answer: LocalizedText;
 }> = [
   {
     id: 'who-is-adham-medhat',
+    reference: { path: 'about/', label: { en: 'About Adham Medhat', ar: 'عن أدهم مدحت' } },
     question: {
       en: 'Who is Adham Medhat (أدهم مدحت)?',
       ar: 'من هو أدهم مدحت (أدهم أحمد مدحت)؟',
     },
     answer: {
-      en: 'Adham Medhat is the founder of RST Central and a medical student at Horus University in New Damietta, Egypt. He completed the Micro MBA executive program in Strategic Management and works in visual identity design. His primary handle is @adhamrst.',
-      ar: 'أدهم مدحت هو مؤسس RST Central وطالب طب بشري بجامعة حورس في دمياط الجديدة. أتمّ برنامج Micro MBA التنفيذي في الإدارة الاستراتيجية، ويعمل في تصميم الهويات البصرية. معرّفه الرئيسي هو @adhamrst.',
+      en: 'Adham Medhat is a visual identity designer, founder of RST Central and a medical student at Horus University in New Damietta, Egypt. His work spans Arabic and English branding, printing and laser engraving.',
+      ar: 'أدهم مدحت مصمّم هويات بصرية ومؤسس RST Central وطالب طب بشري بجامعة حورس في دمياط الجديدة، مصر. يشمل عمله تصميم الهويات بالعربية والإنجليزية والطباعة والحفر بالليزر.',
     },
   },
   {
     id: 'what-is-rst-central',
+    reference: { path: 'ventures/', label: { en: 'Explore RST Designs and RST Prints', ar: 'تعرّف على RST Designs وRST Prints' } },
     question: {
       en: 'What is RST Central and who founded it?',
       ar: 'ما هي منصة RST Central ومن هو مؤسسها؟',
     },
     answer: {
-      en: 'RST Central (https://rstcentral.com) is a digital fabrication, precision manufacturing, and modern e-commerce venture founded by Adham Medhat. It operates as the unified umbrella for RST Prints (B2B luxury print manufacturing, laser engraving, and UV DTF transfers) and RST Designs (vector assets and brand systems). Official business inquiries are handled via the RST Central WhatsApp Concierge at +1 (202) 978-0356.',
-      ar: 'منصة RST Central (https://rstcentral.com) هي كيان ريادي للتصنيع الرقمي الدقيق والتجارة الإلكترونية أسسه أدهم مدحت، وتضم قطاعي RST Prints (لتصنيع المطبوعات الفاخرة والنقش بالليزر وتقنيات UV DTF) وRST Designs (للأصول الفيكتورية وأنظمة الهويات البصرية). يتم استقبال طلبات الأعمال عبر خط واتساب التنفيذي ‎+1 (202) 978-0356.',
+      en: 'Adham Medhat founded RST Central to bring design and production together. RST Designs creates visual identities and vector artwork. RST Prints handles printing, laser engraving and UV DTF transfers.',
+      ar: 'أسّس أدهم مدحت RST Central للجمع بين التصميم والإنتاج. تتولى RST Designs تصميم الهويات البصرية والرسومات المتجهة، وتتخصص RST Prints في الطباعة والحفر بالليزر وطباعة UV DTF.',
     },
   },
   {
     id: 'education-and-credentials',
+    reference: { path: 'credentials/', label: { en: 'View credentials and verification links', ar: 'عرض الشهادات وروابط التحقق' } },
     question: {
       en: 'Where does Adham Medhat study and what credentials does he hold?',
       ar: 'أين يدرس أدهم مدحت وما هي أبرز شهاداته واعتماداته؟',
@@ -356,7 +360,20 @@ export const ENTITY_FAQS: Array<{
     },
   },
   {
+    id: 'micro-mba',
+    reference: { path: ASSETS.certificates.microMba, label: { en: 'View the Micro MBA certificate', ar: 'عرض شهادة Micro MBA' } },
+    question: {
+      en: 'What does Adham Medhat’s Micro MBA certificate cover?',
+      ar: 'ما الذي تثبته شهادة Micro MBA لأدهم مدحت؟',
+    },
+    answer: {
+      en: 'Horus University’s Entrepreneurship and Training Center issued Adham Medhat’s Micro MBA certificate on April 1, 2026. It documents 90 hours of business training, including practical applications and a final business pitch. It is a training certificate, not an academic MBA degree.',
+      ar: 'أصدر مركز ريادة الأعمال والتدريب بجامعة حورس شهادة Micro MBA لأدهم مدحت في 1 أبريل 2026. توثّق الشهادة إتمام 90 ساعة تدريبية شملت تطبيقات عملية وعرض مشروع أعمال ختامي. وهي شهادة تدريب وليست درجة ماجستير أكاديمية.',
+    },
+  },
+  {
     id: 'name-disambiguation',
+    reference: { path: 'credentials/', label: { en: 'Browse certificate images', ar: 'تصفّح صور الشهادات' } },
     question: {
       en: 'Are Adham Medhat and Adham Ahmed the same person?',
       ar: 'هل أدهم مدحت هو نفسه أدهم أحمد المسجل في بعض الشهادات الرسمية؟',
@@ -368,6 +385,7 @@ export const ENTITY_FAQS: Array<{
   },
   {
     id: 'official-contact',
+    reference: { path: '/adham-medhat.vcf', label: { en: 'Download the contact card (.vcf)', ar: 'تنزيل بطاقة الاتصال (.vcf)' } },
     question: {
       en: 'How can I contact Adham Medhat officially?',
       ar: 'كيف يمكن التواصل رسمياً مع أدهم مدحت أو حفظ بياناته؟',

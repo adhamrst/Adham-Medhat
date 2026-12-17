@@ -8,6 +8,20 @@ const files = new Map(globSync('**/*', { cwd: 'dist' }).map(file => [
   '/' + file.replaceAll('\\', '/'), `dist/${file}`,
 ]));
 const browser = await chromium.launch({ channel: 'chrome' });
+
+async function checkSearchMetadata(page, slug) {
+  assert.equal(await page.locator('h1').count(), 1);
+  assert.ok(await page.title());
+  assert.ok(await page.locator('meta[name="description"]').getAttribute('content'));
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), page.url());
+  for (const language of ['en', 'ar', 'x-default']) {
+    const alternate = page.locator(`link[rel="alternate"][hreflang="${language}"]`);
+    assert.equal(await alternate.getAttribute('href'), origin + (language === 'ar' ? '/ar/' : '/') + slug);
+  }
+  const robots = await page.locator('meta[name="robots"]').evaluateAll(nodes => nodes.map(n => n.content));
+  assert.doesNotMatch(robots.join(','), /\b(noindex|nosnippet|none)\b/i);
+}
+
 try {
   for (const path of ['/', '/ar/']) {
     for (const javaScriptEnabled of [false, true]) {
@@ -35,6 +49,7 @@ try {
         return route.abort();
       });
       await page.goto(origin + path);
+      await checkSearchMetadata(page, '');
       const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
       const person = graph['@graph'].find(item => item['@id'] === `${origin}/#person`);
       assert.ok(person);
@@ -63,7 +78,25 @@ try {
         await heading.waitFor({ state: 'visible' });
         if (!javaScriptEnabled) {
           assert.ok(await heading.evaluate(el => el.checkVisibility({ opacityProperty: true })), id);
-        } else if (id === 'credentials') {
+        }
+        if (id === 'faq') {
+          const faq = graph['@graph'].find(item => item['@type'] === 'FAQPage');
+          assert.equal(faq.inLanguage, path === '/' ? 'en' : 'ar');
+          const entries = section.locator('details');
+          assert.ok(faq.mainEntity.length > 0);
+          assert.equal(await entries.count(), faq.mainEntity.length);
+          for (const [i, question] of faq.mainEntity.entries()) {
+            const entry = entries.nth(i);
+            const summary = entry.locator('summary');
+            assert.equal(await summary.locator('span:not([aria-hidden])').textContent(), question.name);
+            if (i > 0) await summary.press('Enter');
+            const answer = entry.locator('p');
+            await answer.waitFor({ state: 'visible' });
+            assert.equal(await answer.textContent(), question.acceptedAnswer.text);
+            const href = await entry.locator('a').getAttribute('href');
+            assert.ok(files.has(href.replace(/\/$/, '/index.html')), href);
+          }
+        } else if (javaScriptEnabled && id === 'credentials') {
           const jump = section.locator('button:has(img[src^="/images/credential-thumbs/"])');
           await jump.last().click();
           await section.locator('button:last-child[data-selected="true"]').waitFor();
@@ -106,7 +139,7 @@ try {
         page.waitForURL(`${origin}${path}press/`),
         pressLink.press('Enter'),
       ]);
-      assert.equal(await page.locator('h1').count(), 1);
+      await checkSearchMetadata(page, 'press/');
       if (javaScriptEnabled) assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
       assert.ok(await page.locator('article a').count());
       const portrait = await page.locator('a[download]').getAttribute('href');
@@ -116,6 +149,7 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       for (const directory of ['about', 'credentials', 'ventures', 'privacy']) {
         await page.goto(`${origin}${path}${directory}/`);
+        if (directory !== 'privacy') await checkSearchMetadata(page, `${directory}/`);
         if (javaScriptEnabled) assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
         assert.equal(await page.locator('h1').count(), 1);
         assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), page.url());

@@ -5,6 +5,7 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import { renderPressKit } from './src/press-kit';
 import { directories, renderDirectory } from './src/directories';
+import { ENTITY_FAQS } from './src/data/profileData';
 
 export default defineConfig(({ isSsrBuild }) => {
   const themeHead = readFileSync(new URL('./src/theme-head.html', import.meta.url), 'utf8');
@@ -18,6 +19,15 @@ export default defineConfig(({ isSsrBuild }) => {
         const slug = context.path.replace(/^\/(ar\/)?/, '').replace(/\/(index\.html)?$/, '');
         const directory = directories.find(page => page === slug);
         if (directory) return renderDirectory(directory, lang, html);
+        if (slug === '' || slug === 'index.html') {
+          const questions = ENTITY_FAQS.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question[lang],
+            acceptedAnswer: { '@type': 'Answer', text: answer[lang] },
+          }));
+          return html.replace(/"mainEntity":\s*\[\]/, () =>
+            `"mainEntity":${JSON.stringify(questions).replaceAll('<', '\\u003c')}`);
+        }
         return html.replace(/<!--press-kit:(en|ar)-->/, (_, lang) => renderPressKit(lang));
       },
     }],
