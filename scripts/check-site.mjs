@@ -35,6 +35,12 @@ try {
         return route.abort();
       });
       await page.goto(origin + path);
+      const thumbs = page.locator('#credentials img[src^="/images/credential-thumbs/"]');
+      const previews = await thumbs.evaluateAll(images => images.map(img => img.getAttribute('src')));
+      assert.ok(previews.length > 0);
+      for (const src of previews) {
+        assert.ok(files.has(src), `Missing preview: ${src}`);
+      }
       for (const id of ['journey', 'credentials', 'ventures', 'press', 'connect', 'faq']) {
         const section = page.locator(`#${id}`);
         assert.equal(await section.count(), 1, id);
@@ -43,6 +49,12 @@ try {
         await heading.waitFor({ state: 'visible' });
         if (!javaScriptEnabled) {
           assert.ok(await heading.evaluate(el => el.checkVisibility({ opacityProperty: true })), id);
+        } else if (id === 'credentials') {
+          const jump = section.locator('button:has(img[src^="/images/credential-thumbs/"])');
+          await jump.last().click();
+          await section.locator('button:last-child[data-selected="true"]').waitFor();
+          assert.equal(await jump.last().getAttribute('aria-pressed'), 'true');
+          assert.ok(await section.locator('.carousel-card-3d').count() <= 5);
         }
       }
       assert.equal(analyticsLoads, 0);
@@ -66,6 +78,13 @@ try {
         assert.equal(analyticsLoads, 1);
       }
       assert.equal(audioLoads, 0);
+      if (javaScriptEnabled) {
+        await page.goto(`${origin}${path}?cert=micro-mba`);
+        const dialog = page.getByRole('dialog');
+        await dialog.waitFor();
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'hidden' });
+      }
       const pressLink = page.locator(`#press a[href="${path}press/"]`);
       await Promise.all([
         page.waitForURL(`${origin}${path}press/`),
@@ -78,11 +97,22 @@ try {
       const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
       assert.equal(schema.url, page.url());
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await page.goto(`${origin}${path}privacy/`);
-      assert.equal(await page.locator('h1').count(), 1);
-      for (const [width, height] of [[375, 812], [812, 375]]) {
-        await page.setViewportSize({ width, height });
-        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      for (const directory of ['credentials', 'ventures', 'privacy']) {
+        await page.goto(`${origin}${path}${directory}/`);
+        assert.equal(await page.locator('h1').count(), 1);
+        assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), page.url());
+        if (directory === 'credentials') {
+          assert.equal(await page.locator('details').count(), previews.length);
+          await page.locator('summary').first().click();
+          await page.locator('details[open] p').waitFor();
+          const images = await page.locator('details a[href^="/images/"]').evaluateAll(links => links.map(a => a.pathname));
+          assert.equal(images.length, previews.length);
+          for (const src of images) assert.ok(files.has(src), src);
+        }
+        for (const [width, height] of [[375, 812], [812, 375]]) {
+          await page.setViewportSize({ width, height });
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        }
       }
       assert.deepEqual(errors, []);
       await page.close();

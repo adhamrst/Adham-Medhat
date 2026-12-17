@@ -59,6 +59,9 @@ export function VenturesSection({ lang }: VenturesSectionProps) {
               {UI_COPY.ventures.heading[lang]}
             </h2>
           </LineMaskReveal>
+          <a href={lang === 'ar' ? '/ar/ventures/' : '/ventures/'} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">
+            {lang === 'ar' ? 'كيف يتحوّل التصميم إلى منتج؟' : 'How a design becomes a product'}
+          </a>
         </div>
 
         {/* Single Zero-Bloat Flagship Spread: Interactive RST Central Gold Business Card + Directly Indexable Brief */}

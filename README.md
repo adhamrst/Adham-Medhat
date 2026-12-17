@@ -25,6 +25,9 @@ This static bilingual (English / Arabic, LTR / RTL) personal entity platform con
 - `/llms.txt` & `/llms-full.txt`: Structured entity summary and complete bilingual dossier for generative AI search and answer engines.
 - `/sitemap.xml`: XML sitemap with Google Image Sitemap entries for the official portrait, social cover, and all WebP credentials.
 - `/adham-medhat.vcf`: Direct RFC vCard 3.0 download.
+- `/credentials/`, `/ventures/`, `/press/` and their `/ar/` equivalents are static pages. The credential directory and carousel share `src/data/credentialsData.ts`.
+
+When changing credential images, regenerate the 96×72 rail previews with `python scripts/credential-thumbnails.py` (requires Pillow and the installed npm dependencies). Commit the generated WebP files under `public/images/credential-thumbs/`. The lightbox and directory use the originals.
 
 ## Local Development & Verification
 

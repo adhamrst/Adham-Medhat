@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, memo, Suspense, useCallback, useEffect, useState } from 'react';
 import { Check, Volume2 } from 'lucide-react';
 import { AnimatePresence, LazyMotion, m, MotionConfig, useScroll, useSpring } from 'motion/react';
 import { AnalyticsPreferences } from './components/AnalyticsPreferences';
@@ -38,6 +38,32 @@ const QrPassModal = lazy(() =>
 );
 
 type Theme = 'dark' | 'light';
+
+// Avoid rerendering the gallery when theme, scroll or audio state changes.
+const PortfolioSections = memo(function PortfolioSections({ lang }: { lang: Language }) {
+  return (
+    <>
+      <Suspense fallback={<section id="journey" aria-hidden="true" className="min-h-[420px] border-b border-hairline" />}>
+        <JourneySection lang={lang} />
+      </Suspense>
+      <Suspense fallback={<section id="credentials" aria-hidden="true" className="min-h-[520px] border-b border-hairline bg-band" />}>
+        <CredentialsCarousel lang={lang} />
+      </Suspense>
+      <Suspense fallback={<section id="ventures" aria-hidden="true" className="min-h-[420px] border-b border-hairline" />}>
+        <VenturesSection lang={lang} />
+      </Suspense>
+      <Suspense fallback={<section id="press" aria-hidden="true" className="min-h-[380px] border-b border-hairline" />}>
+        <PressSection lang={lang} />
+      </Suspense>
+      <Suspense fallback={<section id="connect" aria-hidden="true" className="min-h-[420px] border-b border-hairline bg-band" />}>
+        <SocialHubSection lang={lang} />
+      </Suspense>
+      <Suspense fallback={<section id="faq" aria-hidden="true" className="min-h-[360px] border-b border-hairline bg-page" />}>
+        <EntityFaqSection lang={lang} />
+      </Suspense>
+    </>
+  );
+});
 
 export default function App({ lang }: { lang: Language }) {
   const [theme, setTheme] = useState<Theme>('dark');
@@ -153,24 +179,7 @@ export default function App({ lang }: { lang: Language }) {
               onToggleAmbient={handleToggleAmbient}
               onOpenQrPass={handleOpenQrPass}
             />
-            <Suspense fallback={<section id="journey" aria-hidden="true" className="min-h-[420px] border-b border-hairline" />}>
-              <JourneySection lang={lang} />
-            </Suspense>
-            <Suspense fallback={<section id="credentials" aria-hidden="true" className="min-h-[520px] border-b border-hairline bg-band" />}>
-              <CredentialsCarousel lang={lang} />
-            </Suspense>
-            <Suspense fallback={<section id="ventures" aria-hidden="true" className="min-h-[420px] border-b border-hairline" />}>
-              <VenturesSection lang={lang} />
-            </Suspense>
-            <Suspense fallback={<section id="press" aria-hidden="true" className="min-h-[380px] border-b border-hairline" />}>
-              <PressSection lang={lang} />
-            </Suspense>
-            <Suspense fallback={<section id="connect" aria-hidden="true" className="min-h-[420px] border-b border-hairline bg-band" />}>
-              <SocialHubSection lang={lang} />
-            </Suspense>
-            <Suspense fallback={<section id="faq" aria-hidden="true" className="min-h-[360px] border-b border-hairline bg-page" />}>
-              <EntityFaqSection lang={lang} />
-            </Suspense>
+            <PortfolioSections lang={lang} />
           </main>
           <Footer lang={lang} />
 

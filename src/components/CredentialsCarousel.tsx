@@ -54,7 +54,9 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
   const [viewMode, setViewMode] = useState<'grid' | 'carousel'>('carousel');
   const [activeIndex, setActiveIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState<1 | -1>(1);
-  const [isAutoplayEnabled, setIsAutoplayEnabled] = useState(true);
+  const [isAutoplayEnabled, setIsAutoplayEnabled] = useState(false);
+  const [isOnScreen, setIsOnScreen] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const [isPausedByInteraction, setIsPausedByInteraction] = useState(false);
   const [tilt, setTilt] = useState<TiltResult>(DEFAULT_TILT);
   const [lightboxId, setLightboxId] = useState<string | null>(null);
@@ -124,7 +126,18 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
   }, [total]);
 
   useEffect(() => {
-    if (!isAutoplayEnabled || isPausedByInteraction || lightboxIndex !== null || total <= 1) {
+    setIsAutoplayEnabled(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (!sectionRef.current || !('IntersectionObserver' in window)) {
+      setIsOnScreen(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setIsOnScreen(entry.isIntersecting));
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isOnScreen || viewMode !== 'carousel' || !isAutoplayEnabled || isPausedByInteraction || lightboxIndex !== null || total <= 1) {
       return;
     }
     const timer = window.setInterval(() => {
@@ -132,7 +145,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
       setActiveIndex((prev) => (prev + 1) % total);
     }, 4800);
     return () => window.clearInterval(timer);
-  }, [isAutoplayEnabled, isPausedByInteraction, lightboxIndex, total]);
+  }, [isOnScreen, viewMode, isAutoplayEnabled, isPausedByInteraction, lightboxIndex, total]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -219,6 +232,7 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
   return (
     <section
       id="credentials"
+      ref={sectionRef}
       className="scroll-mt-16 border-b border-hairline bg-band py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
@@ -239,6 +253,9 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
               <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-7 text-ink-muted">
                 {UI_COPY.credentials.lead[lang]}
               </p>
+              <a href={lang === 'ar' ? '/ar/credentials/' : '/credentials/'} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">
+                {lang === 'ar' ? 'تصفّح دليل المؤهلات والخبرات' : 'Browse credentials and experience'}
+              </a>
             </EditorialReveal>
           </div>
 
@@ -288,14 +305,14 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                       ? UI_COPY.credentials.autoplayPause[lang]
                       : UI_COPY.credentials.autoplayPlay[lang]
                   }
-                  className="hidden sm:inline-flex h-11 items-center gap-2 rounded-lg border border-control bg-surface px-3.5 text-xs font-medium text-ink-warm transition-colors hover:border-accent hover:text-ink whitespace-nowrap cursor-pointer"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg border border-control bg-surface px-3.5 text-xs font-medium text-ink-warm transition-colors hover:border-accent hover:text-ink whitespace-nowrap cursor-pointer"
                 >
                   {isAutoplayEnabled ? (
                     <Pause className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   ) : (
                     <Play className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   )}
-                  <span>
+                  <span className="hidden sm:inline">
                     {isAutoplayEnabled
                       ? UI_COPY.credentials.autoplayPause[lang]
                       : UI_COPY.credentials.autoplayPlay[lang]}
@@ -623,6 +640,8 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
           >
             {visibleCredentials.map((credential, index) => {
               const cardTransform = getCarouselCardTransform(index, safeActiveIndex, total, isRtl);
+              // Keep one hidden neighbour on either side for the slide transition.
+              if (Math.abs(cardTransform.offset) > 2) return null;
               const isFront = cardTransform.isActive;
               const outerTransform = `translate3d(${cardTransform.translateXPercent}%, 0, ${cardTransform.translateZPx}px) rotateY(${cardTransform.rotateYDeg}deg) scale(${cardTransform.scale})`;
 
@@ -775,8 +794,10 @@ export function CredentialsCarousel({ lang }: { lang: Language }) {
                 >
                   <div className="h-9 w-12 shrink-0 overflow-hidden rounded bg-page">
                     <ResilientImage
-                      src={item.image}
+                      src={`/images/credential-thumbs/${item.image.split('/').pop()}`}
                       alt=""
+                      width={96}
+                      height={72}
                       fallbackLabel={item.title.en}
                       loading="lazy"
                       className="h-full w-full object-cover"

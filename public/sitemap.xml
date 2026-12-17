@@ -209,4 +209,28 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://adham.rstcentral.com/ar/press/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://adham.rstcentral.com/press/" />
   </url>
+  <url>
+    <loc>https://adham.rstcentral.com/credentials/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adham.rstcentral.com/credentials/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adham.rstcentral.com/ar/credentials/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adham.rstcentral.com/credentials/" />
+  </url>
+  <url>
+    <loc>https://adham.rstcentral.com/ar/credentials/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adham.rstcentral.com/credentials/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adham.rstcentral.com/ar/credentials/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adham.rstcentral.com/credentials/" />
+  </url>
+  <url>
+    <loc>https://adham.rstcentral.com/ventures/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adham.rstcentral.com/ventures/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adham.rstcentral.com/ar/ventures/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adham.rstcentral.com/ventures/" />
+  </url>
+  <url>
+    <loc>https://adham.rstcentral.com/ar/ventures/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adham.rstcentral.com/ventures/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adham.rstcentral.com/ar/ventures/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adham.rstcentral.com/ventures/" />
+  </url>
 </urlset>
