@@ -35,6 +35,11 @@ try {
         return route.abort();
       });
       await page.goto(origin + path);
+      const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+      assert.ok(graph['@graph'].some(item => item['@id'] === `${origin}/#person`));
+      const hero = page.locator('#top img[srcset]').first();
+      assert.ok(await hero.evaluate(img => img.naturalWidth > 0 && img.currentSrc.endsWith('-768.webp')));
+      assert.equal(await page.locator(`#journey a[href="${path}about/"]`).count(), 1);
       const thumbs = page.locator('#credentials img[src^="/images/credential-thumbs/"]');
       const previews = await thumbs.evaluateAll(images => images.map(img => img.getAttribute('src')));
       assert.ok(previews.length > 0);
@@ -84,6 +89,8 @@ try {
         await dialog.waitFor();
         await page.keyboard.press('Escape');
         await dialog.waitFor({ state: 'hidden' });
+        await page.locator('header button[aria-pressed]').click();
+        assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
       }
       const pressLink = page.locator(`#press a[href="${path}press/"]`);
       await Promise.all([
@@ -91,16 +98,26 @@ try {
         pressLink.press('Enter'),
       ]);
       assert.equal(await page.locator('h1').count(), 1);
+      if (javaScriptEnabled) assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
       assert.ok(await page.locator('article a').count());
       const portrait = await page.locator('a[download]').getAttribute('href');
       assert.ok(files.has(portrait), `Missing portrait: ${portrait}`);
       const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
       assert.equal(schema.url, page.url());
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      for (const directory of ['credentials', 'ventures', 'privacy']) {
+      for (const directory of ['about', 'credentials', 'ventures', 'privacy']) {
         await page.goto(`${origin}${path}${directory}/`);
+        if (javaScriptEnabled) assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
         assert.equal(await page.locator('h1').count(), 1);
         assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), page.url());
+        if (directory === 'about') {
+          const about = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+          assert.equal(about.mainEntity['@id'], `${origin}/#person`);
+          assert.equal(about.inLanguage, path === '/' ? 'en' : 'ar');
+          for (const slug of ['ventures', 'credentials', 'press']) {
+            assert.equal(await page.locator(`article a[href="${path}${slug}/"]`).count(), 1);
+          }
+        }
         if (directory === 'credentials') {
           assert.equal(await page.locator('details').count(), previews.length);
           await page.locator('summary').first().click();

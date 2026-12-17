@@ -3,8 +3,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { CREDENTIALS, CREDENTIAL_CATEGORIES } from './data/credentialsData';
 import { SITE_ORIGIN, PUBLIC_MEDIA_ASSETS } from './data/entityConfig';
 import { type Language, VENTURES } from './data/profileData';
+import { About } from './about';
 
-type Directory = 'credentials' | 'ventures';
+export const directories = ['credentials', 'ventures', 'about'] as const;
+type Directory = typeof directories[number];
 
 function Credentials({ lang }: { lang: Language }) {
   const ar = lang === 'ar';
@@ -89,14 +91,19 @@ export function renderDirectory(page: Directory, lang: Language, template: strin
   const home = ar ? '/ar/' : '/';
   const name = ar ? 'أدهم مدحت' : 'Adham Medhat';
   const credentials = page === 'credentials';
-  const title = credentials
-    ? ar ? 'المؤهلات والخبرات' : 'Credentials and experience'
-    : ar ? 'التصميم والإنتاج في RST Central' : 'Design and production at RST Central';
-  const description = credentials
-    ? ar ? 'دراسة أدهم مدحت للطب بجامعة حورس، وبرامجه التدريبية وخبراته في الإدارة والتصميم والتقنية. اختر أي بند لعرض التفاصيل.'
-      : 'Explore Adham Medhat’s medical studies at Horus University, training programmes and experience in management, design and technology. Expand an entry for details.'
-    : ar ? 'أسّست RST Central لأجمع تصميم الهوية البصرية في RST Designs مع الطباعة والحفر بالليزر في RST Prints.'
-      : 'I founded RST Central to bring visual identity design at RST Designs together with printing and laser engraving at RST Prints.';
+  const title = {
+    about: ar ? 'قصتي مع الطب والتصميم وتأسيس RST Central' : 'Medicine, design and founding RST Central',
+    credentials: ar ? 'المؤهلات والخبرات' : 'Credentials and experience',
+    ventures: ar ? 'التصميم والإنتاج في RST Central' : 'Design and production at RST Central',
+  }[page];
+  const description = {
+    about: ar ? 'أدهم مدحت يروي كيف يجمع بين دراسة الطب بجامعة حورس وتصميم الهويات البصرية والطباعة والحفر بالليزر في RST Central.'
+      : 'Adham Medhat on studying medicine at Horus University and bringing visual identity design, print and laser engraving together at RST Central.',
+    credentials: ar ? 'دراسة أدهم مدحت للطب بجامعة حورس، وبرامجه التدريبية وخبراته في الإدارة والتصميم والتقنية. اختر أي بند لعرض التفاصيل.'
+      : 'Explore Adham Medhat’s medical studies at Horus University, training programmes and experience in management, design and technology. Expand an entry for details.',
+    ventures: ar ? 'أسّست RST Central لأجمع تصميم الهوية البصرية في RST Designs مع الطباعة والحفر بالليزر في RST Prints.'
+      : 'I founded RST Central to bring visual identity design at RST Designs together with printing and laser engraving at RST Prints.',
+  }[page];
   const url = `${SITE_ORIGIN}${home}${page}/`;
   const meta = renderToStaticMarkup(<>
     <title>{`${name} — ${title}`}</title>
@@ -118,11 +125,15 @@ export function renderDirectory(page: Directory, lang: Language, template: strin
         <a className="py-3" href={home}>{name}</a>
         <a className="py-3 text-accent" href={`${ar ? '/' : '/ar/'}${page}/`} lang={ar ? 'en' : 'ar'}>{ar ? 'English' : 'العربية'}</a>
       </nav>
-      <header className="py-10 sm:py-14">
-        <h1 className="font-editorial text-4xl font-semibold text-balance sm:text-5xl">{title}</h1>
-        <p className="mt-4 max-w-2xl leading-8 text-ink-neutral">{description}</p>
-      </header>
-      {credentials ? <Credentials lang={lang} /> : <Ventures lang={lang} />}
+      {page === 'about' ? <About lang={lang} /> : (
+        <>
+          <header className="py-10 sm:py-14">
+            <h1 className="font-editorial text-4xl font-semibold text-balance sm:text-5xl">{title}</h1>
+            <p className="mt-4 max-w-2xl leading-8 text-ink-neutral">{description}</p>
+          </header>
+          {credentials ? <Credentials lang={lang} /> : <Ventures lang={lang} />}
+        </>
+      )}
       <a className="mt-6 inline-block rounded-lg bg-accent px-5 py-3 font-semibold text-on-accent" href={`${home}#connect`}>
         {ar ? 'تواصل مع أدهم' : 'Contact Adham'}
       </a>

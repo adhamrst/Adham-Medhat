@@ -65,7 +65,13 @@ try {
       throw new Error(`Expected empty <div id="root"></div> in ${htmlPath}`);
     }
 
-    let updated = template.replace('<div id="root"></div>', () => `<div id="root">${rendered}</div>`);
+    // Keep the stylesheet and first screen ahead of the full bilingual entity graph.
+    const graph = template.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!graph) throw new Error(`Missing structured data in ${htmlPath}`);
+    const json = JSON.stringify(JSON.parse(graph[1])).replaceAll('<', '\\u003c');
+    let updated = template.replace(graph[0], '')
+      .replace('<div id="root"></div>', () => `<div id="root">${rendered}</div>`)
+      .replace('</body>', () => `<script type="application/ld+json">${json}</script>\n  </body>`);
     if (/<noscript>[\s\S]*?<\/noscript>/i.test(updated)) {
       updated = updated.replace(/<noscript>[\s\S]*?<\/noscript>/i, () => NO_JS_REVEAL_BLOCK);
     }

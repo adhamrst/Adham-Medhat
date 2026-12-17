@@ -8,24 +8,6 @@
     <meta name="keywords" content="أدهم مدحت، أدهم أحمد مدحت، Adham Medhat، Adham Ahmed Medhat، جامعة حورس، Horus University، RST Central، Micro MBA، طالب طب بشري، مصمم هويات بصرية، adhamrst" />
     <meta name="author" content="أدهم مدحت (Adham Medhat)" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#070709" />
-    <script>
-      (() => {
-        let theme = 'dark';
-        try {
-          const saved = localStorage.getItem('adham_theme');
-          if (saved === 'light' || saved === 'dark') theme = saved;
-        } catch {}
-        document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content =
-          theme === 'light' ? '#F6EFDF' : '#070709';
-      })();
-    </script>
-    <style>
-      html { color-scheme: dark; background-color: #070709; color: #F4F3EF; }
-      html[data-theme="light"] { color-scheme: light; background-color: #F6EFDF; color: #291A13; }
-    </style>
-    <meta name="color-scheme" content="dark light" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 
@@ -40,9 +22,8 @@
     <link rel="mask-icon" href="/favicon.svg" color="#D4A853" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Search Result Thumbnail Hint & Hero LCP Image Preload -->
+    <!-- Search result thumbnail; React emits a responsive portrait preload. -->
     <meta name="thumbnail" content="https://adham.rstcentral.com/images/adham-medhat-portrait.jpg" />
-    <link rel="preload" as="image" href="/images/adham-medhat-portrait.webp" type="image/webp" fetchpriority="high" />
 
     <link rel="canonical" href="https://adham.rstcentral.com/ar/" />
     <link rel="alternate" hreflang="en" href="https://adham.rstcentral.com/" />

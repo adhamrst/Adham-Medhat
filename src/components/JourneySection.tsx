@@ -34,6 +34,9 @@ export function JourneySection({ lang }: JourneySectionProps) {
             <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-7 text-ink-muted">
               {UI_COPY.journey.lead[lang]}
             </p>
+            <a href={lang === 'ar' ? '/ar/about/' : '/about/'} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">
+              {lang === 'ar' ? 'اقرأ قصتي' : 'Read my story'}
+            </a>
           </EditorialReveal>
         </div>
 

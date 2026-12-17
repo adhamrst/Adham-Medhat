@@ -15,15 +15,15 @@ export const JOURNEY_PILLARS: JourneyPillar[] = [
     id: 'medicine',
     index: '01',
     shortTitle: { en: 'Medicine', ar: 'الطب البشري' },
-    title: { en: 'Medicine & Clinical Precision', ar: 'الطب البشري والانضباط التحليلي' },
+    title: { en: 'Studying medicine', ar: 'دراسة الطب البشري' },
     institution: { en: 'Horus University · Faculty of Medicine', ar: 'جامعة حورس · كلية الطب البشري' },
     summary: {
-      en: 'Building first-principles diagnostic rigor and evidence-based decision making inside modern medical sciences.',
-      ar: 'بناء منهجية تشخيصية دقيقة وتفكير تحليلي قائم على الأدلة العلمية داخل علوم الطب الحديث.',
+      en: 'I’m an undergraduate medical student at Horus University in New Damietta, Egypt.',
+      ar: 'أنا طالب في كلية الطب البشري بجامعة حورس في دمياط الجديدة، مصر.',
     },
     narrative: {
-      en: 'Studying human medicine at Horus University trains a specific mental architecture: observing complex biological systems under pressure, separating signal from noise, and acting with disciplined accountability. That clinical methodology anchors every strategic and creative project I lead outside the lecture hall.',
-      ar: 'دراسة الطب البشري في جامعة حورس تبني بنية ذهنية فريدة: قراءة الأنظمة الحيوية المعقدة بدقة، الفصل بين المؤشرات الجوهرية والضوضاء، واتخاذ القرار بمسؤولية علمية كاملة. هذه المنهجية السريرية هي الأساس الذي تنطلق منه كل خطواتي في إدارة الأعمال والتصميم.',
+      en: 'Outside lectures, I’ve helped organise student medical conferences and attended a workshop on research methods and publication ethics.',
+      ar: 'بجانب المحاضرات، شاركت في تنظيم مؤتمرات طلاب الطب وحضرت ورشة عن منهجية البحث العلمي وأخلاقيات النشر.',
     },
     focusAreas: {
       en: [
@@ -40,8 +40,8 @@ export const JOURNEY_PILLARS: JourneyPillar[] = [
       ],
     },
     synthesisNote: {
-      en: 'Medicine supplies the analytical rigor and human empathy that prevent business and design from becoming superficial.',
-      ar: 'الطب يمنحني الدقة العلمية والبعد الإنساني، فيجعل قرارات الإدارة والتصميم مبنية على أثر حقيقي لا شكلي.',
+      en: 'In both research and design, I ask what evidence would change my mind.',
+      ar: 'في البحث والتصميم، بسأل نفسي: إيه الدليل اللي ممكن يغيّر رأيي؟',
     },
   },
   {
@@ -51,12 +51,12 @@ export const JOURNEY_PILLARS: JourneyPillar[] = [
     title: { en: 'Strategic Management & Growth', ar: 'الإدارة الاستراتيجية والنمو (Micro MBA)' },
     institution: { en: 'Horus University · Micro MBA Credential', ar: 'جامعة حورس · شهادة Micro MBA' },
     summary: {
-      en: 'Translating executive management theory, unit economics, and market positioning into executable growth systems.',
-      ar: 'تحويل نظريات الإدارة التنفيذية والتسويق واستراتيجيات التوسع إلى أنظمة عمل قابلة للتنفيذ الفعلي.',
+      en: 'I completed a 90-hour Micro MBA in Strategic Management at Horus University.',
+      ar: 'أتممت برنامج Micro MBA في الإدارة الاستراتيجية بجامعة حورس، بإجمالي ٩٠ ساعة تدريبية.',
     },
     narrative: {
-      en: 'Completing the Micro MBA at Horus University bridged the gap between raw ambition and structured operational leadership. From market analysis and financial planning to brand positioning and customer lifecycle design, every venture decision is grounded in measurable commercial clarity.',
-      ar: 'الحصول على شهادة Micro MBA من جامعة حورس مثّل الجسر العملي بين الطموح الريادي والقيادة المؤسسية المنظمة؛ بداية من تحليل السوق والتخطيط المالي، وصولاً إلى بناء الميزة التنافسية وإدارة دورة حياة العميل بوضوح رقمي دقيق.',
+      en: 'The programme covered 12 modules, including financial management, marketing and project planning. At RST Central these subjects come together when I estimate the cost and timing of a project.',
+      ar: 'البرنامج شمل ١٢ محور، منها الإدارة المالية والتسويق وإدارة المشروعات. في RST Central بستخدم اللي اتعلمته لما بقدّر تكلفة مشروع ووقت تنفيذه.',
     },
     focusAreas: {
       en: [
@@ -73,8 +73,8 @@ export const JOURNEY_PILLARS: JourneyPillar[] = [
       ],
     },
     synthesisNote: {
-      en: 'Management science turns creative concepts and technical prototypes into resilient, revenue-generating organizations.',
-      ar: 'علوم الإدارة تحول الأفكار الإبداعية والنماذج التقنية إلى كيانات اقتصادية مستدامة وقابلة للنمو.',
+      en: 'A useful production plan starts with the budget, quantity and delivery date.',
+      ar: 'خطة التنفيذ بتبدأ بتحديد الميزانية والكمية وموعد التسليم.',
     },
   },
   {
@@ -84,12 +84,12 @@ export const JOURNEY_PILLARS: JourneyPillar[] = [
     title: { en: 'Entrepreneurship & Digital Fabrication', ar: 'تأسيس وقيادة RST Central' },
     institution: { en: 'Founder · RST Central', ar: 'المؤسس · منصة RST Central' },
     summary: {
-      en: 'Founding and directing a modern manufacturing, digital fabrication, and e-commerce platform built for precision.',
-      ar: 'تأسيس وقيادة منصة أعمال تصنيعية وتجارة إلكترونية متطورة تجمع بين دقة التنفيذ وسلاسة التجربة الرقمية.',
+      en: 'I founded RST Central to bring RST Designs and RST Prints together.',
+      ar: 'أسّست RST Central عشان أجمع RST Designs وRST Prints في مكان واحد.',
     },
     narrative: {
-      en: 'As founder of RST Central, I oversee the intersection of physical fabrication workflows and modern e-commerce infrastructure. We focus on repeatable manufacturing quality, clear customer communication, and brand-first product presentation that elevates local fabrication to international presentation standards.',
-      ar: 'بصفتي مؤسس RST Central، أقود التكامل بين خطوط التصنيع الرقمي الدقيق وبنية التجارة الإلكترونية الحديثة، مع تركيز كامل على جودة التنفيذ المتكررة، وسلاسة تجربة العميل، وتقديم المنتجات بمعايير بصرية وتجارية عالمية.',
+      en: 'RST Designs prepares visual identities and vector artwork. RST Prints handles production, including laser engraving, UV DTF transfers and printed merchandise.',
+      ar: 'في RST Designs بنجهّز الهويات البصرية وملفات الفيكتور. وفي RST Prints بننفّذ المطبوعات والحفر بالليزر وطباعة UV DTF.',
     },
     focusAreas: {
       en: [
@@ -106,8 +106,8 @@ export const JOURNEY_PILLARS: JourneyPillar[] = [
       ],
     },
     synthesisNote: {
-      en: 'RST Central is the living laboratory where strategic business training and visual craft meet physical production.',
-      ar: 'تمثل RST Central المختبر العملي الحي الذي تتقاطع فيه الإدارة الاستراتيجية والإبداع البصري مع التصنيع الفعلي.',
+      en: 'Knowing the material and final size helps me prepare the artwork before production.',
+      ar: 'معرفة الخامة والمقاس النهائي بتساعدني أجهّز التصميم قبل التنفيذ.',
     },
   },
   {
@@ -117,12 +117,12 @@ export const JOURNEY_PILLARS: JourneyPillar[] = [
     title: { en: 'Creative Direction & Visual Identity', ar: 'الإبداع البصري وصناعة الهويات' },
     institution: { en: 'Certified Visual & Graphic Designer', ar: 'مصمم جرافيك وهويات بصرية معتمد' },
     summary: {
-      en: 'Crafting authoritative brand systems, editorial typography, and digital interfaces with timeless restraint.',
-      ar: 'تصميم أنظمة هويات بصرية راقية وتايبوغرافي تحريري ومنتجات رقمية تتسم بالوضوح والفخامة الهادئة.',
+      en: 'I design visual identities for brands that communicate in Arabic and English.',
+      ar: 'بصمّم هويات بصرية لعلامات تجارية بتخاطب جمهورها بالعربي والإنجليزي.',
     },
     narrative: {
-      en: 'Design is never decoration—it is cognitive clarity made visible. My background in graphic design and visual identity enables me to direct brand architecture, packaging systems, and digital storefronts from concept to final pixel without losing fidelity between strategy and aesthetics.',
-      ar: 'التصميم ليس زينة سطحية، بل وضوح فكري مُجسّد بصرياً. تمنحني خبرتي في التصميم الجرافيكي والهويات البصرية القدرة على قيادة الهوية الكاملة للمشاريع، من الشعار والتغليف حتى الواجهات الرقمية، دون أي فجوة بين الرؤية الاستراتيجية والتنفيذ الجمالي.',
+      en: 'I work on the logo, colours and type together, then adapt them for packaging, printed materials and digital storefronts.',
+      ar: 'بشتغل على الشعار والألوان والخطوط مع بعض، وبعدها بظبط استخدامهم على التغليف والمطبوعات والمتاجر الإلكترونية.',
     },
     focusAreas: {
       en: [
@@ -139,8 +139,8 @@ export const JOURNEY_PILLARS: JourneyPillar[] = [
       ],
     },
     synthesisNote: {
-      en: 'Visual fluency lets complex scientific and commercial ideas communicate authority within the first three seconds.',
-      ar: 'اللغة البصرية المحكمة تجعل الأفكار العلمية والتجارية تفرض حضورها ومصداقيتها خلال الثواني الأولى.',
+      en: 'The same name needs to be readable on a phone screen and on a product label.',
+      ar: 'اسم العلامة لازم يفضل مقروء على شاشة الموبايل وعلى ملصق المنتج.',
     },
   },
 ];

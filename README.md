@@ -2,6 +2,8 @@
 
 Official production codebase for [adham.rstcentral.com](https://adham.rstcentral.com/).
 
+[Current roadmap and handover (Arabic)](docs/portfolio-roadmap.md)
+
 ## Overview
 
 This static bilingual (English / Arabic, LTR / RTL) personal entity platform consolidates the academic, executive, entrepreneurial, and creative portfolio of **Adham Medhat** (**Adham Ahmed Medhat** · **أدهم أحمد مدحت**, unified handle `@adhamrst`):
@@ -25,9 +27,11 @@ This static bilingual (English / Arabic, LTR / RTL) personal entity platform con
 - `/llms.txt` & `/llms-full.txt`: Structured entity summary and complete bilingual dossier for generative AI search and answer engines.
 - `/sitemap.xml`: XML sitemap with Google Image Sitemap entries for the official portrait, social cover, and all WebP credentials.
 - `/adham-medhat.vcf`: Direct RFC vCard 3.0 download.
-- `/credentials/`, `/ventures/`, `/press/` and their `/ar/` equivalents are static pages. The credential directory and carousel share `src/data/credentialsData.ts`.
+- `/about/`, `/credentials/`, `/ventures/`, `/press/` and their `/ar/` equivalents are static pages. The credential directory and carousel share `src/data/credentialsData.ts`.
 
 When changing credential images, regenerate the 96×72 rail previews with `python scripts/credential-thumbnails.py` (requires Pillow and the installed npm dependencies). Commit the generated WebP files under `public/images/credential-thumbs/`. The lightbox and directory use the originals.
+
+After replacing the portrait or changing the signature text or fonts, run `python scripts/hero-assets.py` (Pillow, fonttools, brotli) and commit the generated 768px portrait and two signature fonts. Keep the full fonts as generation inputs.
 
 ## Local Development & Verification
 

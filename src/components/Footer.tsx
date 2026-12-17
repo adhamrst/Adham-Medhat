@@ -22,6 +22,9 @@ export function Footer({ lang }: { lang: Language }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-xs font-medium text-ink-muted">
+            <a href={lang === 'ar' ? '/ar/about/' : '/about/'} className="inline-flex min-h-11 items-center hover:text-ink">
+              {lang === 'ar' ? 'عنّي' : 'About me'}
+            </a>
             <a
               href="https://rstcentral.com"
               target="_blank"

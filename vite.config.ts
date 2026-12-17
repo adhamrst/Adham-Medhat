@@ -1,19 +1,23 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { readFileSync } from 'node:fs';
 import path from 'path';
 import { defineConfig } from 'vite';
 import { renderPressKit } from './src/press-kit';
-import { renderDirectory } from './src/directories';
+import { directories, renderDirectory } from './src/directories';
 
 export default defineConfig(({ isSsrBuild }) => {
+  const themeHead = readFileSync(new URL('./src/theme-head.html', import.meta.url), 'utf8');
   return {
     plugins: [react(), tailwindcss(), {
       name: 'static-portfolio-pages',
       transformIndexHtml(html, context) {
-        const directory = context.path.match(/^\/(ar\/)?(credentials|ventures)\/(?:index\.html)?$/);
-        if (directory) {
-          return renderDirectory(directory[2] === 'credentials' ? 'credentials' : 'ventures', directory[1] ? 'ar' : 'en', html);
-        }
+        // Restore the visitor's preference before CSS paints, including on static pages.
+        html = html.replace(/<meta charset="utf-8"\s*\/?>/i, tag => `${tag}\n${themeHead}`);
+        const lang = context.path.startsWith('/ar/') ? 'ar' : 'en';
+        const slug = context.path.replace(/^\/(ar\/)?/, '').replace(/\/(index\.html)?$/, '');
+        const directory = directories.find(page => page === slug);
+        if (directory) return renderDirectory(directory, lang, html);
         return html.replace(/<!--press-kit:(en|ar)-->/, (_, lang) => renderPressKit(lang));
       },
     }],
@@ -21,7 +25,7 @@ export default defineConfig(({ isSsrBuild }) => {
       ? undefined
       : {
           rolldownOptions: {
-            input: ['', 'privacy/', 'press/', 'credentials/', 'ventures/'].flatMap(
+            input: ['', 'privacy/', 'press/', ...directories.map(page => `${page}/`)].flatMap(
               dir => [`${dir}index.html`, `ar/${dir}index.html`],
             ),
           },

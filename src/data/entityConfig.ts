@@ -29,6 +29,7 @@ export const PUBLIC_MEDIA_ASSETS = {
     academicCredentialHonor: '/images/adham-medhat-academic-credential-honor.jpg',
     techneSummit: '/images/adham-medhat-techne-summit.jpg',
     founderProfile: '/images/adham-medhat-founder-profile.jpg',
+    founderProfileWebp: '/images/adham-medhat-founder-profile.webp',
   },
   /**
    * Official RST Central Logo (downloaded from official portal)

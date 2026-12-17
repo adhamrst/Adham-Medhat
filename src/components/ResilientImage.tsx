@@ -2,6 +2,8 @@ import { useState } from 'react';
 
 interface ResilientImageProps {
   src: string;
+  srcSet?: string;
+  sizes?: string;
   alt: string;
   className?: string;
   fallbackLabel: string;
@@ -13,6 +15,8 @@ interface ResilientImageProps {
 
 export function ResilientImage({
   src,
+  srcSet,
+  sizes,
   alt,
   className = '',
   fallbackLabel,
@@ -40,6 +44,8 @@ export function ResilientImage({
   return (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={sizes}
       alt={alt}
       loading={loading}
       fetchPriority={fetchPriority}

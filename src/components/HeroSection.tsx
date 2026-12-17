@@ -257,7 +257,9 @@ export function HeroSection({
               >
                 <ResilientImage
                   src={ASSETS.portrait}
-                  alt="Adham Medhat (Adham Ahmed Medhat · أدهم مدحت) — Official Portrait"
+                  srcSet={`/images/adham-medhat-portrait-768.webp 768w, ${ASSETS.portrait} 1440w`}
+                  sizes="(min-width: 1280px) 460px, (min-width: 1024px) 38vw, (min-width: 640px) calc(100vw - 74px), max(328px, 100vw - 62px)"
+                  alt={lang === 'ar' ? 'صورة أدهم مدحت' : 'Portrait of Adham Medhat'}
                   fallbackLabel="Adham Medhat"
                   loading="eager"
                   fetchPriority="high"

@@ -177,27 +177,27 @@ export const UI_COPY = {
     ],
   },
   journey: {
-    kicker: { en: 'Multidisciplinary Architecture', ar: 'النبذة والمسار متعدد التخصصات' },
+    kicker: { en: 'My journey', ar: 'مساري' },
     heading: {
-      en: 'Four disciplines engineered into one cohesive perspective.',
-      ar: 'أربعة محاور مترابطة تشكّل رؤية واحدة متكاملة.',
+      en: 'What I study and what I build',
+      ar: 'بين دراستي وشغلي',
     },
     lead: {
-      en: 'Select a pillar to inspect how clinical training, executive strategy, manufacturing entrepreneurship, and visual craft reinforce one another.',
-      ar: 'اختر أي محور لاستكشاف كيف يتكامل الطب البشري مع الإدارة الاستراتيجية وريادة الأعمال والتصميم البصري.',
+      en: 'Explore my medical studies, management training and work in design and production at RST Central.',
+      ar: 'هنا هتلاقي تفاصيل دراستي للطب والإدارة، وشغلي في التصميم والإنتاج في RST Central.',
     },
     focusHeading: { en: 'Core Focus Areas', ar: 'مجالات التركيز الأساسية' },
     synthesisHeading: { en: 'Cross-Disciplinary Link', ar: 'نقطة الترابط' },
   },
   credentials: {
-    kicker: { en: 'Verified Credentials & LinkedIn Archive', ar: 'معرض الشهادات وأرشيف LinkedIn' },
+    kicker: { en: 'Credentials and experience', ar: 'المؤهلات والخبرات' },
     heading: {
-      en: 'Academic discipline backed by formal accreditation.',
-      ar: 'مسار علمي ومهني موثق بشهادات واعتمادات رسمية.',
+      en: 'Training, studies and projects',
+      ar: 'الدراسة والتدريب والمشروعات',
     },
     lead: {
-      en: 'Browse verified academic, executive, and design credentials in one unified gallery. Filter by discipline or inspect any certificate in full resolution.',
-      ar: 'معرض واحد موحّد لاستعراض الشهادات والاعتمادات الأكاديمية والإدارية والتصميمية بدقة عالية. يمكنك التصفية حسب المجال أو تكبير أي شهادة.',
+      en: 'Filter by subject or search by name. Open an entry to see its details and full-size image.',
+      ar: 'اختار المجال أو ابحث بالاسم، وافتح أي صورة عشان تشوفها بالحجم الكامل مع التفاصيل.',
     },
     addCertificate: {
       en: 'Owner Publisher Studio',
@@ -298,21 +298,21 @@ export const UI_COPY = {
     close: { en: 'Close QR Pass', ar: 'إغلاق بطاقة QR' },
   },
   faq: {
-    kicker: { en: 'Verified Reference', ar: 'المرجع الرسمي والأسئلة الشائعة' },
+    kicker: { en: 'FAQ', ar: 'أسئلة شائعة' },
     heading: {
-      en: 'Direct answers for visitors and partners.',
-      ar: 'إجابات مباشرة وموثقة عن الهوية والمسار الأكاديمي والمهني.',
+      en: 'Questions about my work and studies',
+      ar: 'أسئلة عن شغلي ودراستي',
     },
     lead: {
-      en: 'Official profile clarifications covering Adham Medhat’s medical studies, executive credentials, RST Central operations, and official channels.',
-      ar: 'توضيحات رسمية موثقة تشمل الدراسة الطبية في جامعة حورس، الاعتمادات التنفيذية، منصة RST Central، وقنوات التواصل المعتمدة.',
+      en: 'Find out what I study at Horus University, what RST Central does and how to get in touch.',
+      ar: 'هنا هتلاقي إجابات عن دراستي في جامعة حورس، وخدمات RST Central، وطرق التواصل.',
     },
   },
   ventures: {
     kicker: { en: 'Flagship Venture · Founder', ar: 'المشروع الرئيسي · المؤسس' },
     heading: {
-      en: 'RST Central — Digital Fabrication & Precision Commerce.',
-      ar: 'RST Central — التصنيع الرقمي والتجارة الإلكترونية الدقيقة.',
+      en: 'RST Central: design, print and laser engraving',
+      ar: 'RST Central: التصميم والطباعة والحفر بالليزر',
     },
     viewBrief: { en: 'Read Brief', ar: 'عرض التفاصيل' },
     closeBrief: { en: 'Close Brief', ar: 'إغلاق التفاصيل' },
@@ -321,12 +321,12 @@ export const UI_COPY = {
   press: {
     kicker: { en: 'Press & Editorial Features', ar: 'الظهور الإعلامي والتغطيات الصحفية' },
     heading: {
-      en: 'Featured stories & interviews.',
-      ar: 'حوارات ومقالات منشورة.',
+      en: 'In the press',
+      ar: 'في الصحافة',
     },
     lead: {
-      en: 'Published press profiles documenting the intersection of medical education, creative direction, and building RST Central.',
-      ar: 'تغطيات صحفية توثق المسيرة بين دراسة الطب البشري، الإدارة الإبداعية، وتأسيس منظومة RST Central.',
+      en: 'Read the original feature or download my portrait and a short biography for publication.',
+      ar: 'اقرأ المقال الأصلي، أو افتح الملف الصحفي لنبذة قصيرة وصورة شخصية للتحميل.',
     },
     readFeature: { en: 'Read Full Feature', ar: 'قراءة المقال كاملاً' },
     byLabel: { en: 'By', ar: 'بقلم' },
@@ -337,12 +337,12 @@ export const UI_COPY = {
   connect: {
     kicker: { en: 'Official profiles · RST Central Bot', ar: 'الحسابات الرسمية · وبوت RST Central' },
     heading: {
-      en: 'One handle across platforms, plus instant brand concierge.',
-      ar: 'هاندل واحد موحّد للتواصل الشخصي، وبوت رسمي لطلبات الأعمال.',
+      en: 'Get in touch',
+      ar: 'تواصل معايا',
     },
     lead: {
-      en: 'Reach Adham directly via Telegram, LinkedIn, and social channels @adhamrst. For RST Central orders and executive inquiries, contact the official direct desk.',
-      ar: 'للتواصل المباشر مع أدهم استخدم تيليجرام ولينكد إن @adhamrst. ولطلبات ومشاريع RST Central يمكنك مراسلة الخط المباشر المعتمد.',
+      en: 'Message me on Telegram or LinkedIn. For a print or design order, send the project details to RST Central on WhatsApp.',
+      ar: 'راسلني على تيليجرام أو لينكد إن. لطلبات الطباعة أو التصميم، ابعت تفاصيل المشروع لـ RST Central على واتساب.',
     },
     composerHeading: {
       en: 'RST Central Executive Line',

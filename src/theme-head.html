@@ -1,0 +1,17 @@
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#070709" />
+<script>
+  (() => {
+    let theme = 'dark';
+    try {
+      if (localStorage.getItem('adham_theme') === 'light') theme = 'light';
+    } catch {}
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]').content =
+      theme === 'light' ? '#F6EFDF' : '#070709';
+  })();
+</script>
+<style>
+  html { color-scheme: dark; background-color: #070709; color: #F4F3EF; }
+  html[data-theme="light"] { color-scheme: light; background-color: #F6EFDF; color: #291A13; }
+</style>

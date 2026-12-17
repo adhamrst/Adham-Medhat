@@ -75,12 +75,13 @@ export function AnimatedSignature({
         }
       }}
       title={interactive ? (isArabic ? 'انقر لإعادة رسم التوقيع' : 'Click to replay signature') : undefined}
-      aria-label={isArabic ? 'أدهم مدحت — إعادة عرض التوقيع' : 'Adham Medhat — Replay signature'}
+      aria-label={showLabel ? undefined : isArabic ? 'أدهم مدحت — إعادة عرض التوقيع' : 'Adham Medhat — Replay signature'}
     >
       {isArabic ? (
-        /* Arabic Authentic Calligraphic Signature (Aref Ruqaa) */
+        /* Arabic name in Diwani lettering */
         <svg
           key={`ar-${cycleKey}`}
+          aria-hidden="true"
           viewBox="0 0 290 95"
           className="h-14 sm:h-18 w-auto select-none overflow-visible drop-shadow-[0_2px_12px_color-mix(in_srgb,_var(--accent)_25%,_transparent)]"
           fill="none"
@@ -146,6 +147,7 @@ export function AnimatedSignature({
         /* English Aristocratic Signature (Pinyon Script SVG) */
         <svg
           key={`en-${cycleKey}`}
+          aria-hidden="true"
           viewBox="0 0 380 95"
           className="h-14 sm:h-18 w-auto select-none overflow-visible drop-shadow-[0_2px_12px_color-mix(in_srgb,_var(--accent)_25%,_transparent)]"
           fill="none"
