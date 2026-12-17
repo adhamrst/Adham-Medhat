@@ -22,8 +22,8 @@ export const CREDENTIALS: CredentialItem[] = [
     id: 'micro-mba',
     categoryId: 'business',
     title: {
-      en: 'Micro MBA Program (90 Training Hours)',
-      ar: 'برنامج مايكرو MBA التنفيذي (90 ساعة تدريبية)',
+      en: 'Micro MBA Training Certificate (90 Hours)',
+      ar: 'شهادة تدريب Micro MBA (90 ساعة)',
     },
     category: { en: 'Executive Training Program', ar: 'برنامج تدريبي تنفيذي' },
     issuer: { en: 'Horus University · ETC Center', ar: 'جامعة حورس · مركز ريادة الأعمال والتدريب' },
@@ -35,8 +35,8 @@ export const CREDENTIALS: CredentialItem[] = [
       ar: 'شهادة برنامج مايكرو MBA المعتمدة من مركز ريادة الأعمال والتدريب بجامعة حورس لأدهم أحمد مدحت',
     },
     description: {
-      en: 'I completed 90 training hours at Horus University’s Entrepreneurship and Training Center, including a capstone business pitch. The center is accredited by the Supreme Council of Universities. My certificate was issued on April 1, 2026.',
-      ar: 'أتممت 90 ساعة تدريبية بمركز ريادة الأعمال والتدريب في جامعة حورس، شملت عرض مشروع أعمال ختامي. المركز معتمد من المجلس الأعلى للجامعات، وصدرت شهادتي في 1 أبريل 2026.',
+      en: 'Horus University’s Entrepreneurship and Training Center issued my Micro MBA training certificate on April 1, 2026. I completed 90 hours of training, including a final business pitch. The Supreme Council of Universities accredits the center. The program does not award an academic MBA degree.',
+      ar: 'أصدر مركز ريادة الأعمال والتدريب بجامعة حورس شهادة إتمام برنامج Micro MBA في 1 أبريل 2026. أتممت 90 ساعة تدريبية شملت عرض مشروع أعمال ختامي. المركز معتمد من المجلس الأعلى للجامعات. لا يمنح البرنامج درجة ماجستير أكاديمية.',
     },
     highlights: {
       en: [

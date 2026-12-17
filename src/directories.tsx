@@ -101,8 +101,8 @@ export function renderDirectory(page: Directory, lang: Language, template: strin
       : 'Adham Medhat on studying medicine at Horus University and bringing visual identity design, print and laser engraving together at RST Central.',
     credentials: ar ? 'دراسة أدهم مدحت للطب بجامعة حورس، وبرامجه التدريبية وخبراته في الإدارة والتصميم والتقنية. اختر أي بند لعرض التفاصيل.'
       : 'Explore Adham Medhat’s medical studies at Horus University, training programmes and experience in management, design and technology. Expand an entry for details.',
-    ventures: ar ? 'أسّست RST Central لأجمع تصميم الهوية البصرية في RST Designs مع الطباعة والحفر بالليزر في RST Prints.'
-      : 'I founded RST Central to bring visual identity design at RST Designs together with printing and laser engraving at RST Prints.',
+    ventures: ar ? 'أسّس أدهم مدحت RST Central للجمع بين تصميم الهويات البصرية في RST Designs والطباعة والحفر بالليزر في RST Prints.'
+      : 'Adham Medhat founded RST Central to bring visual identity design at RST Designs together with printing and laser engraving at RST Prints.',
   }[page];
   const url = `${SITE_ORIGIN}${home}${page}/`;
   const meta = renderToStaticMarkup(<>

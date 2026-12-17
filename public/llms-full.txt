@@ -107,7 +107,13 @@ Direct deep-link format: `https://adham.rstcentral.com/?cert=<id>`
 ## 4. Direct Answers (AEO / GEO Reference Q&A)
 
 **Q: Who is Adham Medhat (من هو أدهم مدحت)?**
-A: Adham Medhat (أدهم مدحت) is the founder of RST Central and a medical student at Horus University in New Damietta, Egypt. He completed a 90-hour executive Micro MBA and works in visual identity and graphic design.
+A: Adham Medhat (أدهم مدحت) is the founder of RST Central and a medical student at Horus University in New Damietta, Egypt. He earned a Micro MBA training certificate after 90 hours of training and works in visual identity and graphic design.
+
+**Q: What does Adham Medhat’s Micro MBA certificate verify?**
+A: Horus University’s Entrepreneurship and Training Center issued the [certificate of completion for 90 training hours](https://adham.rstcentral.com/credentials/#micro-mba) on April 1, 2026. The program does not award an academic MBA degree.
+
+**س: ما نوع شهادة Micro MBA لأدهم مدحت؟**
+ج: [شهادة إتمام 90 ساعة تدريبية](https://adham.rstcentral.com/ar/credentials/#micro-mba) أصدرها مركز ريادة الأعمال والتدريب بجامعة حورس في 1 أبريل 2026. لا يمنح البرنامج درجة ماجستير أكاديمية.
 
 **Q: What is RST Central (ما هي RST Central)?**
 A: RST Central (`https://rstcentral.com`) is a digital fabrication, B2B print manufacturing, laser engraving (`RST Prints`), and digital vector design (`RST Designs`) ecosystem founded by Adham Medhat. Its official business WhatsApp concierge line is `+1 (202) 978-0356`.

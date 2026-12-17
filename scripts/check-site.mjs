@@ -212,8 +212,12 @@ try {
         }
         if (directory === 'credentials') {
           assert.equal(await page.locator('details').count(), previews.length);
-          await page.locator('summary').first().click();
-          await page.locator('details[open] p').waitFor();
+          await page.locator('#micro-mba summary').click();
+          const training = page.locator('#micro-mba[open] p');
+          await training.waitFor();
+          assert.match(await training.innerText(), path === '/'
+            ? /does not award an academic MBA degree/
+            : /لا يمنح البرنامج درجة ماجستير أكاديمية/);
           const images = await page.locator('details a[href^="/images/"]').evaluateAll(links => links.map(a => a.pathname));
           assert.equal(images.length, previews.length);
           for (const src of images) assert.ok(files.has(src), src);
