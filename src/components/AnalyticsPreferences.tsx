@@ -12,22 +12,22 @@ import {
 const copy = {
   en: {
     title: 'Privacy & analytics',
-    description: 'Optional Google Analytics measures visits and interactions such as clicks on contact links.',
+    description: 'If you agree, Google Analytics measures visits and clicks on contact links.',
     allow: 'Allow Google Analytics',
     decline: 'Turn off analytics',
     enabled: 'Google Analytics is on.',
     disabled: 'Google Analytics is off.',
-    pending: 'No preference saved yet. Choose whether to allow optional Google Analytics.',
+    pending: 'Analytics stays off until you allow it.',
     gpc: 'Analytics is off because your browser sends a Global Privacy Control signal.',
   },
   ar: {
     title: 'الخصوصية والتحليلات',
-    description: 'تحليلات Google اختيارية وتساعد في قياس الزيارات والتفاعلات، زي الضغط على روابط التواصل.',
+    description: 'لو وافقت، هنستخدم تحليلات Google لقياس الزيارات والضغط على روابط التواصل.',
     allow: 'السماح بتحليلات Google',
     decline: 'إيقاف التحليلات',
     enabled: 'تحليلات Google مفعّلة.',
     disabled: 'تحليلات Google متوقفة.',
-    pending: 'لم يُحفظ اختيارك بعد. اختر السماح أو إيقاف تحليلات Google الاختيارية.',
+    pending: 'التحليلات متوقفة لحد ما توافق.',
     gpc: 'التحليلات متوقفة لأن متصفحك يرسل إشارة التحكم العام بالخصوصية.',
   },
 };
@@ -86,6 +86,9 @@ export function AnalyticsPreferences({ lang }: { lang: Language }) {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 pb-4 text-sm sm:px-6 lg:px-10">
           <div className="max-w-xl space-y-1 text-ink-muted">
             <p>{text.description}</p>
+            <a href={lang === 'ar' ? '/ar/privacy/' : '/privacy/'} className="text-ink underline underline-offset-4">
+              {lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy policy'}
+            </a>
             <p role="status">
               {gpc
                 ? text.gpc

@@ -14,8 +14,9 @@ This static bilingual (English / Arabic, LTR / RTL) personal entity platform con
 ## Architecture & Public Repository Security
 
 - **100% Static Client-Side Architecture**: Built with React, TypeScript, Tailwind CSS, and Motion, deployed automatically to GitHub Pages via `.github/workflows/deploy-pages.yml`.
-- **Zero Secrets in Repository**: No backend API keys, private tokens, or server credentials are stored or bundled. All optional owner studio settings (such as unsigned Cloudinary upload presets) reside strictly in the owner's local browser storage.
-- **Security Policy**: Published at `/.well-known/security.txt` (`public/.well-known/security.txt`) with referrer and `X-Content-Type-Options` hardening in `index.html`.
+- **Privacy**: `/privacy/` and `/ar/privacy/` explain site-local preferences. Google Analytics loads only on the production host after opt-in. Global Privacy Control overrides a saved grant. Audio starts only from the playback control.
+- **Reporting**: See `public/.well-known/security.txt` for contact details.
+- **Delivery**: Pull requests and pushes to `main` run strict TypeScript, unit tests, the production build and Chrome checks. Only the deployment job has Pages write permissions.
 
 ## SEO, AEO & GEO Discovery Endpoints
 
@@ -27,11 +28,11 @@ This static bilingual (English / Arabic, LTR / RTL) personal entity platform con
 
 ## Local Development & Verification
 
-Prerequisites: Node.js 20+
+Prerequisites: Node.js 24, npm, and Google Chrome for browser checks. On Windows use a local checkout if TypeScript cannot enumerate sources on a UNC share.
 
 1. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 2. Start local dev server:
    ```bash
@@ -43,9 +44,13 @@ Prerequisites: Node.js 20+
    ```
 4. Run unit tests:
    ```bash
-   node ./node_modules/tsx/dist/cli.mjs --test src/utils/portfolioLogic.test.ts
+   npm test
    ```
 5. Build production bundle:
    ```bash
    npm run build
+   ```
+6. Check the built pages in Chrome, with and without JavaScript. The test serves `dist` locally via Playwright routing and simulates the analytics script without contacting Google.
+   ```bash
+   npm run test:browser
    ```

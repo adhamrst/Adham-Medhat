@@ -90,67 +90,11 @@ export default function App({ lang }: { lang: Language }) {
     };
   }, []);
 
-  // Gracefully fade in calm ambient jazz upon first interaction if not explicitly muted
-  useEffect(() => {
-    const isMuted = () => {
-      try {
-        return sessionStorage.getItem('adham_ambient_muted') === 'true';
-      } catch {
-        return false;
-      }
-    };
-    if (isMuted()) return;
-
-    let isCleanedUp = false;
-
-    const cleanup = () => {
-      if (isCleanedUp) return;
-      isCleanedUp = true;
-      window.removeEventListener('click', triggerOnFirstInteraction);
-      window.removeEventListener('touchend', triggerOnFirstInteraction);
-      window.removeEventListener('pointerup', triggerOnFirstInteraction);
-      window.removeEventListener('keydown', triggerOnFirstInteraction);
-    };
-
-    const triggerOnFirstInteraction = async (event: Event) => {
-      if (event.target instanceof Element && event.target.closest('[data-analytics-preferences]')) return;
-      if (isMuted()) {
-        cleanup();
-        return;
-      }
-
-      if (!ambientAudio.getPlayingState()) {
-        const started = await ambientAudio.start();
-        if (started) {
-          setIsAmbientPlaying(true);
-          cleanup();
-        }
-      } else {
-        setIsAmbientPlaying(true);
-        cleanup();
-      }
-    };
-
-    // Mobile browsers (Safari/Chrome) accept completed gesture events (click, touchend, pointerup)
-    window.addEventListener('click', triggerOnFirstInteraction, { passive: true });
-    window.addEventListener('touchend', triggerOnFirstInteraction, { passive: true });
-    window.addEventListener('pointerup', triggerOnFirstInteraction, { passive: true });
-    window.addEventListener('keydown', triggerOnFirstInteraction, { passive: true });
-
-    return cleanup;
-  }, []);
-
   const handleToggleAmbient = useCallback(async () => {
     if (ambientAudio.getPlayingState()) {
       ambientAudio.stop();
       setIsAmbientPlaying(false);
-      try {
-        sessionStorage.setItem('adham_ambient_muted', 'true');
-      } catch {}
     } else {
-      try {
-        sessionStorage.removeItem('adham_ambient_muted');
-      } catch {}
       const started = await ambientAudio.start();
       setIsAmbientPlaying(started);
     }

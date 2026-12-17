@@ -25,30 +25,6 @@ export function hasGlobalPrivacyControl(): boolean {
   return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
 }
 
-export function readSharedConsentCookie(): AnalyticsConsent | null {
-  if (typeof document === 'undefined') return null;
-  try {
-    const match = document.cookie.match(/(?:^|;\s*)rst_consent=([^;]+)/);
-    if (!match) return null;
-    const val = decodeURIComponent(match[1]);
-    return val === 'granted' || val === 'denied' ? val : null;
-  } catch {
-    return null;
-  }
-}
-
-export function writeSharedConsentCookie(choice: AnalyticsConsent): void {
-  if (typeof document === 'undefined' || typeof window === 'undefined') return;
-  try {
-    const host = window.location.hostname;
-    const isRstDomain = host === 'rstcentral.com' || host.endsWith('.rstcentral.com');
-    const domainPart = isRstDomain ? '; Domain=.rstcentral.com; Secure' : '';
-    document.cookie = `rst_consent=${choice}; Path=/; Max-Age=31536000; SameSite=Lax${domainPart}`;
-  } catch {
-    // Ignore cookie denial
-  }
-}
-
 export function getAnalyticsConsent(): AnalyticsConsent | null {
   if (typeof window === 'undefined') return null;
   if (hasGlobalPrivacyControl()) return 'denied';
@@ -59,32 +35,40 @@ export function getAnalyticsConsent(): AnalyticsConsent | null {
   } catch {
     // A choice still applies to the current page when browser storage is unavailable.
   }
-  return readSharedConsentCookie();
-}
-
-function dispatchGtag(...args: unknown[]): void {
-  const win = getAnalyticsWindow();
-  if (!win) return;
-  if (typeof win.gtag === 'function') {
-    win.gtag(...args);
-    return;
-  }
-  (win.dataLayer ??= []).push(args);
+  return null;
 }
 
 function applyAnalyticsConsent(choice: AnalyticsConsent | null): void {
   const win = getAnalyticsWindow();
   if (!win) return;
-  const explicitlyDenied = hasGlobalPrivacyControl() || choice === 'denied';
-  win[DISABLE_FLAG] = explicitlyDenied;
-  if (choice === 'granted' || choice === 'denied') {
-    dispatchGtag('consent', 'update', {
-      analytics_storage: choice,
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-    });
+  const enabled = choice === 'granted' && !hasGlobalPrivacyControl()
+    && win.location.hostname === 'adham.rstcentral.com';
+  win[DISABLE_FLAG] = !enabled;
+  const settings = {
+    analytics_storage: enabled ? 'granted' : 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  };
+  if (win.gtag) {
+    win.gtag('consent', 'update', settings);
+    return;
   }
+  if (!enabled) return;
+  win.gtag = function () {
+    (win.dataLayer ??= []).push(arguments);
+  };
+  win.gtag('consent', 'default', settings);
+  win.gtag('js', new Date());
+  win.gtag('config', MEASUREMENT_ID, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    cookie_domain: win.location.hostname,
+  });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
+  document.head.appendChild(script);
 }
 
 export function setAnalyticsConsent(choice: AnalyticsConsent): void {
@@ -94,7 +78,6 @@ export function setAnalyticsConsent(choice: AnalyticsConsent): void {
   } catch {
     // Fall back to an in-memory choice.
   }
-  writeSharedConsentCookie(consent);
   applyAnalyticsConsent(consent);
 }
 
@@ -121,7 +104,7 @@ export function trackSelectContent(
 ): void {
   const win = getAnalyticsWindow();
   if (!win || typeof win.gtag !== 'function') return;
-  if (getAnalyticsConsent() === 'denied') return;
+  if (getAnalyticsConsent() !== 'granted' || win[DISABLE_FLAG]) return;
   try {
     win.gtag('event', 'select_content', {
       content_type: contentType,
@@ -137,7 +120,7 @@ export function trackSelectContent(
 export function trackWhatsAppClick(source: 'hero' | 'ventures' | 'social_hub' | 'composer'): void {
   const win = getAnalyticsWindow();
   if (!win || typeof win.gtag !== 'function') return;
-  if (getAnalyticsConsent() === 'denied') return;
+  if (getAnalyticsConsent() !== 'granted' || win[DISABLE_FLAG]) return;
   try {
     win.gtag('event', 'whatsapp_click', {
       contact_source: source,

@@ -22,15 +22,18 @@ function assertRenderedHtml(html, lang) {
   const requiredTokens = [
     '<main',
     '<h1',
-    'id="journey"',
-    'id="credentials"',
-    'id="ventures"',
-    'id="press"',
-    'id="connect"',
-    'id="faq"',
     '<footer',
     lang === 'ar' ? 'أدهم مدحت' : 'Adham Medhat',
   ];
+  if (html.includes('<!--$?-->') || html.includes('<div hidden id="S:')) {
+    throw new Error(`Incomplete Suspense content for ${lang}`);
+  }
+  for (const id of ['journey', 'credentials', 'ventures', 'press', 'connect', 'faq']) {
+    const sections = html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>`, 'g')) ?? [];
+    if (sections.length !== 1 || /aria-hidden="true"|\shidden\b/.test(sections[0])) {
+      throw new Error(`Expected one visible #${id} section for ${lang}`);
+    }
+  }
   for (const token of requiredTokens) {
     if (!html.includes(token)) {
       throw new Error(`Pre-render check failed for lang="${lang}": missing "${token}"`);

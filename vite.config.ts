@@ -10,7 +10,7 @@ export default defineConfig(({ isSsrBuild }) => {
       ? undefined
       : {
           rolldownOptions: {
-            input: ['index.html', 'ar/index.html'],
+            input: ['index.html', 'ar/index.html', 'privacy/index.html', 'ar/privacy/index.html'],
           },
         },
     ssr: {

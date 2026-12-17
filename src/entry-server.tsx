@@ -1,39 +1,18 @@
-import { Writable } from 'node:stream';
-import { renderToPipeableStream } from 'react-dom/server';
+import { text } from 'node:stream/consumers';
+import { prerenderToNodeStream } from 'react-dom/static';
 import App from './App';
 import type { Language } from './data/coreData';
 
-export function render(lang: Language): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const chunks: Buffer[] = [];
-    let renderError: unknown = null;
-    const stream = new Writable({
-      write(chunk, _encoding, callback) {
-        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-        callback();
-      },
-    });
-
-    const { pipe } = renderToPipeableStream(<App lang={lang} />, {
-      onAllReady() {
-        if (renderError) {
-          reject(renderError);
-          return;
-        }
-        pipe(stream);
-      },
-      onShellError(err) {
-        reject(err);
-      },
-      onError(err) {
-        renderError = err;
-      },
-    });
-
-    stream.on('finish', () => {
-      if (renderError) reject(renderError);
-      else resolve(Buffer.concat(chunks).toString('utf8'));
-    });
-    stream.on('error', reject);
+export async function render(lang: Language): Promise<string> {
+  const errors: unknown[] = [];
+  const { prelude } = await prerenderToNodeStream(<App lang={lang} />, {
+    // Inline completed boundaries even when larger than React's streaming threshold.
+    progressiveChunkSize: Number.MAX_SAFE_INTEGER,
+    onError(error) {
+      errors.push(error);
+    },
   });
+  const html = await text(prelude);
+  if (errors.length) throw new AggregateError(errors, `Failed to render ${lang}`);
+  return html;
 }
