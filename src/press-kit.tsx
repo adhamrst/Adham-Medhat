@@ -34,7 +34,7 @@ export function renderPressKit(lang: Language) {
       <header className="grid items-center gap-8 py-10 sm:grid-cols-[1fr_30%] sm:py-16">
         <div>
           <p className="text-sm font-semibold text-accent">{ar ? 'الملف الصحفي' : 'Press kit'}</p>
-          <h1 className="font-editorial mt-3 text-5xl font-semibold sm:text-6xl">{name}</h1>
+          <h1 className="font-editorial mt-3 text-5xl font-semibold sm:text-6xl" aria-label={ar ? `الملف الصحفي: ${name}` : `${name} — Press kit`}>{name}</h1>
           <p className="mt-5 max-w-xl leading-8 text-ink-neutral">{bio}</p>
           <a className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-semibold text-on-accent" href={`${home}#connect`}>
             {ar ? 'تواصل للاستفسارات الصحفية' : 'Media enquiries'}

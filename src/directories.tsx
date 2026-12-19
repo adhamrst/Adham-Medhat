@@ -105,7 +105,36 @@ export function renderDirectory(page: Directory, lang: Language, template: strin
       : 'Adham Medhat founded RST Central to bring visual identity design at RST Designs together with printing and laser engraving at RST Prints.',
   }[page];
   const url = `${SITE_ORIGIN}${home}${page}/`;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': credentials ? 'CollectionPage' : 'WebPage',
+    '@id': `${url}#page`,
+    url, name: `${name} — ${title}`, description, inLanguage: lang,
+    isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+    author: { '@type': 'Person', '@id': `${SITE_ORIGIN}/#person`, name },
+    about: credentials
+      ? { '@id': `${SITE_ORIGIN}/#person` }
+      : { '@type': 'Organization', '@id': 'https://rstcentral.com/#organization', name: 'RST Central' },
+    ...(credentials && {
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: CREDENTIALS.map((item, index) => ({
+          '@type': 'ListItem', position: index + 1,
+          name: item.title[lang], url: `${url}#${item.id}`,
+        })),
+      },
+    }),
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name, item: `${SITE_ORIGIN}${home}` },
+        { '@type': 'ListItem', position: 2, name: title, item: url },
+      ],
+    },
+  };
   const meta = renderToStaticMarkup(<>
+    {page !== 'about' && <script type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }} />}
     <title>{`${name} — ${title}`}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />

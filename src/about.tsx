@@ -28,7 +28,7 @@ export function About({ lang }: { lang: Language }) {
       <header className="grid items-center gap-7 py-10 sm:grid-cols-[1fr_34%] sm:gap-12 sm:py-14">
         <div>
           <p className="text-sm font-semibold text-accent">{ar ? 'عنّي' : 'About me'}</p>
-          <h1 className="font-editorial mt-3 text-5xl font-semibold sm:text-6xl">{name}</h1>
+          <h1 className="font-editorial mt-3 text-5xl font-semibold sm:text-6xl" aria-label={schema.name}>{name}</h1>
           <p className="mt-5 text-lg leading-8 text-ink-neutral">
             {ar
               ? 'أنا طالب طب بشري في جامعة حورس بدمياط الجديدة، ومؤسس RST Central. شغلي في التصميم بيبدأ على الشاشة وبيكمل لحد ما الفكرة تبقى مطبوعة أو محفورة على منتج.'
