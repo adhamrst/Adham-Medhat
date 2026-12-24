@@ -38,7 +38,7 @@ jobs:
         id: summary
         run: node scripts/mobile-summary.mjs | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: mobile-lighthouse-${{ steps.summary.outputs.medians || 'incomplete' }}
