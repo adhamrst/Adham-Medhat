@@ -56,9 +56,6 @@ export function renderPressKit(lang: Language) {
           </article>
         ))}
       </section>
-      <a className="mt-6 block w-fit py-3 text-sm text-ink-muted underline underline-offset-4" href={`${home}#analytics-preferences`}>
-        {ar ? 'إعدادات الخصوصية والتحليلات' : 'Privacy and analytics settings'}
-      </a>
     </main>,
   );
 }

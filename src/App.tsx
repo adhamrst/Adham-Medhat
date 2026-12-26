@@ -1,7 +1,6 @@
 import { lazy, memo, Suspense, useCallback, useEffect, useState } from 'react';
 import { Check, Volume2 } from 'lucide-react';
 import { AnimatePresence, LazyMotion, m, MotionConfig, useScroll, useSpring } from 'motion/react';
-import { AnalyticsPreferences } from './components/AnalyticsPreferences';
 import { FastScrollThumb } from './components/FastScrollThumb';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
@@ -168,7 +167,6 @@ export default function App({ lang }: { lang: Language }) {
             vcardSaved={vcardSaved}
             onDownloadVCard={handleDownloadVCard}
           />
-          <AnalyticsPreferences lang={lang} />
           <FastScrollThumb />
           <main>
             <HeroSection

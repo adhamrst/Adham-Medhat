@@ -22,42 +22,6 @@ export function Footer({ lang }: { lang: Language }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-xs font-medium text-ink-muted">
-            <a href={lang === 'ar' ? '/ar/about/' : '/about/'} className="inline-flex min-h-11 items-center hover:text-ink">
-              {lang === 'ar' ? 'عنّي' : 'About me'}
-            </a>
-            <a
-              href="https://rstcentral.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackSelectContent('adham_venture', 'footer_rst_central')}
-              className="inline-flex min-h-8 items-center py-1.5 transition-colors hover:text-ink"
-            >
-              RST Central
-            </a>
-            <a
-              href="https://www.horus.edu.eg"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackSelectContent('adham_credential', 'footer_horus_university')}
-              className="inline-flex min-h-8 items-center py-1.5 transition-colors hover:text-ink"
-            >
-              {lang === 'ar' ? 'جامعة حورس' : 'Horus University'}
-            </a>
-            <a
-              href="/adham-medhat.vcf"
-              download="adham-medhat.vcf"
-              onClick={() => trackSelectContent('adham_contact', 'footer_vcard')}
-              className="inline-flex min-h-8 items-center py-1.5 transition-colors hover:text-accent"
-            >
-              vCard
-            </a>
-            <a
-              href="#analytics-preferences"
-              data-analytics-preferences
-              className="inline-flex min-h-8 items-center py-1.5 transition-colors hover:text-ink"
-            >
-              {lang === 'ar' ? 'الخصوصية والتحليلات' : 'Privacy & analytics'}
-            </a>
           </div>
         </div>
 
