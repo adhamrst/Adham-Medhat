@@ -130,7 +130,13 @@ try {
           link.click();
           return calls;
         });
-        assert.deepEqual(tracked, [{ name: 'whatsapp_click', data: { contact_source: 'hero' } }]);
+        assert.deepEqual(tracked, [
+          { name: 'cta_whatsapp_click', data: { source: 'hero' } },
+          {
+            name: 'cta_adham_contact',
+            data: { contentType: 'adham_contact', contentId: 'whatsapp:hero', contact_source: 'hero' },
+          },
+        ]);
         await checkStaticAnalytics();
       }
       assert.equal(audioLoads, 0);
